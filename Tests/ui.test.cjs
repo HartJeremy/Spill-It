@@ -24,7 +24,7 @@ function inject(type,text,scope='everyone'){vm.runInContext(`session.current={id
 btn('Places & Travel · 3/3  +');
 const migrated=JSON.parse(store.get('spill-v2-settings'));
 assert.deepEqual(migrated.packs,['Warmup','Around the USA','Around the World','Travel & Adventure']);
-assert.equal(migrated.favorites.length,0);assert.equal(migrated.excluded.length,0);
+assert.equal(migrated.favorites.length,0);assert.equal(migrated.excluded.length,0);assert.equal(migrated.mode,'classic');
 for(const pack of ['Around the USA','Around the World','Travel & Adventure']){
  const found=nodes('button').find(n=>n.textContent===pack+' · 40');
  assert.ok(found,pack+' should be visible with 40 cards');
@@ -34,15 +34,15 @@ assert.ok(!nodes('button').some(n=>n.textContent.startsWith('New England')));
 console.log('PASS geographic pack selector and migration');
 for(const name of ['Jeremy','Julie','Alex']){field('Player name',name);btn('Add')}
 btn('Start game');seen('Turn: Jeremy');const first=get().current.id;btn('Skip');assert.notEqual(get().current.id,first);seen('Turn: Jeremy');btn('Undo');assert.equal(get().current.id,first);
-inject('V','become mayor');btn('Private vote');seen('Pass the phone to Jeremy');unseen('become mayor');btn('I’m Jeremy');btn('Julie');seen('Pass the phone to Julie');unseen('become mayor');btn('I’m Julie');btn('Jeremy');btn('I’m Alex');btn('Julie');seen('Pass the phone to the group');unseen('Most voted: Julie');btn('Show results');seen('Most voted: Julie');btn('Continue');
+inject('V','become mayor');btn('Private vote');seen('Pass the phone to Jeremy');unseen('become mayor');btn('I’m Jeremy');btn('Julie');seen('Pass the phone to Julie');unseen('become mayor');btn('I’m Julie');btn('Jeremy');btn('I’m Alex');btn('Julie');seen('Pass the phone to the group');unseen('Most voted: Julie');btn('Show results');seen('Most voted: Julie');btn('Continue');seen('Round outcome');seen('1 optional sip');assert.equal(get().pendingOutcomes.length,1);const replacement=nodes('select').find(n=>n.attrs['aria-label']==='Consequence for Julie');replacement.value='joke';replacement.onchange();seen('Tell a joke');btn('Confirm & continue');
 inject('B','This is ___.');btn('Begin');btn('I’m Julie');nodes('button').find(n=>n.className==='choice').click();btn('I’m Alex');nodes('button').find(n=>n.className==='choice').click();btn('Show results');seen('Judge: Jeremy');assert.ok(!nodes('button').filter(n=>n.className==='choice').some(n=>n.textContent.includes('Julie:')||n.textContent.includes('Alex:')));nodes('button').find(n=>n.className==='choice').click();btn('Next card');
-inject('C','ice cream flavors');btn('Type answers instead');btn('Start 10 seconds');field('New answer','Vanilla');btn('Submit');seen('Julie is next');btn('Start 10 seconds');field('New answer','vanilla');btn('Submit');seen('Already used. Try another!');btn('Stuck / repeat · end round');btn('Next card');
+inject('C','ice cream flavors');btn('Type answers instead');btn('Start 10 seconds');field('New answer','Vanilla');btn('Submit');seen('Julie is next');btn('Start 10 seconds');field('New answer','vanilla');btn('Submit');seen('Repeated answer · 1 accepted answers');btn('Next card');seen('1 optional sip');btn('Confirm & continue');
 inject('C','animals');btn('Play aloud');btn('Start 10 seconds');btn('Accepted · next player');seen('Julie is next');btn('End round');btn('Next card');
 inject('M','Name a snack');btn('Private answers');btn('I’m Jeremy');field('One short answer','chips');btn('Submit');btn('I’m Julie');field('One short answer','Chips');btn('Submit');unseen('chips');btn('Show results');seen('Mind meld!');btn('Match');
 inject('R','No saying names.');btn('Activate rule');seen('Rule · Everyone');
 inject('R','No pointing.');btn('Activate rule');seen('Rule · Everyone');assert.equal(get().rules.length,1);assert.equal(get().rules[0].text,'No pointing.');
-btn('Slip');btn('Julie');seen('Julie · 2 sips');assert.equal(get().rules.length,0);btn('Dismiss');
-inject('R','Say Ahoy.','player');seen('Jeremy — first slip ends the rule');btn('Activate rule');seen('Rule · Jeremy');btn('Slip');btn('Jeremy');seen('Jeremy · 2 sips');assert.equal(get().rules.length,0);btn('Dismiss');
+btn('Slip');btn('Julie');seen('2 optional sips');assert.equal(get().rules.length,0);btn('Confirm & continue');btn('Dismiss');
+inject('R','Say Ahoy.','player');seen('Jeremy — first slip ends the rule');btn('Activate rule');seen('Rule · Jeremy');btn('Slip');btn('Jeremy');seen('2 optional sips');assert.equal(get().rules.length,0);btn('Pass — no consequence');seen('No consequence');btn('Confirm & continue');btn('Dismiss');
 inject('Q','What is Jeremy’s favorite food?');btn('Begin');for(const [name,a] of [['Jeremy','Pizza'],['Julie','Pizza'],['Alex','Soup']]){btn('I’m '+name);field('Your answer / prediction',a);btn('Submit');unseen(a)}btn('Show results');seen('Jeremy’s real answer: Pizza');btn('Julie: Pizza');
 inject('F','Name three snacks');btn('Start 5 seconds');btn('Pause');btn('Resume');btn('Challenge completed');
 inject('H','A mysterious box arrives');btn('Write story');for(let i=0;i<3;i++){nodes('textarea')[0].value='sentence '+i;btn('Add sentence')}seen('Your story');btn('Next card');
@@ -54,12 +54,22 @@ inject('I','Choose a snack: chips, cheese, or cookies.');btn('Begin');for(const 
 inject('Z','Get someone to say banana.');seen('Pass the phone to Jeremy');unseen('Get someone to say banana.');btn('I’m Jeremy');unseen('Get someone to say banana.');
 const hold=nodes('button').find(n=>n.textContent==='Hold to view');assert.ok(hold);hold.events.pointerdown({button:0});seen('Get someone to say banana.');hold.events.pointerup();unseen('Get someone to say banana.');hold.events.keydown({key:' ',preventDefault(){}});seen('Get someone to say banana.');hold.events.keyup({key:' ',preventDefault(){}});unseen('Get someone to say banana.');
 btn('Accept and hide');seen('Pending secret missions');unseen('Get someone to say banana.');btn('Private mission');seen('Pass the phone to Jeremy');unseen('Get someone to say banana.');btn('I’m Jeremy');unseen('Get someone to say banana.');btn('Mark complete');assert.equal(Object.keys(get().missions).length,0);
-for(const [type,text] of [['N','gone camping'],['T','What is your favorite snack?'],['S','Tell a story'],['E','Everyone waves'],['X','Invent a hand signal']]){inject(type,text);btn('Next card')}
+inject('N','gone camping');btn('Jeremy');btn('Julie');btn('Record outcome');assert.equal(get().pendingOutcomes.length,2);btn('Confirm & continue');
+for(const [type,text] of [['T','What is your favorite snack?'],['S','Tell a story'],['E','Everyone waves']]){inject(type,text);btn('Next card')}
+inject('X','Invent a hand signal');btn('Completed');
+inject('X','Invent a hand signal');btn('Attempted but failed');seen('1 optional sip');btn('Confirm & continue');
 inject('W','fly or teleport');btn('Vote together');btn('teleport');seen('teleport');btn('Next card');
-inject('V','win a contest');btn('Vote together');btn('Alex');seen('Alex');btn('Next card');
+inject('V','win a contest');btn('Vote together');btn('Alex');seen('Alex');btn('Next card');seen('1 optional sip');btn('Confirm & continue');
 inject('O','Morning workouts');btn('Vote together');btn('Overrated');seen('Overrated');btn('Next card');
 inject('M','Name a snack');btn('Play aloud');btn('Match');
 inject('H','A mysterious box arrives');btn('Tell story aloud');seen('Jeremy continues');btn('Done · next storyteller');seen('Alex continues');btn('Done · next storyteller');seen('Julie continues');btn('Done · next storyteller');btn('Next card');
-inject('D','Jeremy versus Julie: rock paper scissors');btn('Julie');
+inject('D','Jeremy versus Julie: rock paper scissors');btn('Julie');seen('1 optional sip');btn('Confirm & continue');
 inject('A','Convince the room that cats are better than dogs');btn('Start Jeremy');seen('Jeremy · in favor');btn('Finish first argument');btn('Start 20 seconds');seen('Julie · against');btn('Finish second argument');btn('Julie');
+inject('F','Name three snacks');btn('Start 5 seconds');btn('Failed attempt');seen('1 optional sip');btn('Confirm & continue');
+inject('F','Name three snacks');btn('Start 5 seconds');btn('Pass');assert.equal(get().pendingOutcomes.length,0);
+inject('J','Lucky escape: bank a shield that cancels your next penalty.');btn('Activate');assert.equal(get().shields[get().players[0].id],1);
+inject('F','Name three snacks');btn('Start 5 seconds');btn('Failed attempt');assert.equal(get().pendingOutcomes.length,0);assert.equal(get().shields[get().players[0].id],undefined);
+inject('J','Save a friend: give another player a shield that cancels their next penalty.');btn('Julie');assert.equal(get().shields[get().players[1].id],1);
+inject('J','Wildcard challenge: invent a harmless challenge for yourself and earn a reward if completed.');btn('Completed');
+inject('J','Water break: everyone may take a moment to hydrate or relax. No penalty.');btn('Continue when ready');assert.equal(get().pendingOutcomes.length,0);
 console.log('PASS all 22 mechanics, private handoffs, spoken and typed categories, quick votes, both story modes, debate, anonymous judging, timers, rules and mission privacy');
