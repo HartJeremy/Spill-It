@@ -24,7 +24,7 @@ function inject(type,text,scope='everyone'){vm.runInContext(`session.current={id
 btn('Places & Travel · 3/3  +');
 const migrated=JSON.parse(store.get('spill-v2-settings'));
 assert.deepEqual(migrated.packs,['Warmup','Around the USA','Around the World','Travel & Adventure']);
-assert.equal(migrated.favorites.length,0);assert.equal(migrated.excluded.length,0);assert.equal(migrated.mode,'classic');
+assert.equal(migrated.favorites.length,0);assert.equal(migrated.excluded.length,0);assert.equal(migrated.mode,'classic');assert.equal(migrated.flow,'quick');
 for(const pack of ['Around the USA','Around the World','Travel & Adventure']){
  const found=nodes('button').find(n=>n.textContent===pack+' · 40');
  assert.ok(found,pack+' should be visible with 40 cards');
@@ -33,7 +33,7 @@ for(const pack of ['Around the USA','Around the World','Travel & Adventure']){
 assert.ok(!nodes('button').some(n=>n.textContent.startsWith('New England')));
 console.log('PASS geographic pack selector and migration');
 for(const name of ['Jeremy','Julie','Alex']){field('Player name',name);btn('Add')}
-btn('Start game');seen('Turn: Jeremy');const first=get().current.id;btn('Skip');assert.notEqual(get().current.id,first);seen('Turn: Jeremy');btn('Undo');assert.equal(get().current.id,first);
+vm.runInContext("cfg.flow='tracked';commit();render()",ctx);btn('Start game');seen('Turn: Jeremy');const first=get().current.id;btn('Skip');assert.notEqual(get().current.id,first);seen('Turn: Jeremy');btn('Undo');assert.equal(get().current.id,first);
 inject('V','become mayor');btn('Private vote');seen('Pass the phone to Jeremy');unseen('become mayor');btn('I’m Jeremy');btn('Julie');seen('Pass the phone to Julie');unseen('become mayor');btn('I’m Julie');btn('Jeremy');btn('I’m Alex');btn('Julie');seen('Pass the phone to the group');unseen('Most voted: Julie');btn('Show results');seen('Most voted: Julie');btn('Continue');seen('Round outcome');seen('1 optional sip');assert.equal(get().pendingOutcomes.length,1);const replacement=nodes('select').find(n=>n.attrs['aria-label']==='Consequence for Julie');replacement.value='joke';replacement.onchange();seen('Tell a joke');btn('Confirm & continue');
 inject('B','This is ___.');btn('Begin');btn('I’m Julie');nodes('button').find(n=>n.className==='choice').click();btn('I’m Alex');nodes('button').find(n=>n.className==='choice').click();btn('Show results');seen('Judge: Jeremy');assert.ok(!nodes('button').filter(n=>n.className==='choice').some(n=>n.textContent.includes('Julie:')||n.textContent.includes('Alex:')));nodes('button').find(n=>n.className==='choice').click();btn('Next card');
 inject('C','ice cream flavors');btn('Type answers instead');btn('Start 10 seconds');field('New answer','Vanilla');btn('Submit');seen('Julie is next');btn('Start 10 seconds');field('New answer','vanilla');btn('Submit');seen('Repeated answer · 1 accepted answers');btn('Next card');seen('1 optional sip');btn('Confirm & continue');
@@ -73,3 +73,19 @@ inject('J','Save a friend: give another player a shield that cancels their next 
 inject('J','Wildcard challenge: invent a harmless challenge for yourself and earn a reward if completed.');btn('Completed');
 inject('J','Water break: everyone may take a moment to hydrate or relax. No penalty.');btn('Continue when ready');assert.equal(get().pendingOutcomes.length,0);
 console.log('PASS all 22 mechanics, private handoffs, spoken and typed categories, quick votes, both story modes, debate, anonymous judging, timers, rules and mission privacy');
+
+// Quick play: one-tap result paths, optional tracked detail, automatic consequence settlement.
+vm.runInContext("session.settings.flow='quick';session.settings.mode='classic';session.settings.penalties={};session.shields={};commit();render()",ctx);
+const played=()=>get().played;
+let before=played();
+inject('V','win a contest');btn('Alex');assert.equal(played(),before+1);assert.equal(get().pendingOutcomes.length,0);assert.equal(get().lastOutcomes[0].playerId,get().players[2].id);assert.equal(get().lastOutcomes[0].key,'sip1');
+inject('T','What is your favorite snack?');btn('Change');let choice=nodes('select').find(n=>n.attrs['aria-label']==='Consequence for Alex');choice.value='point1';const score=get().scores[get().players[2].id];choice.onchange();assert.equal(get().scores[get().players[2].id],score-1);btn('Pass');assert.equal(get().scores[get().players[2].id],score);btn('Done');
+for(const [type,prompt,action] of [['W','fly or teleport','Next card'],['O','Morning workouts','Next card'],['H','A story begins','Next card'],['L','A, B, C','Next card'],['M','Name a snack','Match'],['Q','What is Jeremy’s favorite food?','Julie'],['B','This is ___.','Julie'],['A','Argue cats vs dogs','Julie'],['N','gone camping','Next card']]){before=played();inject(type,prompt);btn(action);assert.equal(played(),before+1,type+' should advance in one tap');assert.equal(get().pendingOutcomes.length,0)}
+inject('F','Name three snacks');btn('Start 5 seconds');btn('Failed attempt');assert.equal(get().lastOutcomes[0].key,'sip1');assert.equal(get().pendingOutcomes.length,0);
+inject('C','animals');btn('Start aloud · 10 seconds');btn('Accepted · next player');assert.equal(get().current.stage,'category');assert.ok(get().current.deadline>Date.now());btn('Stuck / repeat · end round');assert.equal(get().pendingOutcomes.length,0);assert.equal(get().lastOutcomes[0].key,'sip1');
+inject('R','Say Ahoy.','player');btn('Activate rule');btn('Slip');assert.equal(get().rules.length,0);assert.equal(get().pendingOutcomes.length,0);assert.equal(get().lastOutcomes[0].key,'sip2');
+inject('Q','What is Jeremy’s favorite food?');btn('Private predictions');seen('Pass the phone to Jeremy');unseen('favorite food');btn('I’m Jeremy');field('Your answer / prediction','Pizza');btn('Submit');unseen('Pizza');btn('Skip card');
+inject('H','A story begins');btn('Write story');seen('Jeremy continues');btn('Skip');
+inject('Y','Two truths and a lie about holidays');btn('Private round');seen('Pass the phone to Jeremy');btn('I’m Jeremy');seen('Enter two truths and one lie');btn('Skip card');
+inject('I','Choose a snack: chips, cheese, or cookies.');btn('Alex');btn('Record winners');assert.equal(get().lastRewards[0],get().players[2].id);
+console.log('PASS Quick play: one-tap rounds, editable automatic consequences, uninterrupted category timer, personal rule slip and private opt-ins');
