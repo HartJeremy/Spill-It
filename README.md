@@ -1,4 +1,4 @@
-# Spill It 2.4
+# Spill It 2.5
 
 A local, single-device party game for adults. No server or account required.
 Unzip the archive and open index.html to play. For installation as a PWA and
@@ -13,6 +13,7 @@ with access to the device or browser developer tools.
 ## What's new
 
 - 27 packs, 996 distinct catalog prompts, 22 mechanic types, 50 fill-blank responses.
+- Version 2.5 makes Quick play the default: talk aloud, tap once to record most results, and move to the next card. Consequences and rewards appear as a compact summary on the following card. Choose Change to revise or decline the last consequence. Tracked play preserves detailed input and confirmation screens. The catalog remains unchanged. See QUICK_PLAY.md.
 - Version 2.4 introduces five consequence presets, replaceable minor/major consequences, explicit outcome confirmation, points for challenge wins, and four new Plot Twist cards. See OUTCOME_DESIGN.md for the full 22-mechanic policy. Start a new game to use the new defaults and catalog.
 - Version 2.3 makes setup and play more phone-friendly, adds optional spoken group rounds, anonymous blank judging, round-ready timers, direction-aware group play, and two-sided timed debates. The 992-card catalog is unchanged. See UX_REVIEW.md for the individual mechanic review.
 - Version 2.2 revises 247 cards (226 content changes plus 21 explicitly scoped rules). The full editorial change log is in CARD_AUDIT.md.

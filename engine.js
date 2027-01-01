@@ -131,7 +131,7 @@ function preview(card,settings){
  };
  return list[card.type]||['No automatic consequence']
 }
-function initOutcomes(s){s.pendingOutcomes??=[];s.lastRewards??=[];s.lastShields??=[];s.shields??={}}
+function initOutcomes(s){s.pendingOutcomes??=[];s.lastOutcomes??=[];s.lastRewards??=[];s.lastShields??=[];s.shields??={}}
 function validIds(s,ids){return [...new Set(ids||[])].filter(id=>s.order.includes(id))}
 function rewardPlayers(s,ids){if(!rewardEnabled(s.settings))return;for(const id of validIds(s,ids)){s.scores[id]++;s.lastRewards.push(id)}}
 function queuePenalty(s,id,kind,reason,r=Math.random){
@@ -164,7 +164,11 @@ function replaceOutcome(s,id,key){
 function resolveOutcomes(s){
  initOutcomes(s);if(!s.pendingOutcomes.length)return false;
  for(const event of s.pendingOutcomes){const delta=consequences[event.key]?.delta||0;if(delta&&Object.hasOwn(s.scores,event.playerId))s.scores[event.playerId]+=delta}
- s.pendingOutcomes=[];return true
+ s.lastOutcomes=clone(s.pendingOutcomes);s.pendingOutcomes=[];return true
+}
+function reviseLastOutcome(s,id,key){
+ const e=s.lastOutcomes?.find(x=>x.id===id);if(!e||!choicesForPenalty(e.kind).includes(key))return false;
+ const delta=(consequences[key]?.delta||0)-(consequences[e.key]?.delta||0);if(Object.hasOwn(s.scores,e.playerId))s.scores[e.playerId]+=delta;e.key=key;return true
 }
 function start(players,cards,settings){
  if(players.length<2||!cards.length)throw Error('Need two players and a playable deck.');
@@ -196,7 +200,7 @@ function draw(s,r=Math.random){
 }
 function finish(s,{skip=false,winners=[],affected=[],failed=[],rule=false,mission=false}={}){
  initOutcomes(s);if(!s.current||s.finished||s.pendingOutcomes.length)return;
- checkpoint(s); const c=s.current;
+ checkpoint(s); const c=s.current;s.lastOutcomes=[];s.lastSlip=null;
  s.history.push({id:c.id,type:c.type,pack:c.pack,text:c.text});
  if(skip){s.skipped++;s.lastRewards=[];s.lastShields=[]}else{
    s.played++;
@@ -243,14 +247,14 @@ function useWildcard(s,pack){const c=s.current;if(!c||s.pendingOutcomes?.length|
 function reportSlip(s,ruleId,playerId){
  const rule=s.rules.find(r=>r.id===ruleId);
  if(s.pendingOutcomes?.length||!rule||!s.order.includes(playerId)||(rule.target!=null&&rule.target!==playerId))return false;
- checkpoint(s);initOutcomes(s);s.lastRewards=[];s.lastShields=[];s.rules=s.rules.filter(r=>r.id!==ruleId);s.lastSlip={playerId,rule:rule.text};queuePenalty(s,playerId,'major','First rule slip');return true;
+ checkpoint(s);initOutcomes(s);s.lastOutcomes=[];s.lastSlip=null;s.lastRewards=[];s.lastShields=[];s.rules=s.rules.filter(r=>r.id!==ruleId);s.lastSlip={playerId,rule:rule.text};queuePenalty(s,playerId,'major','First rule slip');return true;
 }
-function claimMission(s,id){if(!s.missions?.[id]||s.pendingOutcomes?.length)return false;checkpoint(s);initOutcomes(s);s.lastRewards=[];s.lastShields=[];delete s.missions[id];rewardPlayers(s,[id]);return true}
+function claimMission(s,id){if(!s.missions?.[id]||s.pendingOutcomes?.length)return false;checkpoint(s);initOutcomes(s);s.lastOutcomes=[];s.lastSlip=null;s.lastRewards=[];s.lastShields=[];delete s.missions[id];rewardPlayers(s,[id]);return true}
 function voteResult(entries){const counts={};for(const v of Object.values(entries))if(v!=='— passed —')counts[v]=(counts[v]||0)+1;const max=Math.max(0,...Object.values(counts));return {counts,winners:Object.keys(counts).filter(k=>counts[k]===max)}}
 function submit(s,id,value){const c=s.current;if(!c||!s.order.includes(id)||Object.hasOwn(c.entries,id)||typeof value!=='string'||!value.trim())return false;c.entries[id]=value.trim().slice(0,300);return true}
 function timerStart(c,seconds,now=Date.now()){c.deadline=now+seconds*1000;c.remaining=null}
 function timerPause(c,now=Date.now()){if(c.deadline!==null){c.remaining=Math.max(0,c.deadline-now);c.deadline=null}}
 function timerResume(c,now=Date.now()){if(c.remaining!==null){c.deadline=now+c.remaining;c.remaining=null}}
 function timerLeft(c,now=Date.now()){return c.deadline!==null?Math.max(0,Math.ceil((c.deadline-now)/1000)):c.remaining!==null?Math.ceil(c.remaining/1000):null}
-root.Spill={titles,levels,modes,consequences,presets,policy,preview,choicesForPenalty,rewardEnabled,applyCardOutcome,replaceOutcome,resolveOutcomes,initOutcomes,clone,shuffle,norm,catalog,pick,start,player,participants,turn,orderFrom,draw,finish,undo,setEffect,useWildcard,reportSlip,claimMission,voteResult,submit,timerStart,timerPause,timerResume,timerLeft};
+root.Spill={titles,levels,modes,consequences,presets,policy,preview,choicesForPenalty,rewardEnabled,applyCardOutcome,replaceOutcome,resolveOutcomes,reviseLastOutcome,initOutcomes,clone,shuffle,norm,catalog,pick,start,player,participants,turn,orderFrom,draw,finish,undo,setEffect,useWildcard,reportSlip,claimMission,voteResult,submit,timerStart,timerPause,timerResume,timerLeft};
 })(typeof module!=='undefined'?module.exports:globalThis);

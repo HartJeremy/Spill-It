@@ -1,4 +1,4 @@
-# Spill It 2.4 — Consequences and rewards
+# Spill It 2.4–2.5 — Consequences and rewards
 
 ## Presets
 
@@ -10,7 +10,7 @@
 | Random | Surprise mini-challenge | Surprise group challenge | +1 point |
 | Casual | None | None | No scoring |
 
-Sips are optional, with any beverage at the player's own pace. No forced consumption, chugging, shots, penalty stacking or punishment for passing. Choose different minor and major defaults in setup, or replace or decline an individual consequence on the result screen. Point losses apply only on confirmation. Results and shields can be undone. Points reward participation and skill; a conversational prompt is not a contest.
+Sips are optional, with any beverage at the player's own pace. No forced consumption, chugging, shots, penalty stacking or punishment for passing. Choose different minor and major defaults in setup, or replace or decline an individual consequence on the result screen. In Tracked play point losses apply only on confirmation. Quick play records point changes immediately, with an editable last-result summary that reconciles score changes. Results and shields can be undone. Points reward participation and skill; a conversational prompt is not a contest.
 
 ## All 22 mechanics
 

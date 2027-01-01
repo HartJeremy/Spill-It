@@ -7,7 +7,7 @@ let cfg=load(KEY,{players:oldNames.filter((x,i,a)=>a.findIndex(y=>y.toLowerCase(
 cfg={players:[],packs:['Warmup'],levels:['Chill','Party'],limit:60,mode:'classic',custom:[],favorites:[],excluded:[],favoritesOnly:false,recent:[],...cfg};
 // The v2.4 default is Classic Party. Existing competitive settings remain.
 if(!cfg.outcomeVersion){cfg.mode=cfg.mode==='points'?'points':'classic';cfg.outcomeVersion=1;cfg.penalties={}}
-cfg.penalties??={};if(!E.modes[cfg.mode])cfg.mode='classic';
+cfg.flow??='quick';cfg.penalties??={};if(!E.modes[cfg.mode])cfg.mode='classic';
 // Replace retired pack selections on upgrade; active games keep their original deck.
 const replacementPacks=['Around the USA','Around the World','Travel & Adventure'];
 if(cfg.packs.includes('New England')){
@@ -16,10 +16,10 @@ if(cfg.packs.includes('New England')){
 for(const key of ['favorites','excluded','recent'])cfg[key]=cfg[key].filter(id=>!id.startsWith('New England:'));
 save(KEY,cfg);
 let session=load(SESSION,null), screen=session?.version===2?'resume':'setup', error='', tick=null;
-let reportingRule=null, missionView=null, holdCleanup=null, openGroups=new Set(['Party starters']), gameToolsOpen=false, setupAdvanced=false;
+let reportingRule=null, missionView=null, holdCleanup=null, openGroups=new Set(['Party starters']), gameToolsOpen=false, setupAdvanced=false, resultEditing=false;
 // Upgrade old timed rules to one group rule; retain personal rules if already scoped.
 if(session?.version===2){
- E.initOutcomes(session);session.settings.penalties??={};
+ E.initOutcomes(session);session.settings.penalties??={};session.settings.flow??='quick';
  const scoped=new Map();
  for(const rule of session.rules||[])scoped.set(rule.target??null,{id:rule.id,text:rule.text,target:rule.target??null});
  session.rules=[...scoped.values()];
@@ -42,6 +42,7 @@ const commit=()=>{if(session?.used){cfg.recent=[...new Set([...(cfg.recent||[]),
 function change(fn){fn();error='';commit();render()}
 function catalog(){return E.catalog({...P,Custom:cfg.custom})}
 function available(){return catalog().filter(c=>cfg.packs.includes(c.pack)&&cfg.levels.includes(c.level)&&c.min<=cfg.players.length&&!cfg.excluded.includes(c.id)&&(!cfg.favoritesOnly||cfg.favorites.includes(c.id))&&(cfg.mode!=='casual'||!(c.type==='J'&&(/bonus point|shield/.test(c.text)))))}
+const quick=()=>session?.settings?.flow!=='tracked';
 const who=id=>E.player(session,id)?.name||'Player';
 function reset(){if(holdCleanup){holdCleanup();holdCleanup=null}app.replaceChildren();clearInterval(tick);tick=null}
 function render(){reset();app.className='screen-'+screen;if(screen==='setup')setup();else if(screen==='resume')resume();else game()}
@@ -64,7 +65,7 @@ function setup(){
  add(app,packs);
  const levels=['Chill','Party','Spicy','Unfiltered','Deep'];
  add(app,box('panel compact-panel',heading('Intensity'),box('row',levels.map(l=>{const b=button(l,()=>change(()=>cfg.levels=cfg.levels.includes(l)?cfg.levels.filter(x=>x!==l):[...cfg.levels,l]),'chip '+(cfg.levels.includes(l)?'selected':''));b.setAttribute('aria-pressed',String(cfg.levels.includes(l)));return b})),text('Chill and Party by default. Adult and personal topics are opt-in.')));
- add(app,box('panel',heading('Game settings'),el('label','','Length'),select([['30','Quick · 30 cards'],['60','Standard · 60 cards'],['100','Long · 100 cards'],['0','Until the deck is exhausted']],String(cfg.limit),v=>change(()=>cfg.limit=+v)),el('label','','Penalty system'),select(Object.entries(E.modes),cfg.mode,v=>change(()=>{cfg.mode=v;cfg.penalties={}})),text(cfg.mode==='casual'?'No penalties or scoring.':'Minor: '+E.consequences[E.policy(cfg,'minor')].label+' · Major: '+E.consequences[E.policy(cfg,'major')].label),cfg.mode!=='casual'?button('Customize consequences',()=>{setupAdvanced=!setupAdvanced;render()},'secondary'):null));
+ add(app,box('panel',heading('Game settings'),el('label','','Length'),select([['30','Quick · 30 cards'],['60','Standard · 60 cards'],['100','Long · 100 cards'],['0','Until the deck is exhausted']],String(cfg.limit),v=>change(()=>cfg.limit=+v)),el('label','','Play style'),select([['quick','Quick play · talk and tap'],['tracked','Tracked play · detailed rounds']],cfg.flow,v=>change(()=>cfg.flow=v)),el('label','','Penalty system'),select(Object.entries(E.modes),cfg.mode,v=>change(()=>{cfg.mode=v;cfg.penalties={}})),text(cfg.mode==='casual'?'No penalties or scoring.':'Minor: '+E.consequences[E.policy(cfg,'minor')].label+' · Major: '+E.consequences[E.policy(cfg,'major')].label),cfg.mode!=='casual'?button('Customize consequences',()=>{setupAdvanced=!setupAdvanced;render()},'secondary'):null));
  const custom=input('Write a custom question');
  let customPanel=box('panel',heading('Custom cards'),box('row',box('grow',custom),button('Add',()=>{let v=custom.value.trim();if(v&&!cfg.custom.some(q=>E.norm(q)===E.norm(v)))change(()=>{cfg.custom.push(v);if(!cfg.packs.includes('Custom'))cfg.packs.push('Custom')})},'secondary')),box('stack',cfg.custom.map((q,i)=>box('row',box('grow',text(q,'')),button('Remove',()=>change(()=>cfg.custom.splice(i,1)),'chip')))));
  if(cfg.excluded.length)add(customPanel,button('Restore excluded cards ('+cfg.excluded.length+')',()=>change(()=>cfg.excluded=[]),'ghost'));
@@ -75,18 +76,19 @@ function setup(){
   add(app,settings);
  }
  if(setupAdvanced)add(app,box('panel',button(cfg.favoritesOnly?'✓ Favorites only':'Favorites only ('+cfg.favorites.length+')',()=>change(()=>cfg.favoritesOnly=!cfg.favoritesOnly),cfg.favoritesOnly?'selected':'')),customPanel);
- add(app,box('setup-action stack',text(ready.length+' playable · '+cfg.players.length+' players'+(cfg.limit&&ready.length<cfg.limit?' · shorter deck':'')),error?text(error,'error'):null,button('Start game',()=>{if(cfg.players.length<2||!ready.length){error='Add at least two players and choose playable packs and intensities.';render();return}session=E.start(cfg.players,ready,{limit:cfg.limit,mode:cfg.mode,penalties:{...cfg.penalties},recent:cfg.recent.slice(-150)});E.draw(session);screen='game';commit();render();window.scrollTo(0,0)},'primary')));
+ add(app,box('setup-action stack',text(ready.length+' playable · '+cfg.players.length+' players'+(cfg.limit&&ready.length<cfg.limit?' · shorter deck':'')),error?text(error,'error'):null,button('Start game',()=>{if(cfg.players.length<2||!ready.length){error='Add at least two players and choose playable packs and intensities.';render();return}session=E.start(cfg.players,ready,{limit:cfg.limit,mode:cfg.mode,flow:cfg.flow,penalties:{...cfg.penalties},recent:cfg.recent.slice(-150)});E.draw(session);screen='game';commit();render();window.scrollTo(0,0)},'primary')));
 }
 function resume(){add(app,el('h1','','Spill It'),box('panel',heading('A game is waiting'),text(session.played+' cards completed · '+session.players.map(p=>p.name).join(', ')),button('Resume game',()=>change(()=>screen='game'),'primary'),button('Discard and start over',()=>{if(confirm('Discard the current session?'))change(()=>{session=null;screen='setup'})},'ghost')))}
 function refresh(fn){fn();commit();render()}
-function complete(winners=[],rule=false,mission=false,extra={}){gameToolsOpen=false;reportingRule=null;refresh(()=>E.finish(session,{winners,rule,mission,...extra}));window.scrollTo(0,0)}
+function settle(){if(quick()&&session.pendingOutcomes?.length)E.resolveOutcomes(session)}
+function complete(winners=[],rule=false,mission=false,extra={}){gameToolsOpen=false;reportingRule=null;resultEditing=false;refresh(()=>{E.finish(session,{winners,rule,mission,...extra});settle()});window.scrollTo(0,0)}
 function fail(ids,winners=[]){complete(winners,false,false,{failed:ids})}
 function affected(ids){complete([],false,false,{affected:ids})}
-function skip(){gameToolsOpen=false;reportingRule=null;refresh(()=>E.finish(session,{skip:true}));window.scrollTo(0,0)}
-function finishScreen(){add(app,box('finish stack',el('h2','','That’s the deck.'),text(session.played+' completed · '+session.skipped+' skipped'),E.rewardEnabled(session.settings)?scores():null,button('Play again',()=>change(()=>{session=null;screen='setup'}),'primary'),button('Previous card',()=>refresh(()=>session=E.undo(session)),'ghost',!session.undo.length)))}
+function skip(){gameToolsOpen=false;reportingRule=null;resultEditing=false;refresh(()=>E.finish(session,{skip:true}));window.scrollTo(0,0)}
+function finishScreen(){if(quick())add(app,quickResult());add(app,box('finish stack',el('h2','','That’s the deck.'),text(session.played+' completed · '+session.skipped+' skipped'),E.rewardEnabled(session.settings)?scores():null,button('Play again',()=>change(()=>{session=null;screen='setup'}),'primary'),button('Previous card',()=>refresh(()=>session=E.undo(session)),'ghost',!session.undo.length)))}
 function scores(){return box('panel',heading('Scoreboard'),[...session.players].sort((a,b)=>session.scores[b.id]-session.scores[a.id]).map(p=>box('score',el('span','',p.name),el('strong','',String(session.scores[p.id])))))}
 function game(){
- if(session.pendingOutcomes?.length){outcomeScreen();return}
+ if(session.pendingOutcomes?.length){if(quick()){settle();commit()}else{outcomeScreen();return}}
  if(session.finished){finishScreen();return}const c=session.current;if(!c){E.draw(session);commit();if(!session.current){render();return}}
  const card=session.current;
  if(missionView){pendingMissionScreen();return}
@@ -94,6 +96,7 @@ function game(){
  if(card.type==='Z'||['handoff','answer','reveal-handoff','lie-entry','lie-select','lie-handoff'].includes(card.stage)){
    add(app,box('private-header',el('span','logo-small','Spill It'),text('Private round · '+(session.played+1))));
    if(card.stage==='answer'||card.stage==='lie-entry'||card.stage==='lie-select')add(app,box('private-prompt',el('span','tag',card.pack),heading(E.titles[card.type]),text(formatPrompt(card),''),outcomePreview(card)));
+   if(quick()&&card.stage==='prompt')add(app,quickResult());
    interaction(card);
    if(card.type!=='Z')add(app,button('Skip card',skip,'ghost'));
    return;
@@ -104,14 +107,14 @@ function game(){
  const max=session.settings.limit?Math.min(session.settings.limit,session.cards.length):session.cards.length;
  const progress=box('progress',box(''));progress.firstChild.style.width=Math.min(100,session.played/max*100)+'%';
  add(app,box('row between',text('Card '+(session.played+1)+' / '+max),text('Turn: '+who(card.p),'turn-name')),progress);
- if(session.lastSlip)add(app,box('panel slip-result',box('row between',heading('Rule ended · '+who(session.lastSlip.playerId)),button('Dismiss',()=>refresh(()=>session.lastSlip=null),'ghost chip')),text('First slip recorded.')));
- if(session.lastRewards?.length||session.lastShields?.length)add(app,rewardSummary());
+ if(!quick()&&session.lastSlip)add(app,box('panel slip-result',box('row between',heading('Rule ended · '+who(session.lastSlip.playerId)),button('Dismiss',()=>refresh(()=>session.lastSlip=null),'ghost chip')),text('First slip recorded.')));
+ if(quick())add(app,quickResult());else if(session.lastRewards?.length||session.lastShields?.length)add(app,rewardSummary());
  if(session.rules.length){
    const rules=box('active-rules');
    for(const r of session.rules){
      const label=r.target==null?'Everyone':who(r.target);
-     add(rules,box('rule-summary',box('grow',el('strong','','Rule · '+label),text(r.text,'rule-text')),button('Slip',()=>{reportingRule=reportingRule===r.id?null:r.id;render()},'chip')));
-     if(reportingRule===r.id){const ids=r.target==null?session.order:[r.target];add(rules,box('panel slip-picker',heading('Who slipped first?'),box('row',ids.map(id=>button(who(id),()=>refresh(()=>{E.reportSlip(session,r.id,id);reportingRule=null}),'chip'))),button('Cancel',()=>{reportingRule=null;render()},'ghost'),button('Remove rule without a slip',()=>refresh(()=>{session.rules=session.rules.filter(x=>x.id!==r.id);reportingRule=null}),'ghost')))}
+     add(rules,box('rule-summary',box('grow',el('strong','','Rule · '+label),text(r.text,'rule-text')),button('Slip',()=>{if(quick()&&r.target!=null)refresh(()=>{E.reportSlip(session,r.id,r.target);resultEditing=false;settle()});else{reportingRule=reportingRule===r.id?null:r.id;render()}},'chip')));
+     if(reportingRule===r.id){const ids=r.target==null?session.order:[r.target];add(rules,box('panel slip-picker',heading('Who slipped first?'),box('row',ids.map(id=>button(who(id),()=>refresh(()=>{E.reportSlip(session,r.id,id);resultEditing=false;settle();reportingRule=null}),'chip'))),button('Cancel',()=>{reportingRule=null;render()},'ghost'),button('Remove rule without a slip',()=>refresh(()=>{session.rules=session.rules.filter(x=>x.id!==r.id);reportingRule=null}),'ghost')))}
    }
    add(app,rules);
  }
@@ -123,7 +126,7 @@ function game(){
    let choices=[...new Set(session.cards.filter(x=>!session.used.includes(x.id)).map(x=>x.pack))];
    if(choices.length){let sel=select(choices.map(p=>[p,p]),choices[0],()=>{});add(app,box('panel',heading('Saved wildcard'),text('Replace this card with a card from a chosen pack.'),sel,button('Use wildcard',()=>refresh(()=>E.useWildcard(session,sel.value)),'secondary')))}
  }
- if(Object.keys(session.missions||{}).length)add(app,box('panel',heading('Pending secret missions'),Object.keys(session.missions).map(id=>box('row between',text(who(id)+' · before end of next turn'),button('Private mission',()=>{missionView={id,ready:false};render()},'chip')))));
+ if(Object.keys(session.missions||{}).length)add(app,quick()?box('row',Object.keys(session.missions).map(id=>button(who(id)+' · secret mission',()=>{missionView={id,ready:false};render()},'chip'))):box('panel',heading('Pending secret missions'),Object.keys(session.missions).map(id=>box('row between',text(who(id)+' · before end of next turn'),button('Private mission',()=>{missionView={id,ready:false};render()},'chip')))));
  if(['T','S','E'].includes(card.type)){
    add(app,box('quick-note',text(card.type==='N'?'Raise a hand if you have. Share a story if you want.':card.type==='T'||card.type==='S'?'Share an answer, or pass.':'Complete the prompt together, or pass.')));
    add(app,box('action-dock',button('Next card',()=>complete(),'primary'),box('game-footer',button('Undo',()=>refresh(()=>session=E.undo(session)),'ghost',!session.undo.length),button('Skip',skip,'ghost'))));return;
@@ -132,6 +135,15 @@ function game(){
  add(app,box('game-footer',button('Undo',()=>refresh(()=>session=E.undo(session)),'ghost',!session.undo.length),button('Skip',skip,'ghost')));
 
 
+}
+function quickResult(){
+ const events=session.lastOutcomes||[], rewards=session.lastRewards||[], shields=session.lastShields||[];
+ if(!events.length&&!rewards.length&&!shields.length&&!session.lastSlip)return null;
+ const lines=[...events.map(e=>who(e.playerId)+' · '+E.consequences[e.key].label+(['question','group','dare','slogan','impression'].includes(e.key)?' — '+E.consequences[e.key].description:'')),...rewards.map(id=>who(id)+' +1 point'),...shields.map(id=>who(id)+' · shield used')];
+ if(session.lastSlip)lines.unshift('Rule ended · '+who(session.lastSlip.playerId));
+ const b=box('quick-result',box('row between',box('grow',text(lines.join(' · '),'result-line')),events.length?button(resultEditing?'Done':'Change',()=>{resultEditing=!resultEditing;render()},'ghost chip'):null));
+ if(resultEditing)for(const e of events){const sel=select(E.choicesForPenalty(e.kind).map(k=>[k,E.consequences[k].label]),e.key,v=>refresh(()=>E.reviseLastOutcome(session,e.id,v)));sel.setAttribute('aria-label','Consequence for '+who(e.playerId));add(b,box('row',box('grow',text(who(e.playerId)),text(E.consequences[e.key].description),sel),button('Pass',()=>refresh(()=>E.reviseLastOutcome(session,e.id,'none')),'chip')))}
+ return b
 }
 function outcomePreview(c){return box('outcome-preview',E.preview(c,session.settings).map(line=>text(line,'outcome-line')))}
 function rewardSummary(){
@@ -234,6 +246,27 @@ function timerUI(c,seconds,onExpire){
 }
 function interaction(c){
  const type=c.type;
+ if(quick()&&!c.forceDetailed&&c.stage==='prompt'&&['V','W','O','M','Q','B','I','Y','H','L','N','A'].includes(type)){
+   const next=()=>complete();
+   const controls=box('quick-actions');
+   const more=(label,fn)=>button(label,fn,'ghost chip');
+   const pickWinner=(ids,fn)=>box('choice-grid',ids.map(id=>button(who(id),()=>fn(id),'choice')));
+   const multi=(label,ids,fn)=>{c.quickSelected??=[];return [box('row',ids.map(id=>button(who(id),()=>refresh(()=>c.quickSelected=c.quickSelected.includes(id)?c.quickSelected.filter(x=>x!==id):[...c.quickSelected,id]),'chip '+(c.quickSelected.includes(id)?'selected':'')))),button(c.quickSelected.length?label:'No result · next card',()=>fn(c.quickSelected),'primary')]};
+   if(type==='V')add(controls,text('On three, point to your pick. Tap the most voted player.'),pickWinner(session.order,id=>affected([id])),button('Tie / no consensus',next,'secondary'),more('Private vote',()=>begin(c,'handoff',{voters:E.orderFrom(session,c.p)})));
+   if(type==='W'||type==='O')add(controls,text('Say your choice aloud together.'),button('Next card',next,'primary'),more('Private vote',()=>begin(c,'handoff',{voters:E.orderFrom(session,c.p)})));
+   if(type==='M')add(controls,text(who(c.p)+' and '+who(c.q)+': answer together on three.'),box('choice-grid',button('Match',()=>complete([c.p,c.q]),'primary'),button('No match',next,'secondary')),more('Private answers',()=>begin(c,'handoff',{voters:[c.p,c.q]})));
+   if(type==='Q'||type==='B')add(controls,text(type==='Q'?'Everyone guesses aloud; '+who(c.p)+' reveals their answer and picks the closest.':'Make up a funny answer aloud; '+who(c.p)+' picks the favorite.'),pickWinner(session.order.filter(id=>id!==c.p),id=>complete([id])),button('No winner / next card',next,'secondary'),more(type==='Q'?'Private predictions':'Private answer cards',()=>begin(c,'handoff',{voters:E.orderFrom(session,c.p).filter(id=>type==='Q'||id!==c.p)})));
+   if(type==='I'||type==='Y')add(controls,text(type==='I'?'Say your choices at the same time. Select anyone with a unique answer.':who(c.p)+' says two truths and a lie. Select everyone who guessed the lie.'),multi('Record winners',session.order.filter(id=>type!=='Y'||id!==c.p),ids=>complete(ids)),more('Private round',()=>type==='I'?begin(c,'handoff',{voters:E.orderFrom(session,c.p)}):begin(c,'detailed')));
+   if(type==='H'||type==='L')add(controls,text(type==='H'?'Go around the group, adding a sentence each.':'Discuss your rankings aloud.'),button('Next card',next,'primary'),more(type==='H'?'Write story':'Rank on phone',()=>type==='H'?begin(c,'story',{storyMode:'typed',story:[],storyIndex:0,storyOrder:E.orderFrom(session,c.p)}):begin(c,'rank')));
+   if(type==='N'){
+     const key=E.policy(session.settings,'minor'), track=!['none','sip1','sip2'].includes(key)||Object.keys(session.shields||{}).length;
+     add(controls,text(track?'Raise your hand if you have. Only select players who opt in.':key==='none'?'Raise your hand if you have. Share a story.':'Raise your hand if you have. Optional sip of any beverage; anyone can pass.'),track?multi('Record players',session.order,ids=>affected(ids)):button('Next card',next,'primary'));
+     if(!track&&key!=='none')add(controls,more('Record players',()=>begin(c,'record-players')));
+   }
+   if(type==='A')add(controls,text(who(c.p)+' argues in favor; '+who(c.q)+' argues against. Let the room choose.'),pickWinner([c.p,c.q],id=>complete([id])),button('Tie / next card',next,'secondary'),more('Timed debate',()=>begin(c,'debate-first',{deadline:Date.now()+20000,remaining:null})));
+   add(app,controls);return;
+ }
+ if(c.stage==='detailed'){c.stage='prompt';c.forceDetailed=true;commit()}
  if(type==='Z'){
    if(c.stage==='prompt'){passScreen(who(c.p),'A secret mission is waiting. Do not show the screen to the group.',()=>begin(c,'mission-ready'));add(app,button('Skip mission',skip,'ghost'));return}
    const accept=button('Accept and hide',()=>complete([],false,true),'primary',true);
@@ -265,11 +298,11 @@ function interaction(c){
  }
  if(type==='C'){
   const setupCategory=mode=>begin(c,'category-ready',{categoryMode:mode,categoryOrder:E.orderFrom(session,c.p),answers:[],categoryIndex:0,deadline:null,remaining:null});
-  if(c.stage==='prompt'){panel(text('Take turns naming an answer. No repeats. 10 seconds each.'),button('Play aloud',()=>setupCategory('spoken'),'primary'),button('Type answers instead',()=>setupCategory('typed'),'secondary'));return}
+  if(c.stage==='prompt'){panel(text('Take turns naming an answer. No repeats. 10 seconds each.'),button(quick()?'Start aloud · 10 seconds':'Play aloud',()=>quick()?begin(c,'category',{categoryMode:'spoken',categoryOrder:E.orderFrom(session,c.p),answers:[],categoryIndex:0,deadline:Date.now()+10000,remaining:null}):setupCategory('spoken'),'primary'),button('Type answers instead',()=>setupCategory('typed'),'secondary'));return}
   let id=c.categoryOrder[c.categoryIndex%c.categoryOrder.length];let a=input('New answer');let msg=el('p','error','');
-  const advance=answer=>refresh(()=>{c.answers.push({id,answer});c.categoryIndex++;c.stage='category-ready';c.deadline=null;c.remaining=null});
-  let submit=()=>{if(!a.value.trim()||E.timerLeft(c)===0)return;if(c.answers.some(x=>E.norm(x.answer||'')===E.norm(a.value))){begin(c,'category-ended',{categoryFailed:true,categoryReason:'repeat'});return}advance(a.value.trim())};
-  const end=(failed=false)=>begin(c,'category-ended',{categoryFailed:failed});
+  const advance=answer=>refresh(()=>{c.answers.push({id,answer});c.categoryIndex++;c.stage=quick()&&c.categoryMode==='spoken'?'category':'category-ready';c.deadline=c.stage==='category'?Date.now()+10000:null;c.remaining=null});
+  let submit=()=>{if(!a.value.trim()||E.timerLeft(c)===0)return;if(c.answers.some(x=>E.norm(x.answer||'')===E.norm(a.value))){if(quick())fail([id],c.categoryIndex?[c.categoryOrder[(c.categoryIndex-1)%c.categoryOrder.length]]:[]);else begin(c,'category-ended',{categoryFailed:true,categoryReason:'repeat'});return}advance(a.value.trim())};
+  const end=(failed=false)=>quick()?(failed?fail([id],c.categoryIndex?[c.categoryOrder[(c.categoryIndex-1)%c.categoryOrder.length]]:[]):complete()):begin(c,'category-ended',{categoryFailed:failed});
   if(c.stage==='category-ended'){panel(heading(who(id)+' ended the round'),text(c.categoryReason==='repeat'?'Repeated answer · '+c.answers.length+' accepted answers':c.answers.length+' accepted answers'),button('Next card',()=>c.categoryFailed?fail([id],c.categoryIndex?[c.categoryOrder[(c.categoryIndex-1)%c.categoryOrder.length]]:[]):complete(),'primary'));return}
   if(c.stage==='category-ready'){panel(heading(who(id)+' is next'),text(c.categoryMode==='spoken'?'Say the answer aloud; the group checks for repeats.':'Type a new answer. Repeats are checked automatically.'),button('Start 10 seconds',()=>{begin(c,'category',{deadline:Date.now()+10000,remaining:null})},'primary'),button('End round',()=>end(false),'ghost'));return}
   a.onkeydown=e=>{if(e.key==='Enter')submit()};
