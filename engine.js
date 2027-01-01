@@ -62,7 +62,8 @@ function catalog(packs){
    const min=['B','H','I','Y'].includes(type)?3:2;
    const level=levels[pack]||(['D','R','X','J','F','V','A'].includes(type)?'Party':'Chill');
    let hash=2166136261; for(const ch of key){hash=Math.imul(hash^ch.charCodeAt(0),16777619)}
-   out.push({id:pack+':'+(hash>>>0).toString(36),pack,type,text,min,level});
+   const scope=type==='R'&&text.startsWith('{p}:')?'player':type==='R'?'everyone':null;
+   out.push({id:pack+':'+(hash>>>0).toString(36),pack,type,text,min,level,...(scope?{scope}:{})});
   });
  }
  return out;
@@ -88,7 +89,7 @@ function start(players,cards,settings){
  if(players.length<2||!cards.length)throw Error('Need two players and a playable deck.');
  if(new Set(players.map(p=>p.name.toLowerCase().trim())).size!==players.length)throw Error('Player names must be unique.');
  if(new Set(players.map(p=>p.id)).size!==players.length)throw Error('Player IDs must be unique.');
- return {version:2,players:clone(players),order:players.map(p=>p.id),cards:clone(cards),used:[],history:[],rules:[],scores:Object.fromEntries(players.map(p=>[p.id,0])),index:0,direction:1,played:0,skipped:0,settings:clone(settings),missions:{},current:null,finished:false,preferred:null,pendingNext:null,joint:{},passes:{},undo:[]};
+ return {version:2,players:clone(players),order:players.map(p=>p.id),cards:clone(cards),used:[],history:[],rules:[],lastSlip:null,scores:Object.fromEntries(players.map(p=>[p.id,0])),index:0,direction:1,played:0,skipped:0,settings:clone(settings),missions:{},current:null,finished:false,preferred:null,pendingNext:null,joint:{},passes:{},undo:[]};
 }
 function player(s,id){return s.players.find(p=>p.id===id)}
 function participants(s){return s.order.map(id=>player(s,id))}
@@ -105,7 +106,7 @@ function draw(s,r=Math.random){
  if(!c){s.finished=true;return null}
  s.preferred=null;const p=turn(s),q=shuffle(s.order.filter(id=>id!==p),r)[0];
  s.used.push(c.id);
- const text=c.text.replace(/\{p\}/g,player(s,p).name).replace(/\{q\}/g,player(s,q).name);
+ const text=(c.type==='R'?c.text.replace(/^(?:Everyone|\{p\}):\s*/, ''):c.text).replace(/\{p\}/g,player(s,p).name).replace(/\{q\}/g,player(s,q).name);
  const partners=s.joint[p]? [s.joint[p]]:[];
  if(partners.length&&['T','S'].includes(c.type))delete s.joint[p];
  s.current={...c,p,q,text,partners:['T','S'].includes(c.type)?partners:[],stage:'prompt',entries:{},voters:[],choice:null,deadline:null,remaining:null,result:null};
@@ -118,8 +119,11 @@ function finish(s,{skip=false,winners=[],rule=false,mission=false}={}){
  if(skip){s.skipped++}else{
    s.played++;
    if(s.settings.mode==='points')for(const id of new Set(winners)){if(id in s.scores)s.scores[id]++}
-   s.rules=s.rules.filter(x=>x.until>s.played);
-   if(rule)s.rules.push({id:c.id,text:c.text,until:s.played+6});
+   if(rule){
+     const target=c.scope==='player'?c.p:null;
+     s.rules=s.rules.filter(x=>(x.target??null)!==target);
+     s.rules.push({id:c.id,text:c.text,target});
+   }
    s.missions??={};
    if(s.missions[c.p])delete s.missions[c.p];
    if(mission)s.missions[c.p]={text:c.text};
@@ -149,12 +153,17 @@ function setEffect(s,action,target){
  }
  finish(s);s.undo[s.undo.length-1]=before;return true;
 }
+function reportSlip(s,ruleId,playerId){
+ const rule=s.rules.find(r=>r.id===ruleId);
+ if(!rule||!s.order.includes(playerId)||(rule.target!=null&&rule.target!==playerId))return false;
+ checkpoint(s);s.rules=s.rules.filter(r=>r.id!==ruleId);s.lastSlip={playerId,sips:2,rule:rule.text};return true;
+}
 function claimMission(s,id){if(!s.missions?.[id])return false;delete s.missions[id];if(s.settings.mode==='points')s.scores[id]++;return true}
-function voteResult(entries){const counts={};for(const v of Object.values(entries))counts[v]=(counts[v]||0)+1;const max=Math.max(0,...Object.values(counts));return {counts,winners:Object.keys(counts).filter(k=>counts[k]===max)}}
+function voteResult(entries){const counts={};for(const v of Object.values(entries))if(v!=='— passed —')counts[v]=(counts[v]||0)+1;const max=Math.max(0,...Object.values(counts));return {counts,winners:Object.keys(counts).filter(k=>counts[k]===max)}}
 function submit(s,id,value){const c=s.current;if(!c||!s.order.includes(id)||Object.hasOwn(c.entries,id)||typeof value!=='string'||!value.trim())return false;c.entries[id]=value.trim().slice(0,300);return true}
 function timerStart(c,seconds,now=Date.now()){c.deadline=now+seconds*1000;c.remaining=null}
 function timerPause(c,now=Date.now()){if(c.deadline!==null){c.remaining=Math.max(0,c.deadline-now);c.deadline=null}}
 function timerResume(c,now=Date.now()){if(c.remaining!==null){c.deadline=now+c.remaining;c.remaining=null}}
 function timerLeft(c,now=Date.now()){return c.deadline!==null?Math.max(0,Math.ceil((c.deadline-now)/1000)):c.remaining!==null?Math.ceil(c.remaining/1000):null}
-root.Spill={titles,levels,clone,shuffle,norm,catalog,pick,start,player,participants,turn,draw,finish,undo,setEffect,claimMission,voteResult,submit,timerStart,timerPause,timerResume,timerLeft};
+root.Spill={titles,levels,clone,shuffle,norm,catalog,pick,start,player,participants,turn,draw,finish,undo,setEffect,reportSlip,claimMission,voteResult,submit,timerStart,timerPause,timerResume,timerLeft};
 })(typeof module!=='undefined'?module.exports:globalThis);

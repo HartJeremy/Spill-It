@@ -1,4 +1,4 @@
-# Spill It 2.1
+# Spill It 2.2
 
 A local, single-device party game for adults. No server or account required.
 Unzip the archive and open index.html to play. For installation as a PWA and
@@ -13,6 +13,7 @@ with access to the device or browser developer tools.
 ## What's new
 
 - 27 packs, 992 distinct catalog prompts, 22 mechanic types, 50 fill-blank responses.
+- Version 2.2 revises 247 cards (226 content changes plus 21 explicitly scoped rules). The full editorial change log is in CARD_AUDIT.md.
 - Twelve expansion packs: Hot Takes, Story Time, How Well Do You Know Me?, Unhinged,
   Confessions, Plot Twist, Couples, Adulting, 2010s, Around the USA, Around the World, Travel & Adventure.
 - Version 2.1 replaces the 25-card New England pack with three 40-card
@@ -28,8 +29,15 @@ with access to the device or browser developer tools.
   or repeated themes can still recur across games.
 - Private voting and prediction, individual fill-blank hands, judging, mind meld,
   category rounds with duplicate rejection, timed challenges, rankings, story
-  chains, two truths and a lie, odd-one-out voting, secret missions, active
-  rules, and actionable turn-order/pack wildcards.
+  chains, two truths and a lie, odd-one-out voting, private hold-to-view secret
+  missions, first-slip rules, and actionable turn-order/pack wildcards.
+- Rules apply to Everyone or an individual player; only one group rule and one
+  rule per player can be active. A new rule replaces its matching scope. Tap
+  Report slip and select the first player to slip; the rule ends and the app
+  displays two sips of any beverage, or pass. There is no turn countdown.
+- Private answers use full-screen handoffs between players and before revealing
+  results. Secret mission text only appears while the hold button is pressed.
+  This is visual privacy, not encryption or device authentication.
 - Progress, unique player names, resumable session, undo (last 20 transitions),
   favorites, excluded-card recovery, custom questions, intensity filter.
 - Points are for selected challenge winners only; conversation prompts do not
