@@ -45,14 +45,16 @@ button{cursor:pointer}.go,[aria-pressed=true]{background:#ffd23f;color:#231447;b
 <script src="cards.js"></script>
 <script>
 const $=id=>document.getElementById(id),C=["#ffd23f","#ff8fb1","#7ee0c3","#9ecbff","#ffa552"];
-let names=[],on=new Set(["Warmup"]),deck=[],rules=[],turn=0,n=0;
+let names=[],on=new Set((()=>{try{return JSON.parse(localStorage.spillOn)}catch(e){return ["Warmup"]}})()),deck=[],rules=[],turn=0,n=0;
 try{names=JSON.parse(localStorage.spill)||[]}catch(e){}
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 function btn(t,f){const b=document.createElement("button");b.textContent=t;b.onclick=f;return b}
 function draw(){
 $("players").replaceChildren(...names.map((x,i)=>btn(x+" ✕",()=>{names.splice(i,1);draw()})));
 $("packs").replaceChildren(...Object.keys(P).map(k=>{const b=btn(k,()=>{on.has(k)?on.delete(k):on.add(k);draw()});b.setAttribute("aria-pressed",on.has(k));return b}));
-try{localStorage.spill=JSON.stringify(names)}catch(e){}}
+const all=Object.keys(P).every(k=>on.has(k)||!P[k].length);
+$("packs").append(btn(all?"Clear all":"Select all",()=>{on=new Set(all?[]:Object.keys(P).filter(k=>P[k].length));draw()}));
+try{localStorage.spill=JSON.stringify(names);localStorage.spillOn=JSON.stringify([...on])}catch(e){}}
 function add(){const v=$("name").value.trim();if(v){names.push(v);$("name").value="";draw()}}
 function next(){
 if(!deck.length)deck=shuffle([...on].flatMap(k=>P[k]));
