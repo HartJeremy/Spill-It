@@ -202,6 +202,47 @@ V|marry a stranger in Vegas
 D|{p} and {q}: hum a song. The other guesses, or both sip.
 G|{p}, invent a toast. If people cheer, give out 3 sips.
 T|{p}, do your best impression of {q}. If nobody gets it, sip.`,
+Random:`X|{p}, talk in slow motion until your next turn.
+X|Everyone strike a statue pose. The first to move sips.
+X|{p}, speak only in questions until your next turn.
+X|{p}, do your best robot walk across the room.
+X|Everyone make an animal noise. The quietest sips.
+X|{p}, narrate what {q} is doing like a nature show.
+X|{p}, give a 20-second acceptance speech for a spoon.
+X|{p}, invent a handshake with {q}.
+X|{p}, sell the nearest object like an infomercial.
+X|{p}, talk like a movie trailer voice for one round.
+X|{p}, draw a cat in the air with your elbow. {q} rates it.
+X|{p}, do a dramatic weather report about this room.
+X|{p}, make up a dance move and name it. Everyone copies it.
+X|{p}, say the alphabet backward from J or sip.
+X|{p}, balance something safe on your head until your next turn.
+X|{p}, compliment everyone in under 30 seconds.
+X|{p}, do your best evil laugh. No applause, take a sip.
+X|{p}, act like a cat until someone pets the air near you.
+X|{p}, make {q} laugh in 15 seconds or sip.
+X|{p}, introduce {q} like a wrestling announcer.
+X|{p}, sing your next sentence like an opera.
+X|{p}, do five jumping jacks or take a sip.
+X|{p}, mime your morning routine. The room guesses each step.
+X|{p}, come up with a new name for {q}. Use it for a round.
+X|{p}, say a tongue twister three times fast.
+X|Pretend the floor is lava. Last one with feet up sips.
+X|Everyone freeze. The first to talk sips.
+X|{p}, point to something red. Last one to do it sips.
+X|{p}, high-five everyone or sip once for each miss.
+X|Group challenge: count to 20, one voice at a time. Overlap and all sip.
+X|Group challenge: name 15 animals in 20 seconds or all sip.
+X|Wild card for {p}: start a toast. Everyone adds one word.
+X|Wild card for {p}: you’re immune to the next penalty.
+X|Wild card for {p}: pass your next penalty to {q}.
+X|Wild card for {p}: everyone swaps a sip of drink for a sip of water.
+X|{p}, think of a number from 1 to 10. {q} guesses
+X|{p},  a miss means {q} sips.
+X|{p}, heads or tails: {q} calls it, you flip or pick. Loser sips.
+X|{p}, name five things in this room that are round, in ten seconds.
+X|{p}, do your best slow-motion high-five with {q}.
+X|{p}, tell a joke. If nobody laughs, sip.`,
 "Fill the Blank":`B|Sorry I’m late, there was ___.
 B|The museum’s newest exhibit: ___.
 B|My villain origin story began with ___.
@@ -603,5 +644,5 @@ N|danced alone in the kitchen
 T|{p}, hum a song. First correct guesser gives out 2 sips.
 E|Name a favorite song in three seconds or sip.`,
 };
-const K={B:["Fill the Blank",t=>`{p} judges. “${t}” Shout your answers. The winner gives out 2 sips.`],W:["Would You Rather",t=>`Would you rather ${t}? Vote on three. The minority sips.`],V:["Vote",t=>`Point at who’s most likely to ${t}. They take 2 sips.`],C:["Category",t=>`{p} starts: name ${t}. First to stall takes 2 sips.`],N:["Never",t=>`Never have I ever ${t}. Sip if you have.`],T:["Truth"],D:["Duel"],E:["Everyone"],R:["Rule",t=>t+" Break it, take a sip."],G:["Power"]};
+const K={X:["Random"],B:["Fill the Blank",t=>`{p} judges. “${t}” Shout your answers. The winner gives out 2 sips.`],W:["Would You Rather",t=>`Would you rather ${t}? Vote on three. The minority sips.`],V:["Vote",t=>`Point at who’s most likely to ${t}. They take 2 sips.`],C:["Category",t=>`{p} starts: name ${t}. First to stall takes 2 sips.`],N:["Never",t=>`Never have I ever ${t}. Sip if you have.`],T:["Truth"],D:["Duel"],E:["Everyone"],R:["Rule",t=>t+" Break it, take a sip."],G:["Power"]};
 for(const k in P)P[k]=P[k].split("\n").map(l=>{const [c,t]=l.split("|");return [K[c][0],K[c][1]?K[c][1](t):t]});

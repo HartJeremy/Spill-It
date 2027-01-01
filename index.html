@@ -44,6 +44,7 @@ button{cursor:pointer}.go,[aria-pressed=true]{background:#ffd23f;color:#231447;b
 <main id="game" hidden>
 <div id="rules"></div>
 <button id="card"><b id="type"></b><span id="text"></span><small>Tap for the next card</small></button>
+<button id="skip">Skip card</button>
 <button id="quit">End game</button>
 </main>
 <script src="cards.js"></script>
@@ -60,12 +61,13 @@ const all=Object.keys(P).every(k=>on.has(k)||!P[k].length);
 $("packs").append(btn(all?"Clear all":"Select all",()=>{on=new Set(all?[]:Object.keys(P).filter(k=>P[k].length));draw()}));
 try{localStorage.spill=JSON.stringify(names);localStorage.spillOn=JSON.stringify([...on])}catch(e){}}
 function add(){const v=$("name").value.trim();if(v){names.push(v);$("name").value="";draw()}}
-let shown=0,done=false;
+let shown=0,done=false,prev=[];
+$("skip").onclick=()=>{if(done)return;rules=prev;shown--;turn--;next()};
 function next(){
 if(done){$("quit").onclick();return}
 const max=+$("len").value;
 if(max&&shown>=max){done=true;$("type").textContent="Game over";$("text").textContent="That’s the deck. Raise a glass of anything. Tap to start again.";$("rules").textContent="";return}
-shown++;
+shown++;prev=rules.map(r=>({...r}));
 if(!deck.length)deck=shuffle([...on].flatMap(k=>P[k]));
 rules=rules.filter(r=>--r.left>0);
 const [t,s]=deck.pop(),p=names[turn++%names.length],o=shuffle(names.filter(x=>x!==p))[0];
