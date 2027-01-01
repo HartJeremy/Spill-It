@@ -1,4 +1,99 @@
 const P={
+"70s":`V|have ruled the disco floor
+V|own a pet rock and name it
+V|wear bell-bottoms unironically
+V|join a commune
+C|70s bands
+C|things that were avocado green or harvest gold
+C|70s TV shows
+N|owned a lava lamp
+N|roller skated to disco
+N|listened to an 8-track
+T|{p}, strike your best disco pose. The room rates it; a flop sips twice.
+E|Anyone with a favorite 70s memory shares it or sips.`,
+"80s":`V|survive an 80s montage
+V|have had the biggest hair
+V|win a Rubik’s Cube race
+V|wear shoulder pads to brunch
+C|80s movies
+C|80s toys
+C|one-hit wonders of the 80s
+N|made a mixtape
+N|rewound a tape with a pencil
+N|worn neon on purpose
+T|{p}, do your best moonwalk or take 2 sips.
+E|Anyone with a favorite 80s memory shares it or sips.`,
+"90s":`V|have kept a Tamagotchi alive
+V|have joined a boy band
+V|still own a pager
+V|hoard Beanie Babies
+C|Nickelodeon shows
+C|90s slang
+C|90s video games
+N|used dial-up internet
+N|blown into a game cartridge
+N|had frosted tips or butterfly clips
+T|{p}, make the dial-up internet noise. If no one laughs, sip.
+E|Anyone with a favorite 90s memory shares it or sips.`,
+"2000s":`V|have had the most dramatic MySpace page
+V|bring back low-rise jeans
+V|have a flip phone meltdown
+C|2000s reality shows
+C|ringtones or phone brands back then
+C|2000s dance crazes
+N|burned a CD for a crush
+N|worn two polo shirts at once
+N|posted a cryptic away message
+T|{p}, recreate your best 2000s selfie face or sip.
+E|Anyone with a favorite 2000s memory shares it or sips.`,
+"Food":`V|eat something on a dare
+V|burn water
+V|order for the whole table
+V|hide the good snacks
+C|spices
+C|things you can dip
+C|foods that are better cold
+N|eaten cereal for dinner
+N|lied about liking someone’s cooking
+N|double dipped
+T|{p}, what food would you ban forever? Defend it or sip.
+E|Name a food favorite in three seconds or sip.`,
+"Movies & TV":`V|die first in a horror movie
+V|star in a reality show
+V|talk through the whole movie
+V|spoil the ending
+C|movie villains
+C|sitcoms
+C|movies with an animal star
+N|faked having seen a classic
+N|cried at a cartoon
+N|finished a season in one day
+T|{p}, act out a famous movie scene. If nobody guesses it, sip twice.
+E|Name a movies & tv favorite in three seconds or sip.`,
+"Music":`V|hog the aux cord
+V|win karaoke
+V|sing the wrong words with confidence
+V|start a band in a garage
+C|instruments
+C|bands with a color in the name
+C|karaoke crowd favorites
+N|sung into a hairbrush
+N|pretended to like a band
+N|danced alone in the kitchen
+T|{p}, hum a song. First correct guesser gives out 2 sips.
+E|Name a music favorite in three seconds or sip.`,
+"New Year’s":`V|quit their resolution by Friday
+V|fall asleep before midnight
+V|kiss the dog at midnight
+V|text “Happy New Year” to an ex
+C|common resolutions
+C|things that drop or explode at midnight
+C|words for the year ahead
+N|kept a resolution all year
+N|missed the countdown
+N|made up a resolution to sound good
+T|{p}, name your best and worst moment of 2026, or take 3 sips.
+R|Talk like it’s the future and you’re remembering tonight.`,
 Warmup:`N|gotten a parking ticket
 N|broken a phone screen
 N|sung loudly in the car and been seen

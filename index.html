@@ -33,6 +33,7 @@ button{cursor:pointer}.go,[aria-pressed=true]{background:#ffd23f;color:#231447;b
 <div class="row" id="players"></div>
 <p>Card packs</p>
 <div class="row" id="packs"></div>
+<div class="row"><input id="own" placeholder="Write a card ({p} = player)" aria-label="Your card"><button id="addOwn">Add card</button><button id="clearOwn">Clear my cards</button></div>
 <button class="go" id="start">Start game</button>
 <p id="msg" role="status"></p>
 </main>
@@ -62,7 +63,7 @@ $("type").textContent=t;$("text").textContent=text;$("card").style.background=C[
 $("rules").textContent=rules.map(r=>`Active rule: ${r.text} (${r.left} left)`).join(" | ");
 if(t==="Rule")rules.push({text,left:8})}
 $("add").onclick=add;$("name").onkeydown=e=>{if(e.key==="Enter")add()};
-$("start").onclick=()=>{if(names.length<2||!on.size){$("msg").textContent="Add at least 2 players and pick a pack.";return}deck=[];rules=[];turn=0;$("setup").hidden=true;$("game").hidden=false;next()};
+$("start").onclick=()=>{if(names.length<2||![...on].some(k=>P[k].length)){$("msg").textContent="Add at least 2 players and pick a pack.";return}deck=[];rules=[];turn=0;$("setup").hidden=true;$("game").hidden=false;next()};
 $("card").onclick=next;
 $("quit").onclick=()=>{$("game").hidden=true;$("setup").hidden=false};
 draw();
