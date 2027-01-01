@@ -24,6 +24,7 @@ button{cursor:pointer}.go,[aria-pressed=true]{background:#ffd23f;color:#231447;b
 #card b{font:400 2.2rem 'Bagel Fat One',system-ui}#card span{font:800 1.8rem/1.25 Figtree,system-ui}
 [hidden]{display:none!important}
 h2{font-size:1rem;margin:12px 0 8px}
+#tag{display:inline-block;font:800 .9rem Figtree,system-ui;font-style:normal;background:#231447;color:#fff;border-radius:99px;padding:4px 12px;margin-bottom:10px}#tag:empty{display:none}
 </style>
 </head>
 <body>
@@ -44,7 +45,7 @@ h2{font-size:1rem;margin:12px 0 8px}
 </main>
 <main id="game" hidden>
 <div id="rules"></div>
-<button id="card"><b id="type"></b><span id="text"></span><small>Tap for the next card</small></button>
+<button id="card"><div><em id="tag"></em><br><b id="type"></b></div><span id="text"></span><small>Tap for the next card</small></button>
 <button id="skip">Skip card</button>
 <button id="quit">End game</button>
 </main>
@@ -70,13 +71,13 @@ $("skip").onclick=()=>{if(done)return;rules=prev;shown--;turn--;next()};
 function next(){
 if(done){$("quit").onclick();return}
 const max=+$("len").value;
-if(max&&shown>=max){done=true;$("type").textContent="Game over";$("text").textContent="That’s the deck. Raise a glass of anything. Tap to start again.";$("rules").textContent="";return}
+if(max&&shown>=max){done=true;$("type").textContent="Game over";$("tag").textContent="";$("text").textContent="That’s the deck. Raise a glass of anything. Tap to start again.";$("rules").textContent="";return}
 shown++;prev=rules.map(r=>({...r}));
-if(!deck.length)deck=shuffle([...on].flatMap(k=>P[k]));
+if(!deck.length)deck=shuffle([...on].flatMap(k=>P[k].map(c=>[c[0],c[1],k])));
 rules=rules.filter(r=>--r.left>0);
-const [t,s]=deck.pop(),p=names[turn++%names.length],o=shuffle(names.filter(x=>x!==p))[0];
+const [t,s,pack]=deck.pop(),p=names[turn++%names.length],o=shuffle(names.filter(x=>x!==p))[0];
 const text=s.replace(/\{p\}|\{q\}/g,m=>m==="{p}"?p:o);
-$("type").textContent=t;$("text").textContent=text;$("card").style.background=C[n++%C.length];
+$("type").textContent=t;$("tag").textContent=pack;$("text").textContent=text;$("card").style.background=C[n++%C.length];
 $("rules").textContent=rules.map(r=>`Active rule: ${r.text} (${r.left} left)`).join(" | ");
 if(t==="Rule")rules.push({text,left:8})}
 $("add").onclick=add;$("name").onkeydown=e=>{if(e.key==="Enter")add()};
