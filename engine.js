@@ -94,6 +94,7 @@ function start(players,cards,settings){
 function player(s,id){return s.players.find(p=>p.id===id)}
 function participants(s){return s.order.map(id=>player(s,id))}
 function turn(s){return s.order[s.index]}
+function orderFrom(s,id){const start=s.order.indexOf(id),len=s.order.length;if(start<0)return [...s.order];return Array.from({length:len},(_,i)=>s.order[(start+i*(s.direction===-1?-1:1)+len)%len])}
 function snapshot(s){const {cards,players,settings,undo,...rest}=s;return clone(rest)}
 function checkpoint(s){const copy=snapshot(s);s.undo.push(copy);if(s.undo.length>20)s.undo.shift()}
 function draw(s,r=Math.random){
@@ -108,7 +109,7 @@ function draw(s,r=Math.random){
  s.used.push(c.id);
  const text=(c.type==='R'?c.text.replace(/^(?:Everyone|\{p\}):\s*/, ''):c.text).replace(/\{p\}/g,player(s,p).name).replace(/\{q\}/g,player(s,q).name);
  const partners=s.joint[p]? [s.joint[p]]:[];
- if(partners.length&&['T','S'].includes(c.type))delete s.joint[p];
+ 
  s.current={...c,p,q,text,partners:['T','S'].includes(c.type)?partners:[],stage:'prompt',entries:{},voters:[],choice:null,deadline:null,remaining:null,result:null};
  return s.current;
 }
@@ -118,6 +119,7 @@ function finish(s,{skip=false,winners=[],rule=false,mission=false}={}){
  s.history.push({id:c.id,type:c.type,pack:c.pack,text:c.text});
  if(skip){s.skipped++}else{
    s.played++;
+   if(c.partners?.length&&['T','S'].includes(c.type))delete s.joint[c.p];
    if(s.settings.mode==='points')for(const id of new Set(winners)){if(id in s.scores)s.scores[id]++}
    if(rule){
      const target=c.scope==='player'?c.p:null;
@@ -153,6 +155,7 @@ function setEffect(s,action,target){
  }
  finish(s);s.undo[s.undo.length-1]=before;return true;
 }
+function useWildcard(s,pack){const c=s.current;if(!c||!(s.passes[c.p]>0)||!s.cards.some(x=>x.pack===pack&&!s.used.includes(x.id)))return false;const before=snapshot(s);s.passes[c.p]--;s.preferred=pack;finish(s,{skip:true});s.undo[s.undo.length-1]=before;return true}
 function reportSlip(s,ruleId,playerId){
  const rule=s.rules.find(r=>r.id===ruleId);
  if(!rule||!s.order.includes(playerId)||(rule.target!=null&&rule.target!==playerId))return false;
@@ -165,5 +168,5 @@ function timerStart(c,seconds,now=Date.now()){c.deadline=now+seconds*1000;c.rema
 function timerPause(c,now=Date.now()){if(c.deadline!==null){c.remaining=Math.max(0,c.deadline-now);c.deadline=null}}
 function timerResume(c,now=Date.now()){if(c.remaining!==null){c.deadline=now+c.remaining;c.remaining=null}}
 function timerLeft(c,now=Date.now()){return c.deadline!==null?Math.max(0,Math.ceil((c.deadline-now)/1000)):c.remaining!==null?Math.ceil(c.remaining/1000):null}
-root.Spill={titles,levels,clone,shuffle,norm,catalog,pick,start,player,participants,turn,draw,finish,undo,setEffect,reportSlip,claimMission,voteResult,submit,timerStart,timerPause,timerResume,timerLeft};
+root.Spill={titles,levels,clone,shuffle,norm,catalog,pick,start,player,participants,turn,orderFrom,draw,finish,undo,setEffect,useWildcard,reportSlip,claimMission,voteResult,submit,timerStart,timerPause,timerResume,timerLeft};
 })(typeof module!=='undefined'?module.exports:globalThis);

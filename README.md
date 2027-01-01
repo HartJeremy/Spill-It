@@ -1,4 +1,4 @@
-# Spill It 2.2
+# Spill It 2.3
 
 A local, single-device party game for adults. No server or account required.
 Unzip the archive and open index.html to play. For installation as a PWA and
@@ -13,6 +13,7 @@ with access to the device or browser developer tools.
 ## What's new
 
 - 27 packs, 992 distinct catalog prompts, 22 mechanic types, 50 fill-blank responses.
+- Version 2.3 makes setup and play more phone-friendly, adds optional spoken group rounds, anonymous blank judging, round-ready timers, direction-aware group play, and two-sided timed debates. The 992-card catalog is unchanged. See UX_REVIEW.md for the individual mechanic review.
 - Version 2.2 revises 247 cards (226 content changes plus 21 explicitly scoped rules). The full editorial change log is in CARD_AUDIT.md.
 - Twelve expansion packs: Hot Takes, Story Time, How Well Do You Know Me?, Unhinged,
   Confessions, Plot Twist, Couples, Adulting, 2010s, Around the USA, Around the World, Travel & Adventure.
@@ -27,6 +28,7 @@ with access to the device or browser developer tools.
   lexical overlap and recently played IDs influence selection. The last 150
   drawn cards are remembered on this device, from available packs. Small decks
   or repeated themes can still recur across games.
+- Quick mix is a 30-card preset. Pack groups can expand or collapse; advanced settings are tucked away. Existing saved selections are preserved unless the preset is selected.
 - Private voting and prediction, individual fill-blank hands, judging, mind meld,
   category rounds with duplicate rejection, timed challenges, rankings, story
   chains, two truths and a lie, odd-one-out voting, private hold-to-view secret
