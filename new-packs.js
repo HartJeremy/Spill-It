@@ -140,6 +140,10 @@ J|Choose the next card's pack.
 J|Trade places in the turn order with another player.
 J|Bank a wildcard to choose a pack on a later turn.
 J|Everyone gets a chance to share one good thing about someone else.
+J|Lucky escape: bank a shield that cancels your next penalty.
+J|Save a friend: give another player a shield that cancels their next penalty.
+J|Wildcard challenge: invent a harmless challenge for yourself and earn a reward if completed.
+J|Water break: everyone may take a moment to hydrate or relax. No penalty.
 R|Everyone: Say “Objection!” before answering an ordinary conversation question.
 R|{p}: Give a tiny royal wave whenever someone says your name.
 R|{p}: Begin each turn with a three-word weather report.

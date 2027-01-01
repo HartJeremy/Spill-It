@@ -85,11 +85,92 @@ function pick(deck,history,preferred,r=Math.random){
  };
  return pool.map(c=>[c,score(c)]).sort((a,b)=>a[1]-b[1])[0]?.[0];
 }
+// Consequence configuration is independent of the 22 card mechanics.
+const modes={classic:'Classic Party',dare:'Dares',points:'Competition',random:'Random',casual:'Casual'};
+const consequences={
+ none:{label:'No consequence',description:'Pass or continue.',delta:0},
+ sip1:{label:'1 optional sip',description:'A small sip of any beverage, including water; or pass.',delta:0},
+ sip2:{label:'2 optional sips',description:'Two small sips of any beverage at your own pace; or pass.',delta:0},
+ point1:{label:'Lose 1 point',description:'Subtract one point from your score.',delta:-1},
+ point2:{label:'Lose 2 points',description:'Subtract two points from your score.',delta:-2},
+ joke:{label:'Tell a joke',description:'Tell a joke; the group can help.',delta:0},
+ impression:{label:'Do an impression',description:'Do a harmless impression of a fictional character.',delta:0},
+ question:{label:'Bonus question',description:'What fictional place would you visit for a day?',delta:0},
+ compliment:{label:'Give a compliment',description:'Share a genuine compliment with another player.',delta:0},
+ slogan:{label:'Invent a slogan',description:'Invent a slogan for the group in five words or fewer.',delta:0},
+ dare:{label:'Choose a lighthearted dare',description:'The player chooses a harmless action, such as a dramatic bow or a three-word toast.',delta:0},
+ group:{label:'Group challenge',description:'Invite the group to invent a silly handshake; anyone may pass.',delta:0},
+ randomMinor:{label:'Surprise mini-challenge',description:'A randomly selected harmless challenge.',delta:0},
+ randomMajor:{label:'Surprise group challenge',description:'A randomly selected longer or group challenge.',delta:0}
+};
+const presets={classic:{minor:'sip1',major:'sip2'},dare:{minor:'dare',major:'group'},points:{minor:'point1',major:'point2'},random:{minor:'randomMinor',major:'randomMajor'},casual:{minor:'none',major:'none'}};
+const alternatives=['none','sip1','point1','joke','impression','question','compliment','slogan','dare','group'];
+function choicesForPenalty(kind){return [...alternatives,...(kind==='major'?['sip2','point2']:[])]}
+function policy(settings,kind){
+ const mode=modes[settings?.mode]?settings.mode:'classic';
+ if(mode==='casual')return 'none';
+ const custom=settings?.penalties?.[kind];
+ return choicesForPenalty(kind).includes(custom)||['randomMinor','randomMajor'].includes(custom)?custom:presets[mode][kind]
+}
+function resolveChoice(key,r=Math.random){
+ if(key==='randomMinor')return shuffle(['joke','impression','question','compliment','slogan','dare'],r)[0];
+ if(key==='randomMajor')return shuffle(['group','dare','impression','slogan'],r)[0];
+ return consequences[key]?key:'none'
+}
+function rewardEnabled(settings){return settings?.mode!=='casual'}
+function preview(card,settings){
+ const minor=consequences[policy(settings,'minor')].label,major=consequences[policy(settings,'major')].label,reward=rewardEnabled(settings)?'+1 point':'No scoring';
+ const list={
+ N:['Anyone who has: '+minor],C:['First failed turn: '+minor,'Last accepted answer: '+reward],
+ V:['Most voted (no tie): '+minor],T:['Conversation — no penalty'],D:['Winner: '+reward,'Loser: '+minor],
+ E:['Group prompt — no penalty'],R:['First slip: '+major+'; rule ends'],X:/^(Everyone|Group challenge|Pretend the floor)/i.test(card.text)?['Group challenge — no penalty']:['Completed challenge: '+reward,'Attempted but failed: '+minor],
+ B:['Judge’s favorite: '+reward],W:['Discussion — no penalty'],O:['Discussion — no penalty'],A:['Best argument: '+reward],
+ L:['Explain your ranking — no penalty'],S:['Share a story — no penalty'],Q:['Best prediction: '+reward],M:['Both match: '+reward+' each'],
+ H:['Group story — no penalty'],F:['Completed: '+reward,'Failed attempt: '+minor],J:card.text.startsWith('Lucky escape:')||card.text.startsWith('Save a friend:')?['Shield: cancels one future penalty']:card.text.startsWith('Wildcard challenge:')?['Completed: '+reward,'Pass: no penalty']:card.text.startsWith('Choose any player')?['Chosen player: '+reward]:['Follow the wildcard’s effect; no automatic penalty'],
+ Y:['Correct guess: '+reward],I:['Unique choice: '+reward],Z:['Mission completed: '+reward,'Unfinished or declined: no penalty']
+ };
+ return list[card.type]||['No automatic consequence']
+}
+function initOutcomes(s){s.pendingOutcomes??=[];s.lastRewards??=[];s.lastShields??=[];s.shields??={}}
+function validIds(s,ids){return [...new Set(ids||[])].filter(id=>s.order.includes(id))}
+function rewardPlayers(s,ids){if(!rewardEnabled(s.settings))return;for(const id of validIds(s,ids)){s.scores[id]++;s.lastRewards.push(id)}}
+function queuePenalty(s,id,kind,reason,r=Math.random){
+ initOutcomes(s);
+ if(!s.order.includes(id)||policy(s.settings,kind)==='none')return;
+ if(s.shields[id]>0){delete s.shields[id];s.lastShields.push(id);return}
+ const key=resolveChoice(policy(s.settings,kind),r);
+ if(key==='none')return;
+ if(!s.pendingOutcomes.some(x=>x.playerId===id&&x.kind===kind))s.pendingOutcomes.push({id:'penalty-'+s.played+'-'+id+'-'+kind,playerId:id,kind,reason,key,original:key});
+}
+function applyCardOutcome(s,c,result){
+ initOutcomes(s);s.lastRewards=[];s.lastShields=[];
+ const winnerTypes=new Set(['C','D','X','B','A','Q','M','F','Y','I','J']);
+ const groupX=c.type==='X'&&/^(Everyone|Group challenge|Pretend the floor)/i.test(c.text);
+ const winners=winnerTypes.has(c.type)&&!groupX?validIds(s,result.winners):[];
+ rewardPlayers(s,winners);
+ let losers=[];
+ if(c.type==='N')losers=validIds(s,result.affected);
+ if(c.type==='V'){const voted=validIds(s,result.affected);if(voted.length===1)losers=voted}
+ if(c.type==='C'||c.type==='F'||(c.type==='X'&&!groupX))losers=validIds(s,result.failed);
+ if(c.type==='D'&&winners.length===1&&[c.p,c.q].includes(winners[0]))losers=[c.p,c.q].filter(id=>id!==winners[0]);
+ // An explicit pass, tie, skip, or neutral response never generates a penalty.
+ for(const id of losers.filter(id=>!winners.includes(id)))queuePenalty(s,id,'minor',titles[c.type]);
+}
+function replaceOutcome(s,id,key){
+ const event=s.pendingOutcomes?.find(e=>e.id===id);
+ if(!event||!choicesForPenalty(event.kind).includes(key))return false;
+ event.key=key;return true
+}
+function resolveOutcomes(s){
+ initOutcomes(s);if(!s.pendingOutcomes.length)return false;
+ for(const event of s.pendingOutcomes){const delta=consequences[event.key]?.delta||0;if(delta&&Object.hasOwn(s.scores,event.playerId))s.scores[event.playerId]+=delta}
+ s.pendingOutcomes=[];return true
+}
 function start(players,cards,settings){
  if(players.length<2||!cards.length)throw Error('Need two players and a playable deck.');
  if(new Set(players.map(p=>p.name.toLowerCase().trim())).size!==players.length)throw Error('Player names must be unique.');
  if(new Set(players.map(p=>p.id)).size!==players.length)throw Error('Player IDs must be unique.');
- return {version:2,players:clone(players),order:players.map(p=>p.id),cards:clone(cards),used:[],history:[],rules:[],lastSlip:null,scores:Object.fromEntries(players.map(p=>[p.id,0])),index:0,direction:1,played:0,skipped:0,settings:clone(settings),missions:{},current:null,finished:false,preferred:null,pendingNext:null,joint:{},passes:{},undo:[]};
+ return {version:2,players:clone(players),order:players.map(p=>p.id),cards:clone(cards),used:[],history:[],rules:[],lastSlip:null,pendingOutcomes:[],lastRewards:[],lastShields:[],shields:{},scores:Object.fromEntries(players.map(p=>[p.id,0])),index:0,direction:1,played:0,skipped:0,settings:clone(settings),missions:{},current:null,finished:false,preferred:null,pendingNext:null,joint:{},passes:{},undo:[]};
 }
 function player(s,id){return s.players.find(p=>p.id===id)}
 function participants(s){return s.order.map(id=>player(s,id))}
@@ -113,14 +194,14 @@ function draw(s,r=Math.random){
  s.current={...c,p,q,text,partners:['T','S'].includes(c.type)?partners:[],stage:'prompt',entries:{},voters:[],choice:null,deadline:null,remaining:null,result:null};
  return s.current;
 }
-function finish(s,{skip=false,winners=[],rule=false,mission=false}={}){
- if(!s.current||s.finished)return;
+function finish(s,{skip=false,winners=[],affected=[],failed=[],rule=false,mission=false}={}){
+ initOutcomes(s);if(!s.current||s.finished||s.pendingOutcomes.length)return;
  checkpoint(s); const c=s.current;
  s.history.push({id:c.id,type:c.type,pack:c.pack,text:c.text});
- if(skip){s.skipped++}else{
+ if(skip){s.skipped++;s.lastRewards=[];s.lastShields=[]}else{
    s.played++;
    if(c.partners?.length&&['T','S'].includes(c.type))delete s.joint[c.p];
-   if(s.settings.mode==='points')for(const id of new Set(winners)){if(id in s.scores)s.scores[id]++}
+   applyCardOutcome(s,c,{winners,affected,failed});
    if(rule){
      const target=c.scope==='player'?c.p:null;
      s.rules=s.rules.filter(x=>(x.target??null)!==target);
@@ -136,9 +217,9 @@ function finish(s,{skip=false,winners=[],rule=false,mission=false}={}){
 }
 function undo(s){if(!s.undo.length)return s;const prev=s.undo.pop();return {...prev,cards:s.cards,players:s.players,settings:s.settings,undo:s.undo}}
 function setEffect(s,action,target){
- const c=s.current;if(!c||c.type!=='J')return false;
- if(['next','swap','joint','bonus'].includes(action)&&!s.order.includes(target))return false;
- if(['swap','joint'].includes(action)&&target===c.p)return false;
+ const c=s.current;if(!c||c.type!=='J'||s.pendingOutcomes?.length)return false;
+ if(['next','swap','joint','bonus','shieldOther'].includes(action)&&!s.order.includes(target))return false;
+ if(['swap','joint','shieldOther'].includes(action)&&target===c.p)return false;
  if(action==='pack'&&!s.cards.some(x=>x.pack===target&&!s.used.includes(x.id)))return false;
  // Effects are checkpointed before mutation; finish suppresses its duplicate checkpoint.
  const before=snapshot(s);
@@ -149,24 +230,27 @@ function setEffect(s,action,target){
  case 'joint':s.joint[c.p]=target;break;
  case 'pass':s.passes[c.p]=(s.passes[c.p]||0)+1;break;
  case 'pack':s.preferred=target;break;
- case 'bonus':if(s.settings.mode==='points')s.scores[target]++;break;
+ case 'bonus':break;
+ case 'shieldSelf':initOutcomes(s);s.shields[c.p]=1;break;
+ case 'shieldOther':initOutcomes(s);s.shields[target]=1;break;
+ case 'water':break;
  case 'kindness':break;
  default:return false;
  }
- finish(s);s.undo[s.undo.length-1]=before;return true;
+ finish(s,{winners:action==='bonus'?[target]:[]});s.undo[s.undo.length-1]=before;return true;
 }
-function useWildcard(s,pack){const c=s.current;if(!c||!(s.passes[c.p]>0)||!s.cards.some(x=>x.pack===pack&&!s.used.includes(x.id)))return false;const before=snapshot(s);s.passes[c.p]--;s.preferred=pack;finish(s,{skip:true});s.undo[s.undo.length-1]=before;return true}
+function useWildcard(s,pack){const c=s.current;if(!c||s.pendingOutcomes?.length||!(s.passes[c.p]>0)||!s.cards.some(x=>x.pack===pack&&!s.used.includes(x.id)))return false;const before=snapshot(s);s.passes[c.p]--;s.preferred=pack;finish(s,{skip:true});s.undo[s.undo.length-1]=before;return true}
 function reportSlip(s,ruleId,playerId){
  const rule=s.rules.find(r=>r.id===ruleId);
- if(!rule||!s.order.includes(playerId)||(rule.target!=null&&rule.target!==playerId))return false;
- checkpoint(s);s.rules=s.rules.filter(r=>r.id!==ruleId);s.lastSlip={playerId,sips:2,rule:rule.text};return true;
+ if(s.pendingOutcomes?.length||!rule||!s.order.includes(playerId)||(rule.target!=null&&rule.target!==playerId))return false;
+ checkpoint(s);initOutcomes(s);s.lastRewards=[];s.lastShields=[];s.rules=s.rules.filter(r=>r.id!==ruleId);s.lastSlip={playerId,rule:rule.text};queuePenalty(s,playerId,'major','First rule slip');return true;
 }
-function claimMission(s,id){if(!s.missions?.[id])return false;delete s.missions[id];if(s.settings.mode==='points')s.scores[id]++;return true}
+function claimMission(s,id){if(!s.missions?.[id]||s.pendingOutcomes?.length)return false;checkpoint(s);initOutcomes(s);s.lastRewards=[];s.lastShields=[];delete s.missions[id];rewardPlayers(s,[id]);return true}
 function voteResult(entries){const counts={};for(const v of Object.values(entries))if(v!=='— passed —')counts[v]=(counts[v]||0)+1;const max=Math.max(0,...Object.values(counts));return {counts,winners:Object.keys(counts).filter(k=>counts[k]===max)}}
 function submit(s,id,value){const c=s.current;if(!c||!s.order.includes(id)||Object.hasOwn(c.entries,id)||typeof value!=='string'||!value.trim())return false;c.entries[id]=value.trim().slice(0,300);return true}
 function timerStart(c,seconds,now=Date.now()){c.deadline=now+seconds*1000;c.remaining=null}
 function timerPause(c,now=Date.now()){if(c.deadline!==null){c.remaining=Math.max(0,c.deadline-now);c.deadline=null}}
 function timerResume(c,now=Date.now()){if(c.remaining!==null){c.deadline=now+c.remaining;c.remaining=null}}
 function timerLeft(c,now=Date.now()){return c.deadline!==null?Math.max(0,Math.ceil((c.deadline-now)/1000)):c.remaining!==null?Math.ceil(c.remaining/1000):null}
-root.Spill={titles,levels,clone,shuffle,norm,catalog,pick,start,player,participants,turn,orderFrom,draw,finish,undo,setEffect,useWildcard,reportSlip,claimMission,voteResult,submit,timerStart,timerPause,timerResume,timerLeft};
+root.Spill={titles,levels,modes,consequences,presets,policy,preview,choicesForPenalty,rewardEnabled,applyCardOutcome,replaceOutcome,resolveOutcomes,initOutcomes,clone,shuffle,norm,catalog,pick,start,player,participants,turn,orderFrom,draw,finish,undo,setEffect,useWildcard,reportSlip,claimMission,voteResult,submit,timerStart,timerPause,timerResume,timerLeft};
 })(typeof module!=='undefined'?module.exports:globalThis);

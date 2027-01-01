@@ -74,7 +74,7 @@ R|Everyone: Do not point with your index finger.
 R|{p}: Pass the phone using your non-dominant hand if comfortable.
 R|Everyone: Do not say “okay”.
 R|Everyone: Outside the game prompts, do not answer a question from {p}.
-J|Choose any player to receive a bonus point in Points mode.
+J|Choose any player to receive a bonus point.
 J|Choose another player to answer your next spotlight question with you.`,
 "Theatre": `C|warmup games
 C|reasons rehearsal ran late

@@ -1,4 +1,4 @@
-# Spill It 2.3
+# Spill It 2.4
 
 A local, single-device party game for adults. No server or account required.
 Unzip the archive and open index.html to play. For installation as a PWA and
@@ -12,7 +12,8 @@ with access to the device or browser developer tools.
 
 ## What's new
 
-- 27 packs, 992 distinct catalog prompts, 22 mechanic types, 50 fill-blank responses.
+- 27 packs, 996 distinct catalog prompts, 22 mechanic types, 50 fill-blank responses.
+- Version 2.4 introduces five consequence presets, replaceable minor/major consequences, explicit outcome confirmation, points for challenge wins, and four new Plot Twist cards. See OUTCOME_DESIGN.md for the full 22-mechanic policy. Start a new game to use the new defaults and catalog.
 - Version 2.3 makes setup and play more phone-friendly, adds optional spoken group rounds, anonymous blank judging, round-ready timers, direction-aware group play, and two-sided timed debates. The 992-card catalog is unchanged. See UX_REVIEW.md for the individual mechanic review.
 - Version 2.2 revises 247 cards (226 content changes plus 21 explicitly scoped rules). The full editorial change log is in CARD_AUDIT.md.
 - Twelve expansion packs: Hot Takes, Story Time, How Well Do You Know Me?, Unhinged,
@@ -22,8 +23,7 @@ with access to the device or browser developer tools.
   Existing in-progress sessions retain their original deck; start a new game
   to play the updated catalog.
 - The existing 15 packs are retained with accidental duplicate and broken
-  prompts corrected or rewritten. Drink assignments are replaced with optional
-  participation, casual mode or points; players can freely pass.
+  prompts corrected or rewritten. Consequences are selected by the game mode; sips are optional and players can freely pass.
 - One deck traversal per session; no automatic refill. Recent mechanics, packs,
   lexical overlap and recently played IDs influence selection. The last 150
   drawn cards are remembered on this device, from available packs. Small decks
@@ -36,14 +36,14 @@ with access to the device or browser developer tools.
 - Rules apply to Everyone or an individual player; only one group rule and one
   rule per player can be active. A new rule replaces its matching scope. Tap
   Report slip and select the first player to slip; the rule ends and the app
-  displays two sips of any beverage, or pass. There is no turn countdown.
+  displays the configured major consequence (two optional sips of any beverage by default), unless a shield cancels it. There is no turn countdown.
 - Private answers use full-screen handoffs between players and before revealing
   results. Secret mission text only appears while the hold button is pressed.
   This is visual privacy, not encryption or device authentication.
 - Progress, unique player names, resumable session, undo (last 20 transitions),
   favorites, excluded-card recovery, custom questions, intensity filter.
-- Points are for selected challenge winners only; conversation prompts do not
-  require scoring. Group judging and secret mission claims work on an honor system.
+- Points are for selected challenge winners in all non-casual modes;
+  conversation prompts do not require scoring. Competition mode also deducts points for confirmed penalties. Group judging and secret mission claims work on an honor system.
 - Local settings migrate from the original game when hosted on the same origin.
   Clearing browser storage clears player settings, history and sessions. Private
   choices are stored locally as part of a resumable game.
