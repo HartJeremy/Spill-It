@@ -6,7 +6,7 @@ const settings={limit:0,mode:'points'};
 const mk=(cards,opts=settings)=>E.start(players,cards,opts);
 function card(type,text='Test prompt',pack='Test'){return {id:type+text,type,pack,text,min:2,level:'Party'}}
 let tests=0;function test(n,f){f();tests++;console.log('PASS',n)}
-test('catalog: 27 packs, all cards have stable unique IDs and supported types',()=>{assert.equal(new Set(cards.map(c=>c.pack)).size,27);assert.equal(new Set(cards.map(c=>c.id)).size,cards.length);assert.equal(cards.length,996);assert.ok(cards.every(c=>E.titles[c.type]&&c.text.length>=5));assert.equal(new Set(cards.map(c=>E.norm(c.text.replace(/\{[pq]\}/g,'')))).size,cards.length)});
+test('catalog: 32 packs, all cards have stable unique IDs and supported types',()=>{assert.equal(new Set(cards.map(c=>c.pack)).size,32);assert.equal(new Set(cards.map(c=>c.id)).size,cards.length);assert.equal(cards.length,1232);assert.ok(cards.every(c=>E.titles[c.type]&&c.text.length>=5));assert.equal(new Set(cards.map(c=>E.norm(c.text.replace(/\{[pq]\}/g,'')))).size,cards.length)});
 test('geographic expansion has three 40-card packs and no retired regional pack',()=>{
 for(const pack of ['Around the USA','Around the World','Travel & Adventure'])assert.equal(cards.filter(c=>c.pack===pack).length,40);
 assert.ok(!cards.some(c=>c.pack==='New England'));
@@ -53,4 +53,33 @@ test('random outcomes use only safe non-drinking pool and persist',()=>{
  for(const kind of ['minor','major']){let s=mk([card('F')],{limit:0,mode:'random'});E.draw(s);if(kind==='minor')E.finish(s,{failed:[s.current.p]});else{s.rules=[{id:'r',target:null,text:'Rule'}];E.reportSlip(s,'r','b')}let key=s.pendingOutcomes[0].key;assert.ok(['joke','impression','question','compliment','slogan','dare','group'].includes(key));s=JSON.parse(JSON.stringify(s));assert.equal(s.pendingOutcomes[0].key,key)}
 });
 test('mission reward is one-time and undoable',()=>{let s=mk([card('Z'),card('T')],{limit:0,mode:'classic'});E.draw(s);s.missions.a={text:'Hidden'};assert.ok(E.claimMission(s,'a'));assert.equal(s.scores.a,1);assert.equal(E.claimMission(s,'a'),false);s=E.undo(s);assert.equal(s.scores.a,0);assert.ok(s.missions.a)});
+test('pause and reload preserve card, player, progress and timer; resume restores remaining time',()=>{
+ let s=mk([card('F'),card('T')]);E.draw(s);const id=s.current.id,p=s.current.p;
+ E.timerStart(s.current,5,1000);assert.ok(E.pauseSession(s,3000));assert.equal(s.current.deadline,null);assert.equal(s.current.remaining,3000);assert.equal(E.pauseSession(s,4000),false);
+ E.finish(s);assert.equal(s.played,0);s=JSON.parse(JSON.stringify(s));assert.ok(E.resumeSession(s,20000));assert.equal(s.current.id,id);assert.equal(s.current.p,p);assert.equal(s.current.deadline,23000);
+ assert.equal(E.timerLeft(s.current,21000),2);assert.equal(E.resumeSession(s,22000),false);
+});
+test('manual timer pause remains paused across game pause/resume',()=>{
+ let s=mk([card('F')]);E.draw(s);E.timerStart(s.current,5,1000);E.timerPause(s.current,2000);E.pauseSession(s,3000);assert.equal(s.resumeTimer,false);E.resumeSession(s,5000);assert.equal(s.current.remaining,4000);assert.equal(s.current.deadline,null);
+});
+test('end early leaves completed scores intact, drops unfinished card, locks session',()=>{
+ let s=mk([card('T'),card('T','t2'),card('T','t3')]);E.draw(s);E.finish(s);s.scores.a=3;E.pauseSession(s);assert.ok(E.endSession(s));assert.equal(s.finished,true);assert.equal(s.endedEarly,true);assert.equal(s.played,1);assert.equal(s.skipped,0);assert.equal(s.current,null);assert.equal(s.scores.a,3);assert.equal(E.draw(s),null);assert.equal(E.undo(s),s);assert.equal(E.endSession(s),false);
+});
+test('end while a tracked consequence is pending does not impose unconfirmed points',()=>{
+ let s=mk([card('D'),card('T')],{mode:'points',limit:0});s.current={...s.cards[0],p:'a',q:'b'};s.used=[s.current.id];E.finish(s,{winners:['a']});assert.equal(s.pendingOutcomes.length,1);assert.ok(E.pauseSession(s));assert.equal(E.resolveOutcomes(s),false);assert.ok(E.endSession(s));assert.equal(s.scores.a,1);assert.equal(s.scores.b,0);assert.equal(s.unconfirmedDiscarded,1);assert.equal(s.pendingOutcomes.length,0);
+});
+test('new group conversation packs have exact card counts and distinct tiers',()=>{
+ for(let i=0;i<4;i++){const pack=cards.filter(c=>c.pack===E.icePacks[i]);assert.equal(pack.length,50);assert.ok(pack.every(c=>c.type==='E'&&c.depth===i+1&&c.min===2))}
+ const connections=cards.filter(c=>c.pack===E.connectionPack);assert.equal(connections.length,36);for(let d=1;d<=3;d++)assert.equal(connections.filter(c=>c.depth===d).length,12)
+});
+test('18-question Closer Connections session advances through three six-question phases',()=>{
+ const deck=cards.filter(c=>c.pack===E.connectionPack);let s=mk(deck,{limit:18,mode:'casual',format:'connection'});const depths=[];E.draw(s);while(!s.finished){depths.push(s.current.depth);E.finish(s)}assert.deepEqual(depths,[...Array(6).fill(1),...Array(6).fill(2),...Array(6).fill(3)]);
+});
+test('full connection session plays all 36 without repeating, icebreaker progression respects availability',()=>{
+ const deck=cards.filter(c=>c.pack===E.connectionPack);let s=mk(deck,{limit:36,mode:'casual',format:'connection'});E.draw(s);const ids=[];while(!s.finished){ids.push(s.current.id);E.finish(s)}assert.equal(new Set(ids).size,36);
+ s=mk(cards.filter(c=>E.icePacks.includes(c.pack)&&c.depth<=2),{limit:14,mode:'casual',format:'icebreakers'});E.draw(s);const depths=[];while(!s.finished){depths.push(s.current.depth);E.finish(s)}assert.ok(depths.every(d=>d<=2));assert.equal(depths[0],1);assert.equal(depths.at(-1),2);
+});
+test('conversation cards have no automatic penalty; only explicitly opted-in alternatives are recorded',()=>{
+ let s=mk(cards.filter(c=>c.pack===E.icePacks[0]).slice(0,3),{mode:'points',limit:0,format:'icebreakers'});E.draw(s);E.finish(s);assert.equal(s.pendingOutcomes.length,0);E.finish(s,{affected:['b']});assert.equal(s.pendingOutcomes.length,1);assert.equal(s.pendingOutcomes[0].playerId,'b');E.resolveOutcomes(s);assert.equal(s.scores.b,-1)
+});
 console.log(tests+' passed; '+cards.length+' playable cards.');

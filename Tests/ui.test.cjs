@@ -89,3 +89,33 @@ inject('H','A story begins');btn('Write story');seen('Jeremy continues');btn('Sk
 inject('Y','Two truths and a lie about holidays');btn('Private round');seen('Pass the phone to Jeremy');btn('I’m Jeremy');seen('Enter two truths and one lie');btn('Skip card');
 inject('I','Choose a snack: chips, cheese, or cookies.');btn('Alex');btn('Record winners');assert.equal(get().lastRewards[0],get().players[2].id);
 console.log('PASS Quick play: one-tap rounds, editable automatic consequences, uninterrupted category timer, personal rule slip and private opt-ins');
+
+// v2.6 direct session controls, persistence and final summary.
+seen('v2.6');
+inject('F','Name three snacks');btn('Start 5 seconds');const activeId=get().current.id;btn('Pause game');seen('Game paused');seen('v2.6');unseen('Name three snacks');const remaining=get().current.remaining;assert.ok(remaining>0);assert.equal(get().current.deadline,null);assert.ok(get().paused);
+btn('End game');seen('End this game?');btn('Keep paused');seen('Game paused');assert.equal(get().current.remaining,remaining);
+btn('Resume game');assert.equal(get().current.id,activeId);assert.ok(get().current.deadline>Date.now());assert.equal(get().paused,false);
+btn('End game');seen('End this game?');assert.ok(get().paused);btn('Keep playing');assert.equal(get().current.id,activeId);assert.ok(get().current.deadline>Date.now());
+inject('V','become mayor');btn('Private vote');btn('I’m Jeremy');btn('Julie');const nextPrivate=get().players.find(p=>p.id===get().current.voters[1]).name;btn('I’m '+nextPrivate);btn('Pause game');unseen('become mayor');btn('Resume game');seen('Pass the phone to '+nextPrivate);unseen('become mayor');assert.equal(get().current.entries[get().players[0].id],get().players[1].id);
+btn('Skip card');
+inject('Z','Secret banana phrase');btn('I’m Jeremy');const secretButton=nodes('button').find(n=>n.textContent==='Hold to view');secretButton.events.pointerdown({button:0});seen('Secret banana phrase');btn('Pause game');unseen('Secret banana phrase');btn('Resume game');seen('Pass the phone to Jeremy');unseen('Secret banana phrase');btn('Skip mission');
+inject('T','Unfinished answer');const completed=get().played;
+btn('End game');seen('End this game?');unseen('Unfinished answer');btn('End & view results');seen('Game ended');seen('Final scoreboard');seen('v2.6');assert.equal(get().played,completed);assert.equal(get().current,null);assert.equal(get().finished,true);
+// Reopen the stored session in a new JS context: summary must remain the landing screen.
+const reopened={...ctx};vm.createContext(reopened);for(const f of ['cards.js','new-packs.js','engine.js','app.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,'..',f),'utf8'),reopened);
+seen('Game ended');seen('Final scoreboard');btn('Return to setup');seen('v2.6');assert.equal(store.has('spill-v2-session'),false);
+// Natural completion in Casual mode shows player summary without competitive points.
+vm.runInContext("cfg.mode='casual';cfg.flow='quick';cfg.limit=1;commit();render()",reopened);btn('Start game');
+vm.runInContext("session.current={id:'natural',pack:'Test',type:'T',text:'Favorite color?',p:session.players[0].id,q:session.players[1].id,partners:[],stage:'prompt',entries:{},voters:[],deadline:null,remaining:null};commit();render()",reopened);
+btn('Next card');seen('Game complete');seen('Players');unseen('Final scoreboard');btn('Previous card');seen('Favorite color?');
+console.log('PASS v2.6 pause, timer freeze/resume, cancel end, private handoffs, early end, persisted final summary and natural casual completion');
+
+btn('End game');btn('End & view results');btn('Return to setup');
+const fmt=nodes('select').find(n=>n.attrs['aria-label']==='Game format');fmt.value='connection';fmt.onchange();
+seen('18 questions by default; choose 36 for the full deck. Both players, or everyone in a group, answer aloud.');
+const savedCfg=JSON.parse(store.get('spill-v2-settings'));assert.equal(savedCfg.limit,18);assert.equal(savedCfg.maxDepth,3);assert.deepEqual(savedCfg.packs,['Closer Connections']);
+btn('Start game');assert.equal(get().cards.length,36);seen('Everyone answers');assert.equal(get().current.depth,1);let rounds=get().played;btn('Next card');assert.equal(get().played,rounds+1);assert.equal(get().pendingOutcomes.length,0);
+btn('End game');btn('End & view results');btn('Return to setup');
+const fmt2=nodes('select').find(n=>n.attrs['aria-label']==='Game format');fmt2.value='icebreakers';fmt2.onchange();vm.runInContext("cfg.mode='points';commit();render()",reopened);
+btn('Start game');assert.equal(get().cards.length,100);assert.ok(get().cards.every(c=>c.depth<=2));btn('Choose optional alternative');btn('Alex');btn('Record alternatives');assert.equal(get().scores[get().players[2].id],-1);assert.equal(get().pendingOutcomes.length,0);
+console.log('PASS conversation formats, 18-question default, depth cap, one-tap group play and optional alternatives');
