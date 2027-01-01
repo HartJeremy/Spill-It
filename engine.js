@@ -2,6 +2,11 @@
 ((root)=>{
 const titles={N:'Never Have I Ever',C:'Category',V:'Most Likely To',T:'Truth',D:'Duel',E:'Everyone',R:'Rule',G:'Power',X:'Random',B:'Fill the Blank',W:'Would You Rather',O:'Overrated / Underrated',A:'Debate Club',L:'Rank It',S:'Story Time',Q:'Know Me',M:'Mind Meld',H:'Finish the Story',F:'Five Second Rule',J:'Plot Twist',Y:'Two Truths and a Lie',I:'Odd One Out',Z:'Secret Mission'};
 const levels={'Raw':'Deep','Spicy':'Spicy','Confessions':'Spicy','Couples':'Spicy','Unhinged':'Unfiltered','Chaos':'Party','Random':'Party','Plot Twist':'Party','Story Time':'Chill','Hot Takes':'Party','How Well Do You Know Me?':'Chill'};
+const icePacks=['Icebreakers · Casual','Icebreakers · Getting Personal','Icebreakers · Deep Connections','Icebreakers · Unfiltered'];
+const connectionPack='Closer Connections';
+const depthNames=['','Casual','Getting Personal','Deep Connections','Unfiltered'];
+const depthLevels=['','Chill','Party','Deep','Unfiltered'];
+function conversationDepth(pack,index){return pack===connectionPack?Math.min(3,1+Math.floor(index/12)):icePacks.includes(pack)?icePacks.indexOf(pack)+1:0}
 const clone=x=>JSON.parse(JSON.stringify(x));
 const shuffle=(a,r=Math.random)=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a};
 const norm=s=>s.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
@@ -60,10 +65,10 @@ function catalog(packs){
    const text=cleanLegacy(type,original,pack);if(!text||text.length<5)return;
    const key=norm(text.replace(/\{[pq]\}/g,''));if(seen.has(key))return;seen.add(key);
    const min=['B','H','I','Y'].includes(type)?3:2;
-   const level=levels[pack]||(['D','R','X','J','F','V','A'].includes(type)?'Party':'Chill');
+   const depth=conversationDepth(pack,i);const level=depth?depthLevels[depth]:levels[pack]||(['D','R','X','J','F','V','A'].includes(type)?'Party':'Chill');
    let hash=2166136261; for(const ch of key){hash=Math.imul(hash^ch.charCodeAt(0),16777619)}
    const scope=type==='R'&&text.startsWith('{p}:')?'player':type==='R'?'everyone':null;
-   out.push({id:pack+':'+(hash>>>0).toString(36),pack,type,text,min,level,...(scope?{scope}:{})});
+   out.push({id:pack+':'+(hash>>>0).toString(36),pack,type,text,min,level,...(depth?{depth}:{}),...(scope?{scope}:{})});
   });
  }
  return out;
@@ -120,6 +125,7 @@ function resolveChoice(key,r=Math.random){
 function rewardEnabled(settings){return settings?.mode!=='casual'}
 function preview(card,settings){
  const minor=consequences[policy(settings,'minor')].label,major=consequences[policy(settings,'major')].label,reward=rewardEnabled(settings)?'+1 point':'No scoring';
+ if(card.depth)return ['Everyone answers aloud · pass anytime',...(policy(settings,'minor')==='none'?[]:['Optional alternative: '+minor])];
  const list={
  N:['Anyone who has: '+minor],C:['First failed turn: '+minor,'Last accepted answer: '+reward],
  V:['Most voted (no tie): '+minor],T:['Conversation — no penalty'],D:['Winner: '+reward,'Loser: '+minor],
@@ -149,7 +155,7 @@ function applyCardOutcome(s,c,result){
  const winners=winnerTypes.has(c.type)&&!groupX?validIds(s,result.winners):[];
  rewardPlayers(s,winners);
  let losers=[];
- if(c.type==='N')losers=validIds(s,result.affected);
+ if(c.type==='N'||(c.type==='E'&&c.depth))losers=validIds(s,result.affected);
  if(c.type==='V'){const voted=validIds(s,result.affected);if(voted.length===1)losers=voted}
  if(c.type==='C'||c.type==='F'||(c.type==='X'&&!groupX))losers=validIds(s,result.failed);
  if(c.type==='D'&&winners.length===1&&[c.p,c.q].includes(winners[0]))losers=[c.p,c.q].filter(id=>id!==winners[0]);
@@ -157,24 +163,24 @@ function applyCardOutcome(s,c,result){
  for(const id of losers.filter(id=>!winners.includes(id)))queuePenalty(s,id,'minor',titles[c.type]);
 }
 function replaceOutcome(s,id,key){
- const event=s.pendingOutcomes?.find(e=>e.id===id);
+ if(s.paused)return false;const event=s.pendingOutcomes?.find(e=>e.id===id);
  if(!event||!choicesForPenalty(event.kind).includes(key))return false;
  event.key=key;return true
 }
 function resolveOutcomes(s){
- initOutcomes(s);if(!s.pendingOutcomes.length)return false;
+ initOutcomes(s);if(s.paused||!s.pendingOutcomes.length)return false;
  for(const event of s.pendingOutcomes){const delta=consequences[event.key]?.delta||0;if(delta&&Object.hasOwn(s.scores,event.playerId))s.scores[event.playerId]+=delta}
  s.lastOutcomes=clone(s.pendingOutcomes);s.pendingOutcomes=[];return true
 }
 function reviseLastOutcome(s,id,key){
- const e=s.lastOutcomes?.find(x=>x.id===id);if(!e||!choicesForPenalty(e.kind).includes(key))return false;
+ if(s.paused||s.endedEarly)return false;const e=s.lastOutcomes?.find(x=>x.id===id);if(!e||!choicesForPenalty(e.kind).includes(key))return false;
  const delta=(consequences[key]?.delta||0)-(consequences[e.key]?.delta||0);if(Object.hasOwn(s.scores,e.playerId))s.scores[e.playerId]+=delta;e.key=key;return true
 }
 function start(players,cards,settings){
  if(players.length<2||!cards.length)throw Error('Need two players and a playable deck.');
  if(new Set(players.map(p=>p.name.toLowerCase().trim())).size!==players.length)throw Error('Player names must be unique.');
  if(new Set(players.map(p=>p.id)).size!==players.length)throw Error('Player IDs must be unique.');
- return {version:2,players:clone(players),order:players.map(p=>p.id),cards:clone(cards),used:[],history:[],rules:[],lastSlip:null,pendingOutcomes:[],lastRewards:[],lastShields:[],shields:{},scores:Object.fromEntries(players.map(p=>[p.id,0])),index:0,direction:1,played:0,skipped:0,settings:clone(settings),missions:{},current:null,finished:false,preferred:null,pendingNext:null,joint:{},passes:{},undo:[]};
+ return {version:2,paused:false,resumeTimer:false,endedEarly:false,players:clone(players),order:players.map(p=>p.id),cards:clone(cards),used:[],history:[],rules:[],lastSlip:null,pendingOutcomes:[],lastRewards:[],lastShields:[],shields:{},scores:Object.fromEntries(players.map(p=>[p.id,0])),index:0,direction:1,played:0,skipped:0,settings:clone(settings),missions:{},current:null,finished:false,preferred:null,pendingNext:null,joint:{},passes:{},undo:[]};
 }
 function player(s,id){return s.players.find(p=>p.id===id)}
 function participants(s){return s.order.map(id=>player(s,id))}
@@ -183,9 +189,19 @@ function orderFrom(s,id){const start=s.order.indexOf(id),len=s.order.length;if(s
 function snapshot(s){const {cards,players,settings,undo,...rest}=s;return clone(rest)}
 function checkpoint(s){const copy=snapshot(s);s.undo.push(copy);if(s.undo.length>20)s.undo.shift()}
 function draw(s,r=Math.random){
- if(s.current||s.finished)return s.current;
+ if(s.current||s.finished||s.paused)return s.current;
  if((s.settings.limit&&s.played>=s.settings.limit)||s.used.length>=s.cards.length){s.finished=true;return null}
  let eligible=s.cards.filter(c=>!s.used.includes(c.id));
+ // Conversation formats deliberately increase disclosure depth over the session.
+ if(['icebreakers','deep','connection'].includes(s.settings.format)){
+   const depths=[...new Set(s.cards.map(c=>c.depth).filter(Boolean))].sort((a,b)=>a-b);
+   const weights=depths.map(d=>s.settings.format==='connection'?1:[0,40,30,20,10][d]||1);
+   const total=Math.min(s.settings.limit||s.cards.length,s.cards.length), progress=s.played/Math.max(1,total);
+   let upto=0, target=depths.at(-1);const weightSum=weights.reduce((a,b)=>a+b,0);
+   for(let i=0;i<depths.length;i++){upto+=weights[i]/weightSum;if(progress<upto){target=depths[i];break}}
+   const stage=eligible.filter(c=>c.depth===target);if(stage.length)eligible=stage;
+   else{const available=[...new Set(eligible.map(c=>c.depth).filter(Boolean))].sort((a,b)=>a-b);const fallback=available.find(d=>d>=target)??available.at(-1);if(fallback)eligible=eligible.filter(c=>c.depth===fallback)}
+ }
  const pool=s.preferred?eligible.filter(c=>c.pack===s.preferred):eligible;
  const unseen=pool.filter(c=>!(s.settings.recent||[]).includes(c.id));
  const c=pick(unseen.length?unseen:eligible,s.history,s.preferred,r);
@@ -199,7 +215,7 @@ function draw(s,r=Math.random){
  return s.current;
 }
 function finish(s,{skip=false,winners=[],affected=[],failed=[],rule=false,mission=false}={}){
- initOutcomes(s);if(!s.current||s.finished||s.pendingOutcomes.length)return;
+ initOutcomes(s);if(!s.current||s.finished||s.paused||s.pendingOutcomes.length)return;
  checkpoint(s); const c=s.current;s.lastOutcomes=[];s.lastSlip=null;
  s.history.push({id:c.id,type:c.type,pack:c.pack,text:c.text});
  if(skip){s.skipped++;s.lastRewards=[];s.lastShields=[]}else{
@@ -219,9 +235,9 @@ function finish(s,{skip=false,winners=[],affected=[],failed=[],rule=false,missio
  }
  s.current=null;draw(s);
 }
-function undo(s){if(!s.undo.length)return s;const prev=s.undo.pop();return {...prev,cards:s.cards,players:s.players,settings:s.settings,undo:s.undo}}
+function undo(s){if(s.paused||s.endedEarly||!s.undo.length)return s;const prev=s.undo.pop();return {...prev,cards:s.cards,players:s.players,settings:s.settings,undo:s.undo}}
 function setEffect(s,action,target){
- const c=s.current;if(!c||c.type!=='J'||s.pendingOutcomes?.length)return false;
+ const c=s.current;if(s.paused||s.finished||!c||c.type!=='J'||s.pendingOutcomes?.length)return false;
  if(['next','swap','joint','bonus','shieldOther'].includes(action)&&!s.order.includes(target))return false;
  if(['swap','joint','shieldOther'].includes(action)&&target===c.p)return false;
  if(action==='pack'&&!s.cards.some(x=>x.pack===target&&!s.used.includes(x.id)))return false;
@@ -243,18 +259,37 @@ function setEffect(s,action,target){
  }
  finish(s,{winners:action==='bonus'?[target]:[]});s.undo[s.undo.length-1]=before;return true;
 }
-function useWildcard(s,pack){const c=s.current;if(!c||s.pendingOutcomes?.length||!(s.passes[c.p]>0)||!s.cards.some(x=>x.pack===pack&&!s.used.includes(x.id)))return false;const before=snapshot(s);s.passes[c.p]--;s.preferred=pack;finish(s,{skip:true});s.undo[s.undo.length-1]=before;return true}
+function useWildcard(s,pack){const c=s.current;if(s.paused||s.finished||!c||s.pendingOutcomes?.length||!(s.passes[c.p]>0)||!s.cards.some(x=>x.pack===pack&&!s.used.includes(x.id)))return false;const before=snapshot(s);s.passes[c.p]--;s.preferred=pack;finish(s,{skip:true});s.undo[s.undo.length-1]=before;return true}
 function reportSlip(s,ruleId,playerId){
  const rule=s.rules.find(r=>r.id===ruleId);
- if(s.pendingOutcomes?.length||!rule||!s.order.includes(playerId)||(rule.target!=null&&rule.target!==playerId))return false;
+ if(s.paused||s.finished||s.pendingOutcomes?.length||!rule||!s.order.includes(playerId)||(rule.target!=null&&rule.target!==playerId))return false;
  checkpoint(s);initOutcomes(s);s.lastOutcomes=[];s.lastSlip=null;s.lastRewards=[];s.lastShields=[];s.rules=s.rules.filter(r=>r.id!==ruleId);s.lastSlip={playerId,rule:rule.text};queuePenalty(s,playerId,'major','First rule slip');return true;
 }
-function claimMission(s,id){if(!s.missions?.[id]||s.pendingOutcomes?.length)return false;checkpoint(s);initOutcomes(s);s.lastOutcomes=[];s.lastSlip=null;s.lastRewards=[];s.lastShields=[];delete s.missions[id];rewardPlayers(s,[id]);return true}
+function claimMission(s,id){if(s.paused||s.finished||!s.missions?.[id]||s.pendingOutcomes?.length)return false;checkpoint(s);initOutcomes(s);s.lastOutcomes=[];s.lastSlip=null;s.lastRewards=[];s.lastShields=[];delete s.missions[id];rewardPlayers(s,[id]);return true}
 function voteResult(entries){const counts={};for(const v of Object.values(entries))if(v!=='— passed —')counts[v]=(counts[v]||0)+1;const max=Math.max(0,...Object.values(counts));return {counts,winners:Object.keys(counts).filter(k=>counts[k]===max)}}
-function submit(s,id,value){const c=s.current;if(!c||!s.order.includes(id)||Object.hasOwn(c.entries,id)||typeof value!=='string'||!value.trim())return false;c.entries[id]=value.trim().slice(0,300);return true}
+function submit(s,id,value){const c=s.current;if(s.paused||s.finished||!c||!s.order.includes(id)||Object.hasOwn(c.entries,id)||typeof value!=='string'||!value.trim())return false;c.entries[id]=value.trim().slice(0,300);return true}
+// Freeze only a running round timer. A timer manually paused before the game
+// is paused must remain paused when the game resumes.
+function pauseSession(s,now=Date.now()){
+ if(s.paused||(s.finished&&!s.pendingOutcomes?.length))return false;
+ const c=s.current;s.paused=true;s.resumeTimer=!!(c&&c.deadline!=null);
+ if(s.resumeTimer)timerPause(c,now);return true
+}
+function resumeSession(s,now=Date.now()){
+ if(!s.paused)return false;
+ if(s.resumeTimer&&s.current&&s.current.remaining!=null)timerResume(s.current,now);
+ s.paused=false;s.resumeTimer=false;return true
+}
+function endSession(s){
+ if(s.finished&&!s.pendingOutcomes?.length)return false;
+ // A partially played card and unconfirmed consequences are not final results.
+ s.endedEarly=!s.finished;s.unconfirmedDiscarded=s.pendingOutcomes?.length||0;
+ s.pendingOutcomes=[];s.current=null;s.rules=[];s.missions={};
+ s.paused=false;s.resumeTimer=false;s.finished=true;return true
+}
 function timerStart(c,seconds,now=Date.now()){c.deadline=now+seconds*1000;c.remaining=null}
 function timerPause(c,now=Date.now()){if(c.deadline!==null){c.remaining=Math.max(0,c.deadline-now);c.deadline=null}}
 function timerResume(c,now=Date.now()){if(c.remaining!==null){c.deadline=now+c.remaining;c.remaining=null}}
 function timerLeft(c,now=Date.now()){return c.deadline!==null?Math.max(0,Math.ceil((c.deadline-now)/1000)):c.remaining!==null?Math.ceil(c.remaining/1000):null}
-root.Spill={titles,levels,modes,consequences,presets,policy,preview,choicesForPenalty,rewardEnabled,applyCardOutcome,replaceOutcome,resolveOutcomes,reviseLastOutcome,initOutcomes,clone,shuffle,norm,catalog,pick,start,player,participants,turn,orderFrom,draw,finish,undo,setEffect,useWildcard,reportSlip,claimMission,voteResult,submit,timerStart,timerPause,timerResume,timerLeft};
+root.Spill={titles,levels,icePacks,connectionPack,depthNames,modes,consequences,presets,policy,preview,choicesForPenalty,rewardEnabled,applyCardOutcome,replaceOutcome,resolveOutcomes,reviseLastOutcome,initOutcomes,clone,shuffle,norm,catalog,pick,start,player,participants,turn,orderFrom,draw,finish,undo,setEffect,useWildcard,reportSlip,claimMission,voteResult,submit,pauseSession,resumeSession,endSession,timerStart,timerPause,timerResume,timerLeft};
 })(typeof module!=='undefined'?module.exports:globalThis);
