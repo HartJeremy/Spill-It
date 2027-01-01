@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Spill: a party drinking game</title>
+<title>Spill It: a party drinking game</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#231447">
@@ -27,13 +27,15 @@ button{cursor:pointer}.go,[aria-pressed=true]{background:#ffd23f;color:#231447;b
 </head>
 <body>
 <main id="setup">
-<h1>Spill</h1>
+<h1>Spill It</h1>
 <p>Pass the phone. Do what the card says. A sip of anything counts, water included. For ages 21+.</p>
 <div class="row"><input id="name" placeholder="Player name" aria-label="Player name" maxlength="16"><button id="add">Add player</button></div>
 <div class="row" id="players"></div>
 <p>Card packs</p>
 <div class="row" id="packs"></div>
-<div class="row"><input id="own" placeholder="Write a card ({p} = player)" aria-label="Your card"><button id="addOwn">Add card</button><button id="clearOwn">Clear my cards</button></div>
+<p>Make your own card</p>
+<div class="row"><input id="own" placeholder="Type anything" aria-label="Your card"><button id="addOwn">Add card</button></div>
+<div class="row" id="mine"></div>
 <button class="go" id="start">Start game</button>
 <p id="msg" role="status"></p>
 </main>
@@ -69,6 +71,12 @@ $("start").onclick=()=>{if(names.length<2||![...on].some(k=>P[k].length)){$("msg
 $("card").onclick=next;
 $("quit").onclick=()=>{$("game").hidden=true;$("setup").hidden=false};
 draw();
+let mine=[];try{mine=JSON.parse(localStorage.spillCards)||[]}catch(e){}
+function sync(){P.Custom=mine.map(t=>["Yours",t]);try{localStorage.spillCards=JSON.stringify(mine)}catch(e){}
+$("mine").replaceChildren(...mine.map((t,i)=>btn(t+" ✕",()=>{mine.splice(i,1);if(!mine.length)on.delete("Custom");sync()})));draw()}
+$("addOwn").onclick=()=>{const v=$("own").value.trim();if(v){mine.push(v);$("own").value="";on.add("Custom");sync()}};
+$("own").onkeydown=e=>{if(e.key==="Enter")$("addOwn").onclick()};
+sync();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
 </script>
 </body>
