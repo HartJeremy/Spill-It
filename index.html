@@ -36,6 +36,8 @@ button{cursor:pointer}.go,[aria-pressed=true]{background:#ffd23f;color:#231447;b
 <p>Make your own card</p>
 <div class="row"><input id="own" placeholder="Type anything" aria-label="Your card"><button id="addOwn">Add card</button></div>
 <div class="row" id="mine"></div>
+<p>Game length</p>
+<div class="row"><select id="len" aria-label="Game length" style="flex:1;font:inherit;padding:14px;border-radius:14px"><option value="30">Quick, 30 cards</option><option value="60" selected>Standard, 60 cards</option><option value="0">All night</option></select></div>
 <button class="go" id="start">Start game</button>
 <p id="msg" role="status"></p>
 </main>
@@ -58,7 +60,12 @@ const all=Object.keys(P).every(k=>on.has(k)||!P[k].length);
 $("packs").append(btn(all?"Clear all":"Select all",()=>{on=new Set(all?[]:Object.keys(P).filter(k=>P[k].length));draw()}));
 try{localStorage.spill=JSON.stringify(names);localStorage.spillOn=JSON.stringify([...on])}catch(e){}}
 function add(){const v=$("name").value.trim();if(v){names.push(v);$("name").value="";draw()}}
+let shown=0,done=false;
 function next(){
+if(done){$("quit").onclick();return}
+const max=+$("len").value;
+if(max&&shown>=max){done=true;$("type").textContent="Game over";$("text").textContent="That’s the deck. Raise a glass of anything. Tap to start again.";$("rules").textContent="";return}
+shown++;
 if(!deck.length)deck=shuffle([...on].flatMap(k=>P[k]));
 rules=rules.filter(r=>--r.left>0);
 const [t,s]=deck.pop(),p=names[turn++%names.length],o=shuffle(names.filter(x=>x!==p))[0];
@@ -67,13 +74,13 @@ $("type").textContent=t;$("text").textContent=text;$("card").style.background=C[
 $("rules").textContent=rules.map(r=>`Active rule: ${r.text} (${r.left} left)`).join(" | ");
 if(t==="Rule")rules.push({text,left:8})}
 $("add").onclick=add;$("name").onkeydown=e=>{if(e.key==="Enter")add()};
-$("start").onclick=()=>{if(names.length<2||![...on].some(k=>P[k].length)){$("msg").textContent="Add at least 2 players and pick a pack.";return}deck=[];rules=[];turn=0;$("setup").hidden=true;$("game").hidden=false;next()};
+$("start").onclick=()=>{if(names.length<2||![...on].some(k=>P[k].length)){$("msg").textContent="Add at least 2 players and pick a pack.";return}deck=[];rules=[];turn=0;shown=0;done=false;$("setup").hidden=true;$("game").hidden=false;next()};
 $("card").onclick=next;
 $("quit").onclick=()=>{$("game").hidden=true;$("setup").hidden=false};
 draw();
 let mine=[];try{mine=JSON.parse(localStorage.spillCards)||[]}catch(e){}
 function sync(){P.Custom=mine.map(t=>["Yours",t]);try{localStorage.spillCards=JSON.stringify(mine)}catch(e){}
-$("mine").replaceChildren(...mine.map((t,i)=>btn(t+" ✕",()=>{mine.splice(i,1);if(!mine.length)on.delete("Custom");sync()})));draw()}
+$("mine").replaceChildren(...mine.map((t,i)=>btn(t+" ✕",()=>{mine.splice(i,1);if(!mine.length)on.delete("Custom");sync()})));on=new Set([...on].filter(k=>P[k]));draw()}
 $("addOwn").onclick=()=>{const v=$("own").value.trim();if(v){mine.push(v);$("own").value="";on.add("Custom");sync()}};
 $("own").onkeydown=e=>{if(e.key==="Enter")$("addOwn").onclick()};
 sync();

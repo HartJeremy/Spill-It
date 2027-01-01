@@ -72,10 +72,12 @@ R|No saying names.
 R|No pointing.
 R|Drink with your non-dominant hand.
 R|No saying “drink”.
-R|{p} is the question master. Answer their questions and you sip.
+R|Never answer a question from {p}, the question master.
 G|{p}, hand out 3 sips however you like.
 G|{p}, pick a drinking buddy. When you sip, they sip.`,
-Theatre:`N|whispered too loudly backstage
+Theatre:`C|warmup games
+C|reasons rehearsal ran late
+N|whispered too loudly backstage
 N|forgotten a costume piece
 N|had a crush on a castmate
 N|eaten a prop snack
@@ -120,7 +122,16 @@ R|Speak in a British accent.
 R|Call the host “Director”.
 G|{p}, order a drink in an accent {q} chooses. Nail it and give out 2 sips.
 G|{p}, act out a movie silently. If it’s guessed, give out 3 sips.`,
-Spicy:`N|matched with a coworker
+Spicy:`V|get caught flirting
+N|had a crush on someone in this room
+N|faked being busy to skip a date
+N|reread old flirty texts
+V|fall for a bartender
+V|write a love letter
+V|flirt by accident
+V|have a vacation romance story
+V|swipe right on everyone
+N|matched with a coworker
 N|pretended to like a gift from a date
 N|sent a text and hidden from the reply
 N|flirted to get out of trouble
@@ -144,28 +155,37 @@ N|gone on two dates in one day
 N|kissed someone whose name I didn’t know
 T|{p}, who here would you call to bail you out? The others sip.
 T|{p}, tell your worst date story or take 3 sips.
-T|{p}, who was your most embarrassing crush? Tell or sip 3.
-T|{p}, what’s your biggest dating deal breaker? Dodge and sip.
+T|{p}, who was your most embarrassing crush? Tell or take 3 sips.
+T|{p}, what’s your biggest dating deal breaker? Answer or sip.
 D|{p} and {q}: best pickup line. The room picks the loser.
 D|{p} and {q}: compliment battle. First to blush sips.
 R|Every sentence ends with “if you know what I mean”.
 R|{p} and {q} must make eye contact before sipping.
 G|{p}, let {q} write your next text (you approve it) and give out 3 sips.`,
-Chaos:`V|get banned from a buffet
+Chaos:`C|bad names for a band
+C|weird things to collect
+V|lock themselves out in pajamas
+V|adopt a goat on impulse
+C|things a ghost would complain about
+C|worst names for a boat
+V|get chased by a turkey
+V|press the big red button
+V|accidentally join a parade
+V|get banned from a buffet
 V|believe a talking parrot
 V|try to pet a moose
 V|run for president as a joke
 V|get locked in a store overnight
 C|terrible superpowers
 C|names for a pet rock
-C|things not to say at a funeral home gift shop
+C|things not to say at a wedding
 C|rejected ice cream flavors
 C|worst first date spots
 E|Everyone swap seats. Last one seated sips.
 E|Youngest player gives out 2 sips.
 E|Tallest player takes a sip.
 E|Whoever has the lowest phone battery sips twice.
-E|Waterfall: {p} starts, nobody stops before the person ahead. Sip water if you like.
+E|{p} starts a round of cheers. Everyone takes one sip.
 E|Hands up! Last one takes 2 sips.
 E|Anyone who has said “um” in the last minute sips.
 R|No laughing.
@@ -182,7 +202,155 @@ V|marry a stranger in Vegas
 D|{p} and {q}: hum a song. The other guesses, or both sip.
 G|{p}, invent a toast. If people cheer, give out 3 sips.
 T|{p}, do your best impression of {q}. If nobody gets it, sip.`,
-"70s":`V|have ruled the disco floor
+"Fill the Blank":`B|Sorry I’m late, there was ___.
+B|The museum’s newest exhibit: ___.
+B|My villain origin story began with ___.
+B|This year’s hottest gift is ___.
+B|The fortune cookie said ___.
+B|I got pulled over with ___ in the back seat.
+B|The dog will never forgive me for ___.
+B|My neighbors think I’m running ___.
+B|The secret to a happy marriage is ___.
+B|Breaking news: local person arrested for ___.
+B|The worst theme for a prom is ___.
+B|I knew the date was over when they mentioned ___.
+B|The time capsule contained only ___.
+B|My therapist did not expect ___.
+B|The new scented candle smells like ___.
+B|NASA has confirmed the moon is actually ___.
+B|Nobody warned me that adulthood includes ___.
+B|The best man’s speech was mostly about ___.
+B|My last words will be ___.
+B|The office fridge is hiding ___.
+B|The real reason I left the party early was ___.
+B|My autobiography will be titled ___.
+B|Nothing ruins a first date faster than ___.
+B|The police report only mentioned ___.
+B|Grandma’s secret ingredient is ___.
+B|New from the gift shop: ___.
+B|I can’t come to work today because of ___.
+B|The group chat was never the same after ___.
+B|Scientists are baffled by ___.
+B|My superpower is useless: ___.
+B|The wedding was going fine until ___.
+B|In my will, I’m leaving you ___.
+B|Doctors hate this one trick: ___.
+B|The worst thing to whisper in an elevator is ___.
+B|I’m banned from the library for ___.
+B|The next hit reality show: ___.
+B|What’s really in the mystery casserole? ___.
+B|My dating profile should just say ___.
+B|The HOA has officially outlawed ___.
+B|Aliens took one look at us and saw ___.`,
+"Would You Rather":`W|live without music or without movies
+W|speak every language or play every instrument
+W|always be too hot or always be too cold
+W|have a personal chef or a personal driver
+W|teleport or fly
+W|never do laundry or never do dishes
+W|only whisper or only shout
+W|relive the same great day or never repeat one
+W|have a rewind button or a pause button
+W|talk to animals or to babies
+W|live on a boat or in a treehouse
+W|give up cheese or chocolate
+W|be the funniest or the smartest person in the room
+W|have hiccups for a week or an itch for a month
+W|wear formal clothes always or pajamas always
+W|know when or know how your phone will die
+W|be followed by ducks or by a mariachi band
+W|only eat breakfast foods or only eat snacks
+W|have unlimited travel or a paid-off house
+W|be stuck in a sitcom or a horror movie
+W|lose your keys daily or your phone weekly
+W|have a tail or antlers
+W|narrate your life out loud or have a laugh track
+W|win an Oscar or an Olympic medal
+W|be ten years older or ten years younger
+W|have summer forever or fall forever
+W|never wait in line or never sit in traffic
+W|know every secret here or keep yours forever
+W|be a wizard with bad aim or a hero with bad knees
+W|sneeze glitter or cry syrup
+W|always be 10 minutes late or 30 minutes early
+W|have no phone for a month or no coffee for a year
+W|read minds or be invisible
+W|relive high school or never sleep in again
+W|sing everything you say or dance everywhere you go
+W|have your search history or your texts read aloud
+W|fight one bear-sized duck or 50 duck-sized bears
+W|always smell like fries or always have sticky hands
+W|be famous and broke or rich and unknown
+W|see the past or see the future`,
+Raw:`T|{p}, what’s the best thing that happened to you this year? Answer or sip.
+T|{p}, what do you need more of right now? Answer or sip.
+T|{p}, who do you call when things go wrong? Answer or sip.
+T|{p}, what were you wrong about as a kid? Answer or sip.
+T|{p}, what’s something you’d try if nobody would laugh? Answer or sip.
+T|{p}, what’s the best advice you ignored? Answer or sip.
+T|{p}, what tradition do you want to keep? Answer or sip.
+T|{p}, what do you envy about {q}? Answer or sip.
+T|{p}, when did someone surprise you with kindness? Answer or sip.
+T|{p}, what are you ready to let go of? Answer or sip.
+T|{p}, what’s something you pretend you’re fine with but aren’t? Answer, or sip to pass.
+T|{p}, who here do you wish you saw more? Answer, or sip to pass.
+T|{p}, what have you changed your mind about in a big way? Answer, or sip to pass.
+T|{p}, what do people get wrong about you? Answer, or sip to pass.
+T|{p}, when did you last feel really proud of yourself? Answer, or sip to pass.
+T|{p}, what apology do you still owe someone? Answer, or sip to pass.
+T|{p}, what worries you about the next year? Answer, or sip to pass.
+T|{p}, what did someone here do that you never thanked them for? Answer, or sip to pass.
+T|{p}, what’s a dream you stopped talking about? Answer, or sip to pass.
+T|{p}, what compliment do you still think about? Answer, or sip to pass.
+T|{p}, what was your first impression of {q}, and what is it now? Answer, or sip to pass.
+T|{p}, what do you admire about {q}? Answer, or sip to pass.
+T|{p}, when did you last cry happy tears? Answer, or sip to pass.
+T|{p}, what’s something you’re better at than you admit? Answer, or sip to pass.
+T|{p}, what advice would you give yourself five years ago? Answer, or sip to pass.
+T|{p}, what friendship do you miss? Answer, or sip to pass.
+T|{p}, what makes you feel most like yourself? Answer, or sip to pass.
+T|{p}, what are you avoiding right now? Answer, or sip to pass.
+T|{p}, what’s the bravest thing you’ve done? Answer, or sip to pass.
+T|{p}, what do you wish people asked you about? Answer, or sip to pass.
+T|{p}, what habit would you drop tomorrow if you could? Answer, or sip to pass.
+T|{p}, who changed the direction of your life? Answer, or sip to pass.
+T|{p}, what small thing makes your whole day? Answer, or sip to pass.
+T|{p}, what’s a secret talent or hobby you keep quiet? Answer, or sip to pass.
+T|{p}, what’s your biggest dating regret? Answer, or sip to pass.
+T|{p}, who was the one that got away? Answer, or sip to pass.
+T|{p}, what white lie have you kept going the longest? Answer, or sip to pass.
+T|{p}, what’s the pettiest grudge you still hold? Answer, or sip to pass.
+T|{p}, what’s a secret crush you once had? Answer, or sip to pass.
+T|{p}, what do you want to be true by next New Year’s? Answer, or sip to pass.`,
+"70s":`C|70s slang
+T|{p}, what 70s trend should come back? Answer or sip.
+T|{p}, what would your disco name be? Answer or sip.
+T|{p}, which 70s TV family would adopt you? Answer or sip.
+T|{p}, what would you paint on your van? Answer or sip.
+T|{p}, what’s your best family story from the 70s? Answer or sip.
+T|{p}, what 70s outfit would you wear tonight? Answer or sip.
+N|worn platform shoes
+N|played a record backwards
+N|used a rotary phone
+N|had shag carpet
+N|eaten fondue
+N|done the hustle
+N|owned a beanbag chair
+C|disco songs, by title
+C|70s movies
+C|70s snacks
+C|70s cars
+C|70s fashion trends
+C|things in a wood-paneled basement
+C|70s toys
+V|grow an epic mustache
+V|live in a van with a mural
+V|wear platform shoes daily
+V|be a game show contestant
+V|win a dance marathon
+V|collect vinyl obsessively
+V|host a fondue party
+V|have ruled the disco floor
 V|own a pet rock and name it
 V|wear bell-bottoms unironically
 V|join a commune
@@ -194,7 +362,35 @@ N|roller skated to disco
 N|listened to an 8-track
 T|{p}, strike your best disco pose. The room rates it; a flop sips twice.
 E|Anyone with a favorite 70s memory shares it or sips.`,
-"80s":`V|survive an 80s montage
+"80s":`C|80s slang
+T|{p}, what would your 80s movie be called? Answer or sip.
+T|{p}, what 80s trend should stay gone? Answer or sip.
+T|{p}, who would play you in an 80s teen movie? Answer or sip.
+T|{p}, what would be on your mixtape? Answer or sip.
+T|{p}, what was the coolest thing you wanted as a kid? Answer or sip.
+T|{p}, what’s your power ballad moment? Answer or sip.
+N|played in an arcade
+N|used a Walkman
+N|owned a Cabbage Patch Kid
+N|watched a VHS tape
+N|worn leg warmers
+N|played with a Rubik’s Cube
+N|had a perm
+C|80s TV shows
+C|arcade games
+C|80s bands
+C|80s snacks
+C|80s fashion trends
+C|80s cartoons
+C|things in an 80s bedroom
+V|join a hair band
+V|do aerobics in leg warmers
+V|own a car phone the size of a brick
+V|win at an arcade
+V|quote an 80s movie daily
+V|wear one lace glove
+V|pop their collar
+V|survive an 80s montage
 V|have had the biggest hair
 V|win a Rubik’s Cube race
 V|wear shoulder pads to brunch
@@ -206,7 +402,35 @@ N|rewound a tape with a pencil
 N|worn neon on purpose
 T|{p}, do your best moonwalk or take 2 sips.
 E|Anyone with a favorite 80s memory shares it or sips.`,
-"90s":`V|have kept a Tamagotchi alive
+"90s":`C|90s songs, by title
+T|{p}, what was your first screen name, or one you’d pick? Answer or sip.
+T|{p}, what 90s show shaped you? Answer or sip.
+T|{p}, which boy band role would you fill? Answer or sip.
+T|{p}, what did you beg your parents for? Answer or sip.
+T|{p}, what 90s snack do you miss? Answer or sip.
+T|{p}, what would your yearbook quote have been? Answer or sip.
+N|owned a Furby
+N|had a Lisa Frank folder
+N|rented a movie from a video store
+N|used a disposable camera
+N|played Snake on a phone
+N|worn a choker
+N|collected trading cards
+C|90s TV shows
+C|boy bands and girl groups
+C|90s snacks
+C|90s movies
+C|90s toys
+C|90s fashion trends
+C|things at a 90s sleepover
+V|wear overalls with one strap
+V|own every slap bracelet
+V|become a wrestling fan
+V|make a zine
+V|win a yo-yo contest
+V|rewind tapes for everyone
+V|have a chunky computer
+V|have kept a Tamagotchi alive
 V|have joined a boy band
 V|still own a pager
 V|hoard Beanie Babies
@@ -218,7 +442,36 @@ N|blown into a game cartridge
 N|had frosted tips or butterfly clips
 T|{p}, make the dial-up internet noise. If no one laughs, sip.
 E|Anyone with a favorite 90s memory shares it or sips.`,
-"2000s":`V|have had the most dramatic MySpace page
+"2000s":`C|2000s slang
+C|2000s snacks
+T|{p}, what was your most 2000s outfit? Answer or sip.
+T|{p}, what would your profile song be? Answer or sip.
+T|{p}, what 2000s trend did you fall for? Answer or sip.
+T|{p}, who was your celebrity crush then? Answer or sip.
+T|{p}, what old photo of you should be destroyed? Answer or sip.
+T|{p}, what gadget did you love most? Answer or sip.
+N|had a ringtone as a personality
+N|used a digital camera at a party
+N|played a dance mat game
+N|worn a velour tracksuit
+N|had a side bang
+N|used a GPS that got it wrong
+N|texted using number keys
+C|2000s movies
+C|2000s bands
+C|early social media sites
+C|2000s video games
+C|2000s fashion trends
+C|2000s TV shows
+C|gadgets that are obsolete now
+V|wear a trucker hat
+V|have a sparkly flip phone
+V|audition for a singing competition
+V|frost their tips
+V|download a virus
+V|own a tiny dog in a bag
+V|update their status hourly
+V|have had the most dramatic MySpace page
 V|bring back low-rise jeans
 V|have a flip phone meltdown
 C|2000s reality shows
@@ -229,7 +482,35 @@ N|worn two polo shirts at once
 N|posted a cryptic away message
 T|{p}, recreate your best 2000s selfie face or sip.
 E|Anyone with a favorite 2000s memory shares it or sips.`,
-"Food":`V|eat something on a dare
+"Food":`C|condiments
+T|{p}, what’s your worst kitchen disaster? Answer or sip.
+T|{p}, what food did you hate as a kid but love now? Answer or sip.
+T|{p}, what’s your strangest snack combo? Answer or sip.
+T|{p}, what would your last meal be? Answer or sip.
+T|{p}, what dish are you secretly proud of? Answer or sip.
+T|{p}, what food do people overrate? Answer or sip.
+N|burned toast twice in a row
+N|stolen a fry
+N|eaten a whole pizza alone
+N|pretended a takeout meal was homemade
+N|eaten something expired
+N|cried over onions
+N|snacked in bed
+C|fruits
+C|soups
+C|sauces
+C|desserts
+C|things on a breakfast menu
+C|foods eaten with your hands
+C|pasta shapes
+V|put pineapple on everything
+V|start a food truck
+V|eat dessert first
+V|send a dish back
+V|lick the plate
+V|read every menu in advance
+V|share their fries
+V|eat something on a dare
 V|burn water
 V|order for the whole table
 V|hide the good snacks
@@ -240,8 +521,36 @@ N|eaten cereal for dinner
 N|lied about liking someone’s cooking
 N|double dipped
 T|{p}, what food would you ban forever? Defend it or sip.
-E|Name a food favorite in three seconds or sip.`,
-"Movies & TV":`V|die first in a horror movie
+E|Name a favorite food in three seconds or sip.`,
+"Movies & TV":`C|talk show hosts
+T|{p}, what movie can you quote by heart? Answer or sip.
+T|{p}, which character are you most like? Answer or sip.
+T|{p}, what show do you secretly love? Answer or sip.
+T|{p}, what ending would you rewrite? Answer or sip.
+T|{p}, who would play you in a movie? Answer or sip.
+T|{p}, what movie scared you as a kid? Answer or sip.
+N|left a movie early
+N|lied about watching a show
+N|watched ahead without my partner
+N|talked to the TV
+N|had a crush on a cartoon
+N|rewatched something five times
+N|been scared by a kids’ movie
+C|animated movies
+C|game shows
+C|movie sidekicks
+C|crime shows
+C|movies with sequels
+C|famous movie locations
+C|holiday movies
+V|cry during the trailer
+V|become a movie critic
+V|survive a reality island show
+V|binge a season tonight
+V|quote movies nobody knows
+V|fall asleep ten minutes in
+V|play the villain
+V|die first in a horror movie
 V|star in a reality show
 V|talk through the whole movie
 V|spoil the ending
@@ -252,8 +561,36 @@ N|faked having seen a classic
 N|cried at a cartoon
 N|finished a season in one day
 T|{p}, act out a famous movie scene. If nobody guesses it, sip twice.
-E|Name a movies & tv favorite in three seconds or sip.`,
-"Music":`V|hog the aux cord
+E|Name a favorite movie or show in three seconds or sip.`,
+"Music":`C|love songs, by title
+T|{p}, what was your first concert or the one you wish it was? Answer or sip.
+T|{p}, what song describes your year? Answer or sip.
+T|{p}, what’s your karaoke song? Answer or sip.
+T|{p}, what music do you secretly love? Answer or sip.
+T|{p}, what song can’t you stand? Answer or sip.
+T|{p}, what would your band be called? Answer or sip.
+N|skipped a friend’s song
+N|sung the wrong lyrics proudly
+N|cried to a song in the car
+N|gone to a concert alone
+N|played air guitar
+N|lied about my favorite song
+N|faked knowing a band
+C|singers with one name
+C|music genres
+C|songs with a place in the title
+C|dance moves
+C|bands that are animals
+C|songs with a color in the title
+C|famous duos
+V|sing in the shower loudest
+V|learn the ukulele
+V|start a dance floor
+V|know every word to everything
+V|own a cowbell
+V|get stuck on one song for a week
+V|conduct the radio
+V|hog the aux cord
 V|win karaoke
 V|sing the wrong words with confidence
 V|start a band in a garage
@@ -264,18 +601,7 @@ N|sung into a hairbrush
 N|pretended to like a band
 N|danced alone in the kitchen
 T|{p}, hum a song. First correct guesser gives out 2 sips.
-E|Name a music favorite in three seconds or sip.`,
-"New Year’s":`V|quit their resolution by Friday
-V|fall asleep before midnight
-V|kiss the dog at midnight
-V|text “Happy New Year” to an ex
-C|common resolutions
-C|things that drop or explode at midnight
-C|words for the year ahead
-N|kept a resolution all year
-N|missed the countdown
-N|made up a resolution to sound good
-T|{p}, name your best and worst moment of 2026, or take 3 sips.
-R|Talk like it’s the future and you’re remembering tonight.`};
-const K={V:["Vote",t=>`Point at who’s most likely to ${t}. They take 2 sips.`],C:["Category",t=>`{p} starts: name ${t}. First to stall takes 2 sips.`],N:["Never",t=>`Never have I ever ${t}. Sip if you have.`],T:["Truth"],D:["Duel"],E:["Everyone"],R:["Rule",t=>t+" Break it, take a sip."],G:["Power"]};
+E|Name a favorite song in three seconds or sip.`,
+};
+const K={B:["Fill the Blank",t=>`{p} judges. “${t}” Shout your answers. The winner gives out 2 sips.`],W:["Would You Rather",t=>`Would you rather ${t}? Vote on three. The minority sips.`],V:["Vote",t=>`Point at who’s most likely to ${t}. They take 2 sips.`],C:["Category",t=>`{p} starts: name ${t}. First to stall takes 2 sips.`],N:["Never",t=>`Never have I ever ${t}. Sip if you have.`],T:["Truth"],D:["Duel"],E:["Everyone"],R:["Rule",t=>t+" Break it, take a sip."],G:["Power"]};
 for(const k in P)P[k]=P[k].split("\n").map(l=>{const [c,t]=l.split("|");return [K[c][0],K[c][1]?K[c][1](t):t]});
