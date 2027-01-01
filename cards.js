@@ -40,7 +40,7 @@ V|start a cult by accident
 C|ice cream flavors
 C|dog breeds
 C|things in a glovebox
-C|New Hampshire towns
+C|places named after people
 C|breakfast cereals
 C|board games
 C|pizza toppings
@@ -70,11 +70,11 @@ E|Last to touch their nose takes 2 sips.
 E|Everybody drinks some water. Yes, really.
 R|No saying names.
 R|No pointing.
-R|Drink with your non-dominant hand.
-R|No saying “drink”.
+R|Use your non-dominant hand to pass the phone if comfortable.
+R|No saying “okay”.
 R|Never answer a question from {p}, the question master.
-G|{p}, hand out 3 sips however you like.
-G|{p}, pick a drinking buddy. When you sip, they sip.`,
+J|Choose any player to receive a bonus point in Points mode.
+J|Choose another player to answer your next spotlight question with you.`,
 Theatre:`C|warmup games
 C|reasons rehearsal ran late
 N|whispered too loudly backstage
@@ -120,8 +120,8 @@ E|Take a bow. Last one to bow sips.
 R|Anyone who says “show” must bow.
 R|Speak in a British accent.
 R|Call the host “Director”.
-G|{p}, order a drink in an accent {q} chooses. Nail it and give out 2 sips.
-G|{p}, act out a movie silently. If it’s guessed, give out 3 sips.`,
+X|{p}, order an imaginary meal in a character voice {q} chooses.
+X|{p}, act out a movie silently. The room guesses.`,
 Spicy:`V|get caught flirting
 N|had a crush on someone in this room
 N|faked being busy to skip a date
@@ -160,8 +160,8 @@ T|{p}, what’s your biggest dating deal breaker? Answer or sip.
 D|{p} and {q}: best pickup line. The room picks the loser.
 D|{p} and {q}: compliment battle. First to blush sips.
 R|Every sentence ends with “if you know what I mean”.
-R|{p} and {q} must make eye contact before sipping.
-G|{p}, let {q} write your next text (you approve it) and give out 3 sips.`,
+R|{p} and {q} exchange a dramatic nod before each of their turns.
+D|{p} and {q}: write competing imaginary text replies to a baffling message.`,
 Chaos:`C|bad names for a band
 C|weird things to collect
 V|lock themselves out in pajamas
@@ -200,7 +200,7 @@ V|lose a fight to a goose
 V|survive a zombie week
 V|marry a stranger in Vegas
 D|{p} and {q}: hum a song. The other guesses, or both sip.
-G|{p}, invent a toast. If people cheer, give out 3 sips.
+X|{p}, invent a toast celebrating something completely ordinary.
 T|{p}, do your best impression of {q}. If nobody gets it, sip.`,
 Random:`X|{p}, talk in slow motion until your next turn.
 X|Everyone strike a statue pose. The first to move sips.
@@ -237,8 +237,7 @@ X|Wild card for {p}: start a toast. Everyone adds one word.
 X|Wild card for {p}: you’re immune to the next penalty.
 X|Wild card for {p}: pass your next penalty to {q}.
 X|Wild card for {p}: everyone swaps a sip of drink for a sip of water.
-X|{p}, think of a number from 1 to 10. {q} guesses
-X|{p},  a miss means {q} sips.
+X|{p}, think of a number from 1 to 10. {q} guesses. Reveal the number after the guess.
 X|{p}, heads or tails: {q} calls it, you flip or pick. Loser sips.
 X|{p}, name five things in this room that are round, in ten seconds.
 X|{p}, do your best slow-motion high-five with {q}.
@@ -402,7 +401,7 @@ N|owned a lava lamp
 N|roller skated to disco
 N|listened to an 8-track
 T|{p}, strike your best disco pose. The room rates it; a flop sips twice.
-E|Anyone with a favorite 70s memory shares it or sips.`,
+E|Anyone with a favorite 70s memory can share it with the room.`,
 "80s":`C|80s slang
 T|{p}, what would your 80s movie be called? Answer or sip.
 T|{p}, what 80s trend should stay gone? Answer or sip.
@@ -442,7 +441,7 @@ N|made a mixtape
 N|rewound a tape with a pencil
 N|worn neon on purpose
 T|{p}, do your best moonwalk or take 2 sips.
-E|Anyone with a favorite 80s memory shares it or sips.`,
+E|Anyone with a favorite 80s memory can share it with the room.`,
 "90s":`C|90s songs, by title
 T|{p}, what was your first screen name, or one you’d pick? Answer or sip.
 T|{p}, what 90s show shaped you? Answer or sip.
@@ -482,7 +481,7 @@ N|used dial-up internet
 N|blown into a game cartridge
 N|had frosted tips or butterfly clips
 T|{p}, make the dial-up internet noise. If no one laughs, sip.
-E|Anyone with a favorite 90s memory shares it or sips.`,
+E|Anyone with a favorite 90s memory can share it with the room.`,
 "2000s":`C|2000s slang
 C|2000s snacks
 T|{p}, what was your most 2000s outfit? Answer or sip.
@@ -522,7 +521,7 @@ N|burned a CD for a crush
 N|worn two polo shirts at once
 N|posted a cryptic away message
 T|{p}, recreate your best 2000s selfie face or sip.
-E|Anyone with a favorite 2000s memory shares it or sips.`,
+E|Anyone with a favorite 2000s memory can share it with the room.`,
 "Food":`C|condiments
 T|{p}, what’s your worst kitchen disaster? Answer or sip.
 T|{p}, what food did you hate as a kid but love now? Answer or sip.
@@ -644,7 +643,4 @@ N|danced alone in the kitchen
 T|{p}, hum a song. First correct guesser gives out 2 sips.
 E|Name a favorite song in three seconds or sip.`,
 };
-const K={X:["Random"],B:["Fill the Blank",t=>`{p} judges. “${t}” Everyone else picks an answer. The judge’s favorite gives out 2 sips.`],W:["Would You Rather",t=>`Would you rather ${t}? Vote on three. The minority sips.`],V:["Vote",t=>`Point at who’s most likely to ${t}. They take 2 sips.`],C:["Category",t=>`{p} starts: name ${t}. First to stall takes 2 sips.`],N:["Never",t=>`Never have I ever ${t}. Sip if you have.`],T:["Truth"],D:["Duel"],E:["Everyone"],R:["Rule",t=>t+" Break it, take a sip."],G:["Power"]};
-for(const k in P)P[k]=P[k].split("\n").map(l=>{const [c,t]=l.split("|");return [K[c][0],K[c][1]?K[c][1](t):t]});
-
 const ANSWERS=['a suspicious casserole', 'my browser history', 'a very angry goose', 'expired coupons', 'interpretive dance', 'Grandpa’s dentures', 'a kazoo solo', 'unpaid parking tickets', 'an emotional support cactus', 'the neighbor’s Wi-Fi', 'a bucket of glitter', 'one single Croc', 'a haunted toaster', 'competitive napping', 'free samples', 'a fake British accent', 'the group chat', 'a raccoon in a tuxedo', 'lukewarm soup', 'my evil twin', 'an inflatable T-rex', 'karaoke at 2 a.m.', 'a pyramid scheme', 'too much cologne', 'a mime with secrets', 'the last slice of pizza', 'jorts', 'a motivational hamster', 'an awkward side hug', 'gas station sushi', 'a trombone', 'my ex’s mom', 'a PowerPoint about cheese', 'an unlicensed magician', 'wet socks', 'a fog machine', 'the office microwave', 'a clown car', 'aggressive line dancing', 'a Ziploc bag of coins', 'reply all', 'a llama with an attitude', 'the mall Santa', 'a dramatic fainting spell', 'seventeen cats', 'a questionable tattoo', 'a foam finger', 'the smoke alarm', 'artisanal pickles', 'a very small horse'];

@@ -1,1 +1,70 @@
-# Spill-It
+# Spill It 2.1
+
+A local, single-device party game for adults. No server or account required.
+Unzip the archive and open index.html to play. For installation as a PWA and
+offline caching, serve the folder over HTTPS (or localhost). For local testing:
+```sh
+python3 -m http.server 8080
+```
+Open http://localhost:8080. The game is designed for a pass-the-phone group;
+private answers are hidden during entry but are not encrypted from someone
+with access to the device or browser developer tools.
+
+## What's new
+
+- 27 packs, 992 distinct catalog prompts, 22 mechanic types, 50 fill-blank responses.
+- Twelve expansion packs: Hot Takes, Story Time, How Well Do You Know Me?, Unhinged,
+  Confessions, Plot Twist, Couples, Adulting, 2010s, Around the USA, Around the World, Travel & Adventure.
+- Version 2.1 replaces the 25-card New England pack with three 40-card
+  packs, grouped under Places & Travel. Saved selections migrate automatically.
+  Existing in-progress sessions retain their original deck; start a new game
+  to play the updated catalog.
+- The existing 15 packs are retained with accidental duplicate and broken
+  prompts corrected or rewritten. Drink assignments are replaced with optional
+  participation, casual mode or points; players can freely pass.
+- One deck traversal per session; no automatic refill. Recent mechanics, packs,
+  lexical overlap and recently played IDs influence selection. The last 150
+  drawn cards are remembered on this device, from available packs. Small decks
+  or repeated themes can still recur across games.
+- Private voting and prediction, individual fill-blank hands, judging, mind meld,
+  category rounds with duplicate rejection, timed challenges, rankings, story
+  chains, two truths and a lie, odd-one-out voting, secret missions, active
+  rules, and actionable turn-order/pack wildcards.
+- Progress, unique player names, resumable session, undo (last 20 transitions),
+  favorites, excluded-card recovery, custom questions, intensity filter.
+- Points are for selected challenge winners only; conversation prompts do not
+  require scoring. Group judging and secret mission claims work on an honor system.
+- Local settings migrate from the original game when hosted on the same origin.
+  Clearing browser storage clears player settings, history and sessions. Private
+  choices are stored locally as part of a resumable game.
+- Every external font/network dependency has been removed; icons retained.
+
+## Tests
+
+```sh
+node tests/engine.test.cjs
+node tests/ui.test.cjs
+```
+
+Engine tests cover every catalog card, no repeats, limits, skipping, turn
+selection, timers, rules, voting, scoring, undo, persistence and balancing.
+The dependency-free UI event harness exercises game flows using a lightweight DOM
+simulation. It does not verify real browser rendering or mobile installation.
+
+Optional Playwright browser smoke test (requires installed Playwright and Chromium):
+```sh
+node tests/browser.test.cjs
+# or CHROMIUM_PATH=/path/to/chromium node tests/browser.test.cjs
+```
+The execution environment used for this release had a Chromium wrapper but no
+browser executable; the browser test could not run. Physical-device playtesting
+and Safari/PWA installation should be checked before broad distribution.
+
+## Files
+
+- index.html, style.css: mobile-first UI
+- cards.js, new-packs.js: authored content
+- engine.js: deck and state transitions
+- app.js: interactive UI and local persistence
+- manifest.json, sw.js, icons: installable offline website
+- tests/: automated regression checks
