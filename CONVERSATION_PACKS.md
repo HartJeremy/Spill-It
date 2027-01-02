@@ -1,13 +1,13 @@
-# v2.6.2 conversation collection
+# v2.6.3 conversation collection
 
 ## New packs
-- Icebreakers · Casual — 50 gentle, practical and playful prompts
-- Icebreakers · Getting Personal — 50 questions about personality, perspectives and everyday values
-- Icebreakers · Deep Connections — 50 reflective prompts
-- Icebreakers · Unfiltered — 50 more vulnerable, introspective prompts
+- Icebreakers · Casual — 50 easy, playful conversation starters
+- Icebreakers · Getting Personal — 50 questions about personality, everyday stories and experiences
+- Icebreakers · Deep Connections — 50 meaningful, story-driven questions about life and values
+- Icebreakers · Unfiltered — 50 candid, bold and often funny questions
 - Closer Connections — 36 original questions, twelve per phase (casual, personal, deep)
 
-All 236 new prompts use the existing Everyone mechanic: read the card, answer
+All 236 conversation prompts use the existing Everyone mechanic: read the card, answer
 aloud around the group, listen, and tap Next card. No text entry or scoring
 for sharing. A player can pass without penalty. If a player actively chooses
 the configured alternative, Choose optional alternative lets the group record
@@ -33,6 +33,7 @@ original packs; the maximum conversation depth independently caps the new
 packs. Players can always skip.
 
 ## Variety and tests
+See EDITORIAL_REVIEW.md for the v2.6.3 card-by-card editorial review.
 An exact normalized-text uniqueness check covers the complete 1,232-card
 catalog. Text-similarity candidates between the 236 new and existing prompts,
 and within the additions, were reviewed and the closest conceptual overlaps

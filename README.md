@@ -1,4 +1,4 @@
-# Spill It 2.6.2
+# Spill It 2.6.3
 
 A local, single-device party game for adults. No server or account required.
 Unzip the archive and open index.html to play. For installation as a PWA and
@@ -12,7 +12,9 @@ with access to the device or browser developer tools.
 
 ## What's new
 
-- Version 2.6.2 (audited release): 132 prompt rewrites, 1,232 cards retained, format-specific pack selection, capacity-aware conversation phases, clear depth labels, and a predictable Mixed cadence. See RELEASE_AUDIT.md and audit/card-changes.csv.
+- Version 2.6.3 (conversation editorial release): all 236 conversation cards reviewed as spoken questions; 233 revised, 3 retained. All 996 other cards, pack sizes, and mechanics unchanged. See EDITORIAL_REVIEW.md. Start a new game to draw the revised questions.
+
+- Version 2.6.2 (audited release): 132 prompt rewrites, 1,232 cards retained, format-specific pack selection, capacity-aware conversation phases, clear depth labels, and a predictable Mixed cadence. See RELEASE_AUDIT.md and audit/v2.6.2/card-changes.csv.
 
 - 32 packs, 1,232 distinct catalog prompts, 22 mechanic types, 50 fill-blank responses.
 - Version 2.6.1 includes 200 original icebreakers and 36 Closer Connections prompts. Choose Party, Icebreakers, Deep Dive, Closer Connections or Mixed. Conversation formats advance gradually and allow a maximum depth; Closer Connections defaults to 18 questions (six per phase), or 36 for the full deck. See CONVERSATION_PACKS.md.

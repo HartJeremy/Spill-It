@@ -1,4 +1,6 @@
-# Spill It v2.6.2 — predeployment review
+# Spill It v2.6.2 — historical predeployment review
+
+The corresponding historical audit CSVs and catalog snapshots are in audit/v2.6.2/. For the current release, see EDITORIAL_REVIEW.md.
 
 ## Catalog
 - Final: 1,232 unique playable cards, 32 packs, 22 mechanics.
