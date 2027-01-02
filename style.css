@@ -161,3 +161,17 @@ main{max-width:600px;gap:10px;padding-block-end:max(18px,env(safe-area-inset-bot
 .screen-game>.mechanic-panel{margin-top:auto}
 .screen-game>.mechanic-panel+.game-footer{margin-top:0}
 @media(max-height:590px){.screen-game .game-toolbar{position:sticky}}
+
+/* v2.6.5 — a readable who / prompt / how / next hierarchy, no extra screens. */
+.gamecard .guide-role{font-size:.83rem;font-weight:800;line-height:1.25;letter-spacing:.035em;text-transform:uppercase;color:inherit;overflow-wrap:anywhere;margin:0}
+.gamecard .card-guide{display:flex;flex-direction:column;gap:5px;margin-top:2px;padding-top:10px;border-top:1px solid currentColor}
+.gamecard .guide-action{font-size:.94rem;font-weight:650;line-height:1.38;color:inherit}
+.gamecard .guide-next{font-size:.81rem;font-weight:500;line-height:1.35;color:inherit}
+.gamecard.conversation-card{min-height:clamp(235px,38dvh,340px);gap:11px;justify-content:space-between}
+.gamecard.conversation-card .prompt{font-size:clamp(1.5rem,5.7vw,2.15rem)}
+.gamecard .outcome-preview{padding-top:6px;border-color:currentColor;border-top-style:dotted}
+.gamecard .outcome-preview .outcome-line{font-size:.79rem;line-height:1.3}
+.rule-guide{font-size:.72rem;line-height:1.3;color:inherit}
+.quick-actions>h2,.mechanic-panel>h2{font-size:1rem;line-height:1.3}
+.quick-actions .primary,.action-dock .primary{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:360px){.gamecard .guide-action{font-size:.9rem}.gamecard .guide-next{font-size:.79rem}.gamecard.conversation-card .prompt{font-size:1.5rem}.gamecard{gap:9px}}

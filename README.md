@@ -1,4 +1,4 @@
-# Spill It 2.6.4
+# Spill It 2.6.5
 
 A local, single-device party game for adults. No server or account required.
 Unzip the archive and open index.html to play. For installation as a PWA and
@@ -11,6 +11,8 @@ private answers are hidden during entry but are not encrypted from someone
 with access to the device or browser developer tools.
 
 ## What's new
+
+- Version 2.6.5 (gameplay clarity): all 22 mechanics now use an on-card who / what / next guide, explicit action and judging labels, contextual private entry, and clear consequence and pass language. No new mandatory interaction steps. Cards, packs, mechanics, and engine unchanged. See GAMEPLAY_GUIDES_2.6.5.md.
 
 - Version 2.6.4 (phone-first UI/UX): simpler setup, remembered per-format preferences, conversation-first cards, compact rules and missions, consistent quick-play controls, deferred optional alternatives, and spoken timer expiry confirmation. All 1,232 cards, 32 packs and 22 mechanics are retained. See UX_REVIEW_2.6.4.md.
 

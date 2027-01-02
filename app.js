@@ -1,5 +1,5 @@
 'use strict';
-const VERSION='v2.6.4';
+const VERSION='v2.6.5';
 const E=Spill, app=document.getElementById('app'), KEY='spill-v2-settings', SESSION='spill-v2-session';
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
@@ -173,7 +173,7 @@ function finishScreen(){
 }
 function scores(title='Scoreboard'){return box('panel',heading(title),[...session.players].sort((a,b)=>session.scores[b.id]-session.scores[a.id]).map(p=>box('score',el('span','',p.name),el('strong','',String(session.scores[p.id])))))}
 function focusPrompt(){app.querySelector?.('.prompt')?.focus?.({preventScroll:true})}
-function gameFooter(){return box('game-footer',button('Undo',()=>refresh(()=>session=E.undo(session)),'ghost',!session.undo.length),button('Skip',skip,'ghost'))}
+function gameFooter(){return box('game-footer',button('Undo',()=>refresh(()=>session=E.undo(session)),'ghost',!session.undo.length),button('Skip card',skip,'ghost'))}
 function dock(...items){add(app,box('action-dock',...items,gameFooter()))}
 function activeRuleList(){
  if(!session.rules.length)return null;
@@ -183,8 +183,8 @@ function activeRuleList(){
  for(const r of visible){
    const label=r.target==null?'Everyone':who(r.target);
    const slip=button('Slip',()=>{if(quick()&&r.target!=null)refresh(()=>{E.reportSlip(session,r.id,r.target);resultEditing=false;settle()});else{reportingRule=reportingRule===r.id?null:r.id;render()}},'chip');slip.setAttribute('aria-label','Report first slip: '+label);
-   add(rules,box('rule-summary',box('grow',el('strong','','Rule · '+label),text(r.text,'rule-text')),slip));
-   if(reportingRule===r.id){const ids=r.target==null?session.order:[r.target];add(rules,box('panel slip-picker',heading('Who slipped first?'),box('row',ids.map(id=>button(who(id),()=>refresh(()=>{E.reportSlip(session,r.id,id);resultEditing=false;settle();reportingRule=null}),'chip'))),button('Cancel',()=>{reportingRule=null;render()},'ghost'),button('Remove rule without a slip',()=>refresh(()=>{session.rules=session.rules.filter(x=>x.id!==r.id);reportingRule=null}),'ghost')))}
+   add(rules,box('rule-summary',box('grow',el('strong','','Rule · '+label),text(r.text,'rule-text'),text('First slip ends the rule.','rule-guide')),slip));
+   if(reportingRule===r.id){const ids=r.target==null?session.order:[r.target];add(rules,box('panel slip-picker',heading('Who broke the rule first?'),box('row',ids.map(id=>button(who(id),()=>refresh(()=>{E.reportSlip(session,r.id,id);resultEditing=false;settle();reportingRule=null}),'chip'))),button('Cancel',()=>{reportingRule=null;render()},'ghost'),button('Remove rule without a slip',()=>refresh(()=>{session.rules=session.rules.filter(x=>x.id!==r.id);reportingRule=null}),'ghost')))}
  }
  if(all.length>1){const b=button(showAllRules?'Hide other rules':'Show all rules ('+all.length+')',()=>{showAllRules=!showAllRules;render()},'ghost compact-link');b.setAttribute('aria-expanded',String(showAllRules));add(rules,b)}
  return rules
@@ -220,8 +220,9 @@ function game(){
  const fid=E.revisedIds[card.id]||card.id;
  const favorite=button(cfg.favorites.includes(fid)?'★':'☆',()=>change(()=>cfg.favorites=cfg.favorites.includes(fid)?cfg.favorites.filter(x=>x!==fid):[...cfg.favorites,fid]),'chip favorite-button');favorite.setAttribute('aria-label',cfg.favorites.includes(fid)?'Remove favorite':'Favorite this card');setPressed(favorite,cfg.favorites.includes(fid));
  const prompt=el('p','prompt',formatPrompt(card));prompt.tabIndex=-1;
- const scope=card.depth?'Everyone · '+who(card.p)+' starts · Pass anytime':card.type==='R'?(card.scope==='player'?who(card.p):'Everyone'):roleFor(card);
- const cardbox=box('gamecard tone-'+cardTone(card)+(card.depth?' conversation-card':''),box('row between',el('span','tag',card.pack),favorite),card.depth?null:el('h2','mechanic-title',E.titles[card.type]),prompt,box('card-scope',el('span','scope-label',scope)),card.depth?null:outcomePreview(card),card.partners.length?text('Answer together with '+card.partners.map(who).join(', '),''):null);
+ const showGuide=card.stage==='prompt';
+ const guide=cardGuide(card);
+ const cardbox=box('gamecard tone-'+cardTone(card)+(card.depth?' conversation-card':''),box('row between',el('span','tag',card.pack),favorite),card.depth?null:el('h2','mechanic-title',E.titles[card.type]),showGuide?el('p','guide-role',guide[0]):null,prompt,showGuide?guideBody(card):null,card.depth?null:outcomePreview(card));
  add(app,cardbox);
  if(quick())add(app,quickResult());else if(session.lastRewards?.length||session.lastShields?.length)add(app,rewardSummary());
  add(app,activeRuleList());
@@ -235,14 +236,14 @@ function game(){
    const key=E.policy(session.settings,'minor');
    if(card.stage==='ice-alternative'){
      card.altDraft??=[...(card.optedIn||[])];
-     add(app,box('panel',heading('Optional alternative'),text(E.consequences[key].label+' · Passing is always free.'),text('Only select players who choose it. Finish the conversation before tapping Next card.'),box('row',session.order.map(id=>setPressed(button(who(id),()=>refresh(()=>card.altDraft=card.altDraft.includes(id)?card.altDraft.filter(x=>x!==id):[...card.altDraft,id]),'chip '+(card.altDraft.includes(id)?'selected':'')),card.altDraft.includes(id)))),button('Done',()=>{refresh(()=>{card.optedIn=[...card.altDraft];delete card.altDraft;card.stage='prompt'})},'primary'),button('Cancel',()=>refresh(()=>{delete card.altDraft;card.stage='prompt'}),'ghost')));
+     add(app,box('panel',heading('Optional alternative'),text(E.consequences[key].label+' · Passing is always free.'),text('Only select players who choose it. Finish the conversation before tapping Everyone finished · Next card.'),box('row',session.order.map(id=>setPressed(button(who(id),()=>refresh(()=>card.altDraft=card.altDraft.includes(id)?card.altDraft.filter(x=>x!==id):[...card.altDraft,id]),'chip '+(card.altDraft.includes(id)?'selected':'')),card.altDraft.includes(id)))),button('Done',()=>{refresh(()=>{card.optedIn=[...card.altDraft];delete card.altDraft;card.stage='prompt'})},'primary'),button('Cancel',()=>refresh(()=>{delete card.altDraft;card.stage='prompt'}),'ghost')));
      return;
    }
    const opted=card.optedIn||[];
-   dock(button('Next card',()=>opted.length?affected(opted):complete(),'primary'),key!=='none'?button(opted.length?'Edit alternatives ('+opted.length+')':'Choose optional alternative',()=>begin(card,'ice-alternative',{altDraft:[...opted]}),'ghost compact-link'):null);
+   dock(button('Everyone finished · Next card',()=>opted.length?affected(opted):complete(),'primary'),key!=='none'?button(opted.length?'Edit chosen alternatives ('+opted.length+')':'Choose an alternative (optional)',()=>begin(card,'ice-alternative',{altDraft:[...opted]}),'ghost compact-link'):null);
    return;
  }
- if(['T','S','E'].includes(card.type)){dock(button('Next card',()=>complete(),'primary'));return}
+ if(['T','S','E'].includes(card.type)){dock(button(card.type==='E'?'Everyone finished · Next card':'Answer finished · Next card',()=>complete(),'primary'));return}
  if(interaction(card))return;
  add(app,gameFooter());
 }
@@ -251,7 +252,7 @@ function quickResult(){
  if(!events.length&&!rewards.length&&!shields.length&&!session.lastSlip)return null;
  const lines=[...events.map(e=>who(e.playerId)+' · '+E.consequences[e.key].label+(['question','group','dare','slogan','impression'].includes(e.key)?' — '+E.consequences[e.key].description:'')),...rewards.map(id=>who(id)+' +1 point'),...shields.map(id=>who(id)+' · shield used')];
  if(session.lastSlip)lines.unshift('Rule ended · '+who(session.lastSlip.playerId));
- const b=box('quick-result',box('row between',box('grow',text(lines.join(' · '),'result-line')),events.length?button(resultEditing?'Done':'Change',()=>{resultEditing=!resultEditing;render()},'ghost chip'):null));
+ const b=box('quick-result',box('row between',box('grow',text(lines.join(' · '),'result-line')),events.length?button(resultEditing?'Done':'Edit consequence',()=>{resultEditing=!resultEditing;render()},'ghost chip'):null));
  if(resultEditing)for(const e of events){const sel=select(E.choicesForPenalty(e.kind).map(k=>[k,E.consequences[k].label]),e.key,v=>refresh(()=>E.reviseLastOutcome(session,e.id,v)));sel.setAttribute('aria-label','Consequence for '+who(e.playerId));add(b,box('row',box('grow',text(who(e.playerId)),text(E.consequences[e.key].description),sel),button('Pass',()=>refresh(()=>E.reviseLastOutcome(session,e.id,'none')),'chip')))}
  return b
 }
@@ -263,7 +264,7 @@ function rewardSummary(){
  return box('reward-summary',rows);
 }
 function outcomeScreen(){
- add(app,gameToolbar(),text(E.modes[session.settings.mode]||'Classic Party','tiny'),heading('Round outcome'));
+ add(app,gameToolbar(),text(E.modes[session.settings.mode]||'Classic Party','tiny'),heading('Review consequences'),text('Choose or decline each consequence, then apply them and continue.'));
  if(session.lastRewards?.length||session.lastShields?.length)add(app,rewardSummary());
  for(const event of session.pendingOutcomes){
   const actual=E.consequences[event.key],origin=E.consequences[event.original];
@@ -271,9 +272,81 @@ function outcomeScreen(){
   const controls=select(opts.map(k=>[k,E.consequences[k].label]),event.key,v=>refresh(()=>E.replaceOutcome(session,event.id,v)));controls.setAttribute('aria-label','Consequence for '+who(event.playerId));
   add(app,box('panel outcome-event',box('row between',heading(who(event.playerId)),el('span','tag',event.kind==='major'?'Major':'Minor')),text(event.reason),el('h2','',actual.label),text(actual.description),el('label','','Replace consequence'),controls,event.key!==event.original?button('Restore '+origin.label,()=>refresh(()=>E.replaceOutcome(session,event.id,event.original)),'ghost chip'):null,button('Pass — no consequence',()=>refresh(()=>E.replaceOutcome(session,event.id,'none')),'ghost')));
  }
- add(app,box('action-dock',button('Confirm & continue',()=>{refresh(()=>E.resolveOutcomes(session));window.scrollTo(0,0)},'primary'),button('Undo result',()=>refresh(()=>session=E.undo(session)),'ghost',!session.undo.length)));
+ add(app,box('action-dock',button('Apply consequences & continue',()=>{refresh(()=>E.resolveOutcomes(session));window.scrollTo(0,0)},'primary'),button('Undo result',()=>refresh(()=>session=E.undo(session)),'ghost',!session.undo.length)));
 }
-function roleFor(c){if(['N','E','V','W','O','I','H','C'].includes(c.type))return 'Everyone';if(['D','A','M'].includes(c.type))return who(c.p)+' & '+who(c.q);if(c.type==='B')return 'Judge: '+who(c.p);return who(c.p)}
+// The guide describes the actual existing action; it does not create a new stage.
+// Keep the question intact and avoid one-size-fits-all "everyone answers" labels.
+function groupChallenge(c){return /^(Everyone|Group challenge|Pretend the floor)/i.test(c.text)}
+function plotAction(c){return c.text.startsWith('Lucky escape:')?'shieldSelf':c.text.startsWith('Save a friend:')?'shieldOther':c.text.startsWith('Water break:')?'water':c.text.startsWith('Reverse')?'reverse':c.text.startsWith('Choose who')?'next':c.text.startsWith('Choose the next')?'pack':c.text.startsWith('Trade')?'swap':c.text.startsWith('Choose another')?'joint':c.text.startsWith('Bank')?'pass':c.text.startsWith('Choose any')?'bonus':c.text.startsWith('Wildcard challenge:')?'challenge':'kindness'}
+function nhieTrack(c){const key=E.policy(session.settings,'minor');return key!=='none'&&(!quick()||!['sip1','sip2'].includes(key)||Object.keys(session.shields||{}).length>0||c.stage==='record-players')}
+function plotGuide(c){
+ const p=who(c.p),action=plotAction(c);
+ const guides={
+  shieldSelf:[p+' gets a shield','Save it now. It automatically cancels your next penalty.','Tap Save shield. The next card appears.'],
+  shieldOther:[p+' chooses a player','Give another player a shield against their next penalty.','Tap their name to give the shield and continue.'],
+  water:['Everyone takes a break','Pause for a moment, hydrate or relax.','Tap Continue when ready.'],
+  reverse:['Everyone changes direction','The turn order will reverse.','Tap Reverse order to apply it and continue.'],
+  next:[p+' chooses the next reader','Choose who leads the next card.','Tap their name to give them the next turn.'],
+  pack:[p+' chooses a pack','Choose a pack that still has undrawn cards.','Tap a pack to draw the next card from it.'],
+  swap:[p+' chooses a player','Trade your place in the turn order with another player.','Tap their name. The turn order updates.'],
+  joint:[p+' chooses a partner','Choose someone to answer your next Truth or Story Time card with you.','Tap their name to save the partner for later.'],
+  pass:[p+' gets a wildcard','Save a wildcard to replace a future card with one from a pack you choose.','Tap Save wildcard to bank it and continue.'],
+  bonus:[p+' chooses a player',E.rewardEnabled(session.settings)?'Choose any player, including yourself, to receive a point.':'Scoring is off in this game. Choose a player to recognize.','Tap their name and continue.'],
+  challenge:[p+' tries a challenge','Invent and attempt a harmless challenge you are comfortable doing.','Tap Completed if you finish, or Pass to continue without a penalty.'],
+  kindness:['Everyone participates','Go around the group and share something good about someone else.','Tap Share and continue when everyone is done.']
+ };
+ return guides[action];
+}
+function cardGuide(c){
+ const p=who(c.p),q=who(c.q),tracked=!quick()||c.forceDetailed,scored=E.rewardEnabled(session.settings),minor=E.policy(session.settings,'minor'),major=E.policy(session.settings,'major');
+ const after=minor==='none'?'No penalty is recorded.':tracked?'Review any consequence before continuing.':'Any consequence appears on the next card and can be changed.';
+ const finish='Tap Next card when everyone is done. Anyone may pass.';
+ if(c.depth)return ['Everyone answers aloud',p+' answers first, then go around the group. No typing. Anyone can pass.',minor==='none'?'Tap Everyone finished · Next card when everyone has answered or passed.':'When everyone has answered or passed, tap Everyone finished · Next card. Any chosen alternatives are applied then.'];
+ switch(c.type){
+  case 'T':case 'S':return [p+(c.partners?.length?' and '+c.partners.map(who).join(', ')+' answer aloud':c.type==='S'?' tells the story':' answers aloud'),c.type==='S'?'Tell the story to the group.':'Say your answer to the group.','Tap Answer finished · Next card after answering or passing.'];
+  case 'E':{
+    const t=c.text;
+    if(/^Youngest player/.test(t))return ['Youngest player starts','Choose a topic and let the group talk.','Tap Everyone finished · Next card when the conversation is done.'];
+    if(/^Tallest player/.test(t))return ['Tallest player answers aloud','Tell the group your answer, or pass.','Tap Everyone finished · Next card when done.'];
+    if(/^Anyone who has/.test(t))return ['Players who match the prompt','Only those who have the experience share a story if they want.','Tap Everyone finished · Next card when done.'];
+    if(/^Raise your hand if/.test(t))return ['Everyone responds','Raise your hand only if the statement applies to you.','Tap Everyone finished · Next card when done. No penalty.'];
+    if(/^Who has the lowest/.test(t))return ['Everyone compares','Compare phone battery levels aloud.','Tap Everyone finished · Next card when you have an answer.'];
+    if(/^Who remembers/.test(t))return ['Everyone responds','Share if the prompt applies to you.','Tap Everyone finished · Next card when done.'];
+    return ['Everyone participates','Follow the prompt together. If it names a starter, let that person lead.','Tap Everyone finished · Next card when everyone is done or has passed.']
+  }
+  case 'N':return ['Everyone responds','Read the statement; raise your hand if you have done it.',minor==='none'?finish:nhieTrack(c)?'Tap only players who choose the consequence, then '+(tracked?'Review consequences.':'Apply & next card.'):'Anyone who chooses the optional sip may take it at their own pace. Tap Next card when done; record players only if you want.'];
+  case 'C':return ['Everyone takes turns',p+' starts. Name a new item in the category in 10 seconds; no repeats.',tracked?'Choose aloud or typed play, then start each turn. Accept each answer or end the round.':'Tap Start aloud when ready. Accept each answer, or end the round. Passing is free.'];
+  case 'V':return ['Everyone votes',tracked?'Point to your pick on three if voting aloud, or choose privately.':'On three, point to your pick.',tracked?'Choose how to vote, then reveal the result. '+after:minor==='none'?'Decide the result aloud, then tap Next card.':'Tap the player with the most votes, or Tie / no consensus. '+after];
+  case 'W':case 'O':return ['Everyone chooses',tracked?'Choose your preference: vote aloud or privately. Explain afterward if you want.':c.type==='W'?'Say which option you prefer aloud, then explain if you want.':'Say whether it is overrated or underrated aloud, then explain if you want.',tracked?'Vote together or privately; then reveal the result and move on.':finish];
+  case 'D':return [p+' and '+q+' compete','Try the challenge; everyone else judges (the pair can agree if there are only two).','Tap the winner’s name or Tie / no winner. '+after];
+  case 'A':return [p+' and '+q+' debate',p+' argues in favor; '+q+' argues against.','The group chooses the winner. '+(tracked?'Start the first argument, then follow the timers.':'Tap the winner’s name or Tie / next card.')];
+  case 'M':return [p+' and '+q+' answer',tracked?'If playing aloud, count to three and say one answer at the same time. For private play, enter answers independently.':'Count to three and say one answer at the same time.',tracked?'Choose aloud or private answers; after both answer, tap Match or No match.':'Tap Match if the answers mean the same thing; otherwise tap No match.'];
+  case 'B':return ['Everyone except '+p+' answers',tracked?'Choose a private answer card to fill the blank. '+p+' is the judge.':'Make up a funny answer aloud. '+p+' listens and judges.','The judge picks '+(tracked?'the favorite anonymous answer, then continues.':'the funniest player, or No winner / next card.')];
+  case 'Q':return ['Everyone else guesses '+p+'’s answer',tracked?p+' enters the real answer first, then everyone else enters their prediction privately.':p+' thinks of the real answer without saying it. Everyone else guesses aloud; then '+p+' reveals the answer.','Tap the player with the closest guess, or continue with no winner.'];
+  case 'I':return ['Everyone chooses one option',tracked?'Choose privately. Only one player choosing an option makes it unique.':'On three, say your choice at the same time. An answer is unique if only one person chose it.',tracked?'Reveal all answers, then continue.':scored?'Select everyone with a unique answer, then tap Confirm winners & next.':finish];
+  case 'Y':return [p+' tells; everyone else guesses',tracked?'Enter two true statements and one lie privately, then mark the lie.':'Say two true statements and one lie aloud, in any order. Others guess which is the lie.','Reveal the lie. '+(tracked?'Show the results after everyone votes.':scored?'Select everyone who guessed correctly, then tap Confirm winners & next.':finish)];
+  case 'H':return ['Everyone adds to the story',p+' starts with one sentence. Each player adds one sentence in turn.',tracked?'Choose aloud or written play, then follow each storyteller.':finish];
+  case 'L':return ['Everyone ranks the items','Discuss the order from most to least important. '+p+' can lead.',tracked?'Tap each item in ranked order, then explain and continue.':finish];
+  case 'F':return [p+' answers against the clock','Name what the prompt asks for within five seconds. The group listens.','Tap Start 5 seconds, then mark completed, failed or pass.'];
+  case 'R':return [c.scope==='player'?p+' follows the rule':'Everyone follows the rule','If you agree, activate the rule. It replaces the existing '+(c.scope==='player'?'rule for this player.':'group rule.'),'Tap Activate rule. Later, tap Slip on the active rule to identify the first slip; the rule then ends.'];
+  case 'X':return groupChallenge(c)?['Everyone tries the challenge','Follow the prompt together, or pass. There is no group penalty or score.',finish]:[p+' leads the challenge','Perform the challenge; other players help or judge if the prompt asks. Continue any ongoing action until the stated time.','Tap Completed, Attempted but failed, or Pass. '+after];
+  case 'J':return plotGuide(c);
+  case 'Z':return [p+' receives a private mission','Only the named player sees the task. Hold to view, release to hide.','Accept it to continue. Complete it before your next turn, then claim it privately.'];
+  default:return [p+' leads','Follow the prompt aloud.','Tap Next card when done or skip.'];
+ }
+}
+function guideBody(c){const [,action,next]=cardGuide(c);return box('card-guide',text(action,'guide-action'),text(next,'guide-next'))}
+function privateEntryGuide(c,id){
+ const p=who(c.p);
+ if(c.type==='Q')return id===c.p?['Your real answer','Enter your own honest answer. Other players will guess it.']:['Guess '+p+'’s answer','Enter what you think '+p+' would say. Their real answer is hidden.'];
+ if(c.type==='B')return ['Fill in the blank','Choose the answer card you think is funniest. The judge will not see your name.'];
+ if(c.type==='Y')return ['Which statement is the lie?','Choose the one you think '+p+' invented.'];
+ if(c.type==='I')return ['Choose one option','Try to pick an answer nobody else chooses.'];
+ if(c.type==='M')return ['Your short answer','Type one answer without showing the other player.'];
+ if(c.type==='V')return ['Who is most likely?','Tap the player who best fits the prompt.'];
+ if(c.type==='W'||c.type==='O')return ['Your choice','Tap the option you prefer.'];
+ return ['Your private answer','Choose or enter your answer.'];
+}
 function formatPrompt(card){
  let prompt=card.text;
  if(card.type==='N')prompt='Never have I ever '+prompt+'.';
@@ -317,7 +390,7 @@ function choicesFor(c){
  return [];
 }
 function privateFlow(c,ids,opts,placeholder='Your answer'){
- if(c.stage==='prompt'){panel(text('Pass the phone privately. Answers stay hidden until everyone has submitted.'),button('Begin',()=>begin(c,'handoff',{voters:ids}),'primary'));return}
+ if(c.stage==='prompt'){panel(button('Begin private round',()=>begin(c,'handoff',{voters:ids}),'primary'));return}
  const remaining=c.voters.filter(id=>!Object.hasOwn(c.entries,id));
  if(!remaining.length){
    if(c.stage==='reveal'||c.stage==='blank-winner'){reveal(c);return}
@@ -325,18 +398,19 @@ function privateFlow(c,ids,opts,placeholder='Your answer'){
    passScreen(judge,'All answers are in. Nothing is shown until you reveal the results.',()=>begin(c,'reveal'),'Show results');return;
  }
  const id=remaining[0];
- if(c.stage==='handoff'){passScreen(who(id),(c.voters.length-remaining.length)+' of '+c.voters.length+' submitted. No answers are visible.',()=>begin(c,'answer'));return}
+ if(c.stage==='handoff'){passScreen(who(id),(c.voters.length-remaining.length)+' of '+c.voters.length+' submitted. '+(c.type==='Q'?(id===c.p?'You enter your real answer.':'You enter your guess.'):'Only you can see the next screen.'),()=>begin(c,'answer'));return}
  const options=typeof opts==='function'?opts(id):opts;
+ const [entryTitle,entryInstruction]=privateEntryGuide(c,id);
  const submit=v=>{if(!E.submit(session,id,v))return;refresh(()=>c.stage=c.voters.every(v=>Object.hasOwn(c.entries,v))?'reveal-handoff':'handoff');window.scrollTo(0,0)};
- if(options?.length){panel(heading(who(id)+' — choose privately'),options.map(v=>button(c.type==='V'?who(v):v,()=>submit(v),'choice')),button('Pass',()=>submit('— passed —'),'ghost'))}
- else{let a=el('textarea');a.placeholder=placeholder;a.setAttribute('aria-label',placeholder);a.maxLength=300;panel(heading(who(id)+' — enter privately'),a,button('Submit',()=>{if(a.value.trim())submit(a.value)},'primary'),button('Pass',()=>submit('— passed —'),'ghost'))}
+ if(options?.length){panel(heading(who(id)+' · '+entryTitle),text(entryInstruction+' Tap a choice to save and hide it.'),options.map(v=>button(c.type==='V'?who(v):v,()=>submit(v),'choice')),button('Pass',()=>submit('— passed —'),'ghost'))}
+ else{let a=el('textarea');a.placeholder=placeholder;a.setAttribute('aria-label',placeholder);a.maxLength=300;panel(heading(who(id)+' · '+entryTitle),text(entryInstruction),a,button('Submit & hide',()=>{if(a.value.trim())submit(a.value)},'primary'),button('Pass',()=>submit('— passed —'),'ghost'))}
 }
 function reveal(c){
  if(['V','W','O'].includes(c.type)){
-   let r=E.voteResult(c.entries);panel(heading('The votes are in'),Object.entries(r.counts).sort((a,b)=>b[1]-a[1]).map(([k,n])=>text((c.type==='V'?who(k):k)+' · '+n+' vote'+(n===1?'':'s'),'')),text(!r.winners.length?'No votes submitted.':r.winners.length>1?'It’s a tie.':'Most voted: '+(c.type==='V'?who(r.winners[0]):r.winners[0])),button('Continue',()=>c.type==='V'&&r.winners.length===1?affected(r.winners):complete(),'primary'));return;
+   let r=E.voteResult(c.entries);panel(heading('The votes are in'),Object.entries(r.counts).sort((a,b)=>b[1]-a[1]).map(([k,n])=>text((c.type==='V'?who(k):k)+' · '+n+' vote'+(n===1?'':'s'),'')),text(!r.winners.length?'No votes submitted.':r.winners.length>1?'It’s a tie.':'Most voted: '+(c.type==='V'?who(r.winners[0]):r.winners[0])),button('Next card',()=>c.type==='V'&&r.winners.length===1?affected(r.winners):complete(),'primary'));return;
  }
- if(c.type==='I'){const r=E.voteResult(c.entries);const winners=Object.keys(c.entries).filter(id=>r.counts[c.entries[id]]===1);panel(heading('Odd one out'),Object.entries(c.entries).map(([id,v])=>text(who(id)+': '+v,'')),text(winners.length?'Unique answers: '+winners.map(who).join(', '):'No unique answers.'),button('Continue',()=>complete(winners),'primary'));return}
- if(c.type==='Y'){const winners=Object.keys(c.entries).filter(id=>c.entries[id]===c.lie);panel(heading('The lie was…'),text(c.lie,''),Object.entries(c.entries).map(([id,v])=>text(who(id)+': '+v,'')),text(winners.length?'Correct guesses: '+winners.map(who).join(', '):'Nobody guessed correctly.'),button('Continue',()=>complete(winners),'primary'));return}
+ if(c.type==='I'){const r=E.voteResult(c.entries);const winners=Object.keys(c.entries).filter(id=>r.counts[c.entries[id]]===1);panel(heading('Odd one out'),Object.entries(c.entries).map(([id,v])=>text(who(id)+': '+v,'')),text(winners.length?'Unique answers: '+winners.map(who).join(', '):'No unique answers.'),button('Confirm result & next',()=>complete(winners),'primary'));return}
+ if(c.type==='Y'){const winners=Object.keys(c.entries).filter(id=>c.entries[id]===c.lie);panel(heading('The lie was…'),text(c.lie,''),Object.entries(c.entries).map(([id,v])=>text(who(id)+': '+v,'')),text(winners.length?'Correct guesses: '+winners.map(who).join(', '):'Nobody guessed correctly.'),button('Confirm result & next',()=>complete(winners),'primary'));return}
  if(c.type==='M'){let a=c.entries[c.p],b=c.entries[c.q],match=E.norm(a)===E.norm(b)&&a!=='— passed —';panel(heading(match?'Mind meld!':'Reveal'),text(who(c.p)+': '+a,''),text(who(c.q)+': '+b,''),text('The room can decide whether differently worded answers match.'),button('Match',()=>complete([c.p,c.q]),'primary',a==='— passed —'||b==='— passed —'),button('No match',()=>complete(),'secondary'));return}
  if(c.type==='B'){
    if(c.stage==='blank-winner'){panel(heading(c.blankWinner?who(c.blankWinner)+' wins!':'No winner'),c.blankWinner?text(c.entries[c.blankWinner],''):null,button('Next card',()=>complete(c.blankWinner?[c.blankWinner]:[]),'primary'));return}
@@ -345,8 +419,8 @@ function reveal(c){
  }
  if(c.type==='Q'){
   if(c.entries[c.p]==='— passed —'){panel(heading(who(c.p)+' passed'),text('No prediction result this round.'),button('Next card',()=>complete(),'primary'));return}
-  panel(heading(c.type==='Q'?'Reveal & judge':'Judge: '+who(c.p)),c.type==='Q'?text(who(c.p)+'’s real answer: '+c.entries[c.p],''):null,
-   text('Choose the best '+(c.type==='Q'?'prediction':'answer')+'.'),c.voters.filter(id=>id!==c.p).map(id=>button(who(id)+': '+c.entries[id],()=>complete([id]),'choice',c.entries[id]==='— passed —')),button('No winner / continue',()=>complete(),'ghost'));return;
+  panel(heading(c.type==='Q'?'Who guessed closest?':'Judge: '+who(c.p)),c.type==='Q'?text(who(c.p)+'’s real answer: '+c.entries[c.p],''):null,
+   text('Tap the player with the closest answer, or continue with no winner.'),c.voters.filter(id=>id!==c.p).map(id=>button(who(id)+': '+c.entries[id],()=>complete([id]),'choice',c.entries[id]==='— passed —')),button('No winner / continue',()=>complete(),'ghost'));return;
  }
 }
 function timerUI(c,seconds,onExpire){
@@ -360,44 +434,44 @@ function interaction(c){
    const controls=box('quick-actions');
    const more=(label,fn)=>button(label,fn,'ghost chip');
    const pickWinner=(ids,fn)=>box('choice-grid',ids.map(id=>button(who(id),()=>fn(id),'choice')));
-   const multi=(label,ids,fn)=>{c.quickSelected??=[];return [box('row',ids.map(id=>setPressed(button(who(id),()=>refresh(()=>c.quickSelected=c.quickSelected.includes(id)?c.quickSelected.filter(x=>x!==id):[...c.quickSelected,id]),'chip '+(c.quickSelected.includes(id)?'selected':'')),c.quickSelected.includes(id)))),button(c.quickSelected.length?label:'No result · next card',()=>fn(c.quickSelected),'primary')]};
-   if(type==='V')add(controls,text(E.policy(session.settings,'minor')==='none'?'On three, point to your pick.':'On three, point to your pick. Tap the most voted player.'),E.policy(session.settings,'minor')==='none'?button('Next card',next,'primary'):[pickWinner(session.order,id=>affected([id])),button('Tie / no consensus',next,'secondary')],more('Private vote',()=>begin(c,'handoff',{voters:E.orderFrom(session,c.p)})));
+   const multi=(label,ids,fn)=>{c.quickSelected??=[];return [box('row',ids.map(id=>setPressed(button(who(id),()=>refresh(()=>c.quickSelected=c.quickSelected.includes(id)?c.quickSelected.filter(x=>x!==id):[...c.quickSelected,id]),'chip '+(c.quickSelected.includes(id)?'selected':'')),c.quickSelected.includes(id)))),button(c.quickSelected.length?label:'None · next card',()=>fn(c.quickSelected),'primary')]};
+   if(type==='V')add(controls,E.policy(session.settings,'minor')==='none'?button('Next card',next,'primary'):[heading('Who received the most votes?'),pickWinner(session.order,id=>affected([id])),button('Tie / no consensus',next,'secondary')],more('Private vote',()=>begin(c,'handoff',{voters:E.orderFrom(session,c.p)})));
    if(type==='W'||type==='O')add(controls,button('Next card',next,'primary'),more('Private vote',()=>begin(c,'handoff',{voters:E.orderFrom(session,c.p)})));
-   if(type==='M')add(controls,text(who(c.p)+' and '+who(c.q)+': answer together on three.'),box('choice-grid',button('Match',()=>complete([c.p,c.q]),'primary'),button('No match',next,'secondary')),more('Private answers',()=>begin(c,'handoff',{voters:[c.p,c.q]})));
-   if(type==='Q'||type==='B')add(controls,text(type==='Q'?'Everyone guesses aloud; '+who(c.p)+' reveals their answer and picks the closest.':'Make up a funny answer aloud; '+who(c.p)+' picks the favorite.'),pickWinner(session.order.filter(id=>id!==c.p),id=>complete([id])),button('No winner / next card',next,'secondary'),more(type==='Q'?'Private predictions':'Private answer cards',()=>begin(c,'handoff',{voters:E.orderFrom(session,c.p).filter(id=>type==='Q'||id!==c.p)})));
-   if(type==='I'||type==='Y')add(controls,text(type==='I'?'Say your choices at the same time. Select anyone with a unique answer.':who(c.p)+' says two truths and a lie. Select everyone who guessed the lie.'),E.rewardEnabled(session.settings)?multi('Record winners',session.order.filter(id=>type!=='Y'||id!==c.p),ids=>complete(ids)):button('Next card',next,'primary'),more('Private round',()=>type==='I'?begin(c,'handoff',{voters:E.orderFrom(session,c.p)}):begin(c,'detailed')));
-   if(type==='H'||type==='L')add(controls,text(type==='H'?'Add one sentence each.':'Rank aloud.'),button('Next card',next,'primary'),more(type==='H'?'Write story':'Rank on phone',()=>type==='H'?begin(c,'story',{storyMode:'typed',story:[],storyIndex:0,storyOrder:E.orderFrom(session,c.p)}):begin(c,'rank')));
+   if(type==='M')add(controls,heading('Did the answers match?'),box('choice-grid',button('Match',()=>complete([c.p,c.q]),'primary'),button('No match',next,'secondary')),more('Private answers',()=>begin(c,'handoff',{voters:[c.p,c.q]})));
+   if(type==='Q'||type==='B')add(controls,heading(type==='Q'?'Who guessed closest?':'Who had the funniest answer?'),pickWinner(session.order.filter(id=>id!==c.p),id=>complete([id])),button('No winner / next card',next,'secondary'),more(type==='Q'?'Private predictions':'Private answer cards',()=>begin(c,'handoff',{voters:E.orderFrom(session,c.p).filter(id=>type==='Q'||id!==c.p)})));
+   if(type==='I'||type==='Y')add(controls,E.rewardEnabled(session.settings)?heading(type==='I'?'Who chose a unique answer?':'Who guessed the lie?'):null,E.rewardEnabled(session.settings)?multi('Confirm winners & next',session.order.filter(id=>type!=='Y'||id!==c.p),ids=>complete(ids)):button('Next card',next,'primary'),more('Private round',()=>type==='I'?begin(c,'handoff',{voters:E.orderFrom(session,c.p)}):begin(c,'detailed')));
+   if(type==='H'||type==='L')add(controls,button('Next card',next,'primary'),more(type==='H'?'Write story':'Rank on phone',()=>type==='H'?begin(c,'story',{storyMode:'typed',story:[],storyIndex:0,storyOrder:E.orderFrom(session,c.p)}):begin(c,'rank')));
    if(type==='N'){
-     const key=E.policy(session.settings,'minor'), track=!['none','sip1','sip2'].includes(key)||Object.keys(session.shields||{}).length;
-     add(controls,text(track?'Raise your hand if you have. Only select players who opt in.':key==='none'?'Raise your hand if you have. Share a story.':'Raise your hand if you have. Optional sip of any beverage; anyone can pass.'),track?multi('Record players',session.order,ids=>affected(ids)):button('Next card',next,'primary'));
-     if(!track&&key!=='none')add(controls,more('Record players',()=>begin(c,'record-players')));
+     const key=E.policy(session.settings,'minor'), track=nhieTrack(c);
+     add(controls,track?heading('Who chose the consequence?'):null,track?multi('Apply & next card',session.order,ids=>affected(ids)):button('Next card',next,'primary'));
+     if(!track&&key!=='none')add(controls,more('Record who opted in',()=>begin(c,'record-players')));
    }
-   if(type==='A')add(controls,text(who(c.p)+' argues in favor; '+who(c.q)+' argues against. Let the room choose.'),pickWinner([c.p,c.q],id=>complete([id])),button('Tie / next card',next,'secondary'),more('Timed debate',()=>begin(c,'debate-first',{deadline:Date.now()+20000,remaining:null})));
-   const compact=['W','O','H','L'].includes(type)||(type==='V'&&E.policy(session.settings,'minor')==='none')||(['I','Y'].includes(type)&&!E.rewardEnabled(session.settings))||(type==='N'&&['none','sip1','sip2'].includes(E.policy(session.settings,'minor'))&&!Object.keys(session.shields||{}).length);
+   if(type==='A')add(controls,heading('Who made the better argument?'),pickWinner([c.p,c.q],id=>complete([id])),button('Tie / next card',next,'secondary'),more('Timed debate',()=>begin(c,'debate-first',{deadline:Date.now()+20000,remaining:null})));
+   const compact=['W','O','H','L'].includes(type)||(type==='V'&&E.policy(session.settings,'minor')==='none')||(['I','Y'].includes(type)&&!E.rewardEnabled(session.settings))||(type==='N'&&!nhieTrack(c));
    add(app,box(compact?'action-dock quick-dock':'quick-round-actions',controls,gameFooter()));return true;
  }
  if(c.stage==='detailed'){c.stage='prompt';c.forceDetailed=true;commit()}
  if(type==='Z'){
-   if(c.stage==='prompt'){passScreen(who(c.p),'A secret mission is waiting. Do not show the screen to the group.',()=>begin(c,'mission-ready'));add(app,button('Skip mission',skip,'ghost'));return}
+   if(c.stage==='prompt'){passScreen(who(c.p),'A secret mission is waiting. Only you should see the next screen. Hold to reveal the task, then accept to continue.',()=>begin(c,'mission-ready'));add(app,button('Skip mission',skip,'ghost'));return}
    const accept=button('Accept and hide',()=>complete([],false,true),'primary',true);
-   panel(heading('Secret mission · '+who(c.p)),outcomePreview(c),text('Release the button to hide the task. Claim it privately when completed.'),holdToView(c.text,()=>accept.disabled=false),accept,button('Skip mission',skip,'ghost'));return
+   panel(heading('Secret mission · '+who(c.p)),outcomePreview(c),text('Hold to read, then release to hide. Complete the task before your next turn. Tap Accept and hide; later open Show secret missions to claim it privately.'),holdToView(c.text,()=>accept.disabled=false),accept,button('Skip mission',skip,'ghost'));return
  }
  if(type==='I'){const options=c.text.slice(c.text.indexOf(':')+1).replace(/\.$/,'').split(/, or |, | or /).map(x=>x.trim());privateFlow(c,E.orderFrom(session,c.p),options);return}
  if(type==='Y'){
-   if(c.stage==='prompt'){passScreen(who(c.p),'Only this player should see the next screen.',()=>begin(c,'lie-entry'));return}
+   if(c.stage==='prompt'){passScreen(who(c.p),'Enter two true statements and one lie. Only you should see them before the vote.',()=>begin(c,'lie-entry'));return}
    if(c.stage==='lie-handoff'){passScreen(who(c.p),'Choose the lie privately.',()=>begin(c,'lie-select'));return}
-   if(c.stage==='lie-entry'){let inputs=[input('Statement 1'),input('Statement 2'),input('Statement 3')],msg=el('p','error','');panel(heading('Enter two truths and one lie'),inputs,msg,button('Choose the lie',()=>{let values=inputs.map(x=>x.value.trim());if(values.every(Boolean)&&new Set(values.map(E.norm)).size===3)begin(c,'lie-select',{statements:E.shuffle(values)});else msg.textContent='Enter three different, non-empty statements.'},'primary'));return}
-   if(c.stage==='lie-select'){panel(heading('Mark the lie privately'),c.statements.map(v=>button(v,()=>begin(c,'handoff',{lie:v,voters:E.orderFrom(session,c.p).filter(id=>id!==c.p)}),'choice')));return}
+   if(c.stage==='lie-entry'){let inputs=[input('Statement 1'),input('Statement 2'),input('Statement 3')],msg=el('p','error','');panel(heading('Enter two truths and one lie'),text('Put one statement in each box; do not show the other players.'),inputs,msg,button('Choose the lie',()=>{let values=inputs.map(x=>x.value.trim());if(values.every(Boolean)&&new Set(values.map(E.norm)).size===3)begin(c,'lie-select',{statements:E.shuffle(values)});else msg.textContent='Enter three different, non-empty statements.'},'primary'));return}
+   if(c.stage==='lie-select'){panel(heading('Mark the lie privately'),text('Tap the statement you made up. The group will guess afterward.'),c.statements.map(v=>button(v,()=>begin(c,'handoff',{lie:v,voters:E.orderFrom(session,c.p).filter(id=>id!==c.p)}),'choice')));return}
    privateFlow(c,E.orderFrom(session,c.p).filter(id=>id!==c.p),c.statements);return;
  }
  if(['V','W','O'].includes(type)){
-  if(c.stage==='prompt'){panel(text(type==='V'?'On three, point to your pick.':'On three, say your choice aloud.'),button('Vote together',()=>begin(c,'public-vote'),'primary'),button('Private vote',()=>begin(c,'handoff',{voters:E.orderFrom(session,c.p)}),'secondary'));return}
+  if(c.stage==='prompt'){panel(button('Vote together',()=>begin(c,'public-vote'),'primary'),button('Private vote',()=>begin(c,'handoff',{voters:E.orderFrom(session,c.p)}),'secondary'));return}
   if(c.stage==='public-vote'){const opts=choicesFor(c);panel(heading('What did the group choose?'),opts.map(v=>button(type==='V'?who(v):v,()=>begin(c,'public-result',{publicWinner:v}),'choice')),button('Tie / no consensus',()=>begin(c,'public-result',{publicWinner:null}),'secondary'));return}
   if(c.stage==='public-result'){panel(heading(c.publicWinner==null?'It’s a tie / no consensus':(type==='V'?who(c.publicWinner):c.publicWinner)),button('Next card',()=>type==='V'&&c.publicWinner!=null?affected([c.publicWinner]):complete(),'primary'));return}
   privateFlow(c,E.orderFrom(session,c.p),choicesFor(c));return
  }
  if(type==='M'){
-  if(c.stage==='prompt'){panel(text(who(c.p)+' and '+who(c.q)+': say your answer at the same time on the count of three.'),button('Play aloud',()=>begin(c,'meld-aloud'),'primary'),button('Private answers',()=>begin(c,'handoff',{voters:[c.p,c.q]}),'secondary'));return}
+  if(c.stage==='prompt'){panel(button('Play aloud',()=>begin(c,'meld-aloud'),'primary'),button('Private answers',()=>begin(c,'handoff',{voters:[c.p,c.q]}),'secondary'));return}
   if(c.stage==='meld-aloud'){panel(heading('Did your answers match?'),button('Match',()=>complete([c.p,c.q]),'primary'),button('No match',()=>complete(),'secondary'));return}
   privateFlow(c,[c.p,c.q],null,'One short answer');return
  }
@@ -408,7 +482,7 @@ function interaction(c){
  }
  if(type==='C'){
   const setupCategory=mode=>begin(c,'category-ready',{categoryMode:mode,categoryOrder:E.orderFrom(session,c.p),answers:[],categoryIndex:0,deadline:null,remaining:null});
-  if(c.stage==='prompt'){panel(text('Take turns naming an answer. No repeats. 10 seconds each.'),button(quick()?'Start aloud · 10 seconds':'Play aloud',()=>quick()?begin(c,'category',{categoryMode:'spoken',categoryOrder:E.orderFrom(session,c.p),answers:[],categoryIndex:0,deadline:Date.now()+10000,remaining:null}):setupCategory('spoken'),'primary'),button('Type answers instead',()=>setupCategory('typed'),'secondary'));return}
+  if(c.stage==='prompt'){panel(button(quick()?'Start aloud · 10 seconds':'Play aloud',()=>quick()?begin(c,'category',{categoryMode:'spoken',categoryOrder:E.orderFrom(session,c.p),answers:[],categoryIndex:0,deadline:Date.now()+10000,remaining:null}):setupCategory('spoken'),'primary'),button('Type answers instead',()=>setupCategory('typed'),'secondary'));return}
   let id=c.categoryOrder[c.categoryIndex%c.categoryOrder.length];let a=input('New answer');let msg=el('p','error','');
   const advance=answer=>refresh(()=>{c.answers.push({id,answer});c.categoryIndex++;c.stage=quick()&&c.categoryMode==='spoken'?'category':'category-ready';c.deadline=c.stage==='category'?Date.now()+10000:null;c.remaining=null});
   let submit=()=>{if(!a.value.trim()||E.timerLeft(c)===0)return;if(c.answers.some(x=>E.norm(x.answer||'')===E.norm(a.value))){if(quick())fail([id],c.categoryIndex?[c.categoryOrder[(c.categoryIndex-1)%c.categoryOrder.length]]:[]);else begin(c,'category-ended',{categoryFailed:true,categoryReason:'repeat'});return}advance(a.value.trim())};
@@ -416,18 +490,18 @@ function interaction(c){
   if(c.stage==='category-ended'){panel(heading(who(id)+' ended the round'),text(c.categoryReason==='repeat'?'Repeated answer · '+c.answers.length+' accepted answers':c.answers.length+' accepted answers'),button('Next card',()=>c.categoryFailed?fail([id],c.categoryIndex?[c.categoryOrder[(c.categoryIndex-1)%c.categoryOrder.length]]:[]):complete(),'primary'));return}
   if(c.stage==='category-ready'){panel(heading(who(id)+' is next'),text(c.categoryMode==='spoken'?'Say the answer aloud; the group checks for repeats.':'Type a new answer. Repeats are checked automatically.'),button('Start 10 seconds',()=>{begin(c,'category',{deadline:Date.now()+10000,remaining:null})},'primary'),button('End round',()=>end(false),'ghost'));return}
   a.onkeydown=e=>{if(e.key==='Enter')submit()};
-  if(c.stage==='category-timeup'){panel(heading('Time’s up!'),text('Did '+who(id)+' answer before the buzzer?'),button('Accepted · next player',()=>advance(null),'primary'),button('Stuck / repeat · end round',()=>end(true),'secondary'),button('Pass / end without penalty',()=>end(false),'ghost'));return}
+  if(c.stage==='category-timeup'){panel(heading('Time’s up!'),text('Did '+who(id)+' answer before the buzzer?'),button('Answer accepted · Next player',()=>advance(null),'primary'),button('Stuck or repeated · End round',()=>end(true),'secondary'),button('Pass / end without penalty',()=>end(false),'ghost'));return}
   const time=timerUI(c,10,()=>c.categoryMode==='spoken'?begin(c,'category-timeup',{deadline:null,remaining:0}):end(true));
   const oral=c.categoryMode==='spoken';
-  panel(heading(who(id)+' — your answer'),time,oral?button('Accepted · next player',()=>{if(E.timerLeft(c)!==0)advance(null)},'primary'):box('row',box('grow',a),button('Submit',submit,'primary')),msg,text(oral?c.answers.length+' accepted':'Used: '+(c.answers.map(x=>x.answer).join(' · ')||'None')),button('Stuck / repeat · end round',()=>end(true),'secondary'),button('Pass / end without penalty',()=>end(false),'ghost'));return
+  panel(heading(who(id)+' — '+(oral?'say your answer aloud':'type a new answer')),time,oral?button('Answer accepted · Next player',()=>{if(E.timerLeft(c)!==0)advance(null)},'primary'):box('row',box('grow',a),button('Submit',submit,'primary')),msg,text(oral?c.answers.length+' accepted':'Used: '+(c.answers.map(x=>x.answer).join(' · ')||'None')),button('Stuck or repeated · End round',()=>end(true),'secondary'),button('Pass / end without penalty',()=>end(false),'ghost'));return
  }
  if(type==='F'){
-   if(c.stage==='prompt'){panel(text(who(c.p)+' has five seconds to answer. Start when ready.'),button('Start 5 seconds',()=>begin(c,'five-running',{deadline:Date.now()+5000,remaining:null}),'primary'));return}
+   if(c.stage==='prompt'){panel(button('Start 5 seconds',()=>begin(c,'five-running',{deadline:Date.now()+5000,remaining:null}),'primary'));return}
    if(c.stage==='five-expired'){panel(heading('Time’s up!'),text('Did '+who(c.p)+' finish before the buzzer?'),button('Yes · completed',()=>complete([c.p]),'primary'),button('Failed attempt',()=>fail([c.p]),'secondary'),button('Pass',()=>complete(),'ghost'));return}
-   panel(timerUI(c,5,()=>begin(c,'five-expired')),button('Challenge completed',()=>complete([c.p]),'primary'),button('Failed attempt',()=>fail([c.p]),'secondary'),button('Pass',()=>complete(),'ghost'));return
+   panel(heading(who(c.p)+' — answer aloud'),timerUI(c,5,()=>begin(c,'five-expired')),button('Challenge completed',()=>complete([c.p]),'primary'),button('Failed attempt',()=>fail([c.p]),'secondary'),button('Pass',()=>complete(),'ghost'));return
  }
  if(type==='A'){
-   if(c.stage==='prompt'){panel(text(who(c.p)+' argues in favor. '+who(c.q)+' argues against. 20 seconds each.'),button('Start '+who(c.p),()=>begin(c,'debate-first',{deadline:Date.now()+20000,remaining:null}),'primary'));return}
+   if(c.stage==='prompt'){panel(button('Start '+who(c.p),()=>begin(c,'debate-first',{deadline:Date.now()+20000,remaining:null}),'primary'));return}
    if(c.stage==='debate-first'||c.stage==='debate-second'){
       const first=c.stage==='debate-first',next=()=>begin(c,first?'debate-next':'debate-judge',{deadline:null,remaining:null});
       panel(heading(who(first?c.p:c.q)+(first?' · in favor':' · against')),timerUI(c,20,next),button(first?'Finish first argument':'Finish second argument',next,'primary'));return
@@ -436,11 +510,11 @@ function interaction(c){
    panel(heading('The room chooses the better argument'),box('choice-grid',button(who(c.p),()=>complete([c.p]),'primary'),button(who(c.q),()=>complete([c.q]),'primary')),button('Tie / no winner',()=>complete(),'ghost'));return
  }
  if(type==='D'){
-   panel(text(who(c.p)+' versus '+who(c.q)+' · The room judges the challenge.'),heading('Choose winner'),box('choice-grid',button(who(c.p),()=>complete([c.p]),'primary'),button(who(c.q),()=>complete([c.q]),'primary')),button('Tie / no winner',()=>complete(),'ghost'),(c.duelTimer||c.deadline!==null||c.remaining!==null)?box('optional-timer',timerUI(c,20)):button('Optional timer',()=>refresh(()=>{c.duelTimer=true;E.timerStart(c,20)}),'ghost compact-link'));return
+   panel(heading('Who won the challenge?'),box('choice-grid',button(who(c.p),()=>complete([c.p]),'primary'),button(who(c.q),()=>complete([c.q]),'primary')),button('Tie / no winner',()=>complete(),'ghost'),(c.duelTimer||c.deadline!==null||c.remaining!==null)?box('optional-timer',timerUI(c,20)):button('Optional timer',()=>refresh(()=>{c.duelTimer=true;E.timerStart(c,20)}),'ghost compact-link'));return
  }
  if(type==='H'){
   const start=mode=>begin(c,'story',{storyMode:mode,story:[],storyIndex:0,storyOrder:E.orderFrom(session,c.p)});
-  if(c.stage==='prompt'){panel(text('Build a story one sentence per player.'),button('Tell story aloud',()=>start('spoken'),'primary'),button('Write story',()=>start('typed'),'secondary'));return}
+  if(c.stage==='prompt'){panel(button('Tell story aloud',()=>start('spoken'),'primary'),button('Write story',()=>start('typed'),'secondary'));return}
   if(c.storyIndex>=c.storyOrder.length){panel(heading('Your story'),c.storyMode==='spoken'?text('Everyone has added a turn.'):text(c.text,''),c.story.map(x=>text(who(x.id)+': '+x.line,'')),button('Next card',()=>complete(),'primary'));return}
   const id=c.storyOrder[c.storyIndex];
   if(c.storyMode==='spoken'){panel(heading(who(id)+' continues'),text((c.storyIndex+1)+' of '+c.storyOrder.length+' storytellers'),button('Done · next storyteller',()=>refresh(()=>c.storyIndex++),'primary'),button('Pass turn',()=>refresh(()=>c.storyIndex++),'ghost'));return}
@@ -450,25 +524,25 @@ function interaction(c){
  if(type==='L'){
   const options=c.text.split(',').map(x=>x.trim());c.rank??=[];panel(heading('Rank from most to least important'),text(c.rank.length?c.rank.map((x,i)=>(i+1)+'. '+x).join(' · '):'Select first choice'),options.filter(x=>!c.rank.includes(x)).map(v=>button(v,()=>refresh(()=>c.rank.push(v)),'choice')),c.rank.length===options.length?button('Explain and continue',()=>complete(),'primary'):null,button('Undo last selection',()=>refresh(()=>c.rank.pop()),'ghost',!c.rank.length),button('Reset ranking',()=>refresh(()=>c.rank=[]),'ghost'));return;
  }
- if(type==='R'){const target=c.scope==='player'?who(c.p):'Everyone';panel(heading(target+' — first slip ends the rule'),text('First slip: '+E.consequences[E.policy(session.settings,'major')].label+'. '+(c.scope==='player'?'Replaces any existing rule for this player.':'Replaces the current group rule.')+' No time limit.'),button('Activate rule',()=>complete([],true),'primary'),button('Do not activate',()=>complete(),'ghost'));return}
+ if(type==='R'){panel(button('Activate rule',()=>complete([],true),'primary'),button('Do not activate',()=>complete(),'ghost'));return}
  if(type==='J'){
   if(c.text.startsWith('Wildcard challenge:')){panel(text('Choose a harmless challenge you are comfortable doing.'),button('Completed',()=>complete([c.p]),'primary'),button('Pass',()=>complete(),'ghost'));return}
-  let action=c.text.startsWith('Lucky escape:')?'shieldSelf':c.text.startsWith('Save a friend:')?'shieldOther':c.text.startsWith('Water break:')?'water':c.text.startsWith('Reverse')?'reverse':c.text.startsWith('Choose who')?'next':c.text.startsWith('Choose the next')?'pack':c.text.startsWith('Trade')?'swap':c.text.startsWith('Choose another')?'joint':c.text.startsWith('Bank')?'pass':c.text.startsWith('Choose any')?'bonus':'kindness';
+  let action=plotAction(c);
   let targets=action==='pack'?[...new Set(session.cards.filter(x=>!session.used.includes(x.id)).map(x=>x.pack))]:['next','swap','joint','bonus','shieldOther'].includes(action)?session.order.filter(x=>!['swap','joint','shieldOther'].includes(action)||x!==c.p):[];
-  if(targets.length)panel(targets.map(t=>button(action==='pack'?t:who(t),()=>{refresh(()=>E.setEffect(session,action,t));window.scrollTo(0,0)},'choice')));
+  if(targets.length)panel(heading(action==='pack'?'Which pack?':action==='next'?'Who reads next?':action==='swap'?'Trade places with whom?':action==='joint'?'Who is your partner?':action==='shieldOther'?'Who gets the shield?':(E.rewardEnabled(session.settings)?'Who gets the point?':'Who do you recognize?')),targets.map(t=>button(action==='pack'?t:who(t),()=>{refresh(()=>E.setEffect(session,action,t));window.scrollTo(0,0)},'choice')));
   else if(action==='pack')panel(text('No undrawn packs remain.'),button('Continue',()=>complete(),'primary'));
-  else panel(button(action==='kindness'?'Share and continue':action==='water'?'Continue when ready':'Activate',()=>{refresh(()=>E.setEffect(session,action));window.scrollTo(0,0)},'primary'));
+  else panel(button(({kindness:'Share and continue',water:'Continue when ready',reverse:'Reverse order',pass:'Save wildcard',shieldSelf:'Save shield'}[action]||'Continue'),()=>{refresh(()=>E.setEffect(session,action));window.scrollTo(0,0)},'primary'));
   return;
  }
  if(type==='N'){
-   if(E.policy(session.settings,'minor')==='none'){panel(text('Raise a hand if you have, then share a story if you want.'),button('Next card',()=>complete(),'primary'));return}
-   c.affected??=[];panel(text('Raise a hand if you have. Select only players who choose to take the consequence.'),box('row',E.orderFrom(session,c.p).map(id=>{const b=button(who(id),()=>refresh(()=>c.affected=c.affected.includes(id)?c.affected.filter(x=>x!==id):[...c.affected,id]),'chip '+(c.affected.includes(id)?'selected':''));b.setAttribute('aria-pressed',String(c.affected.includes(id)));return b})),button(c.affected.length?'Record outcome':'No consequence · next card',()=>affected(c.affected),'primary'));return
+   if(E.policy(session.settings,'minor')==='none'){panel(button('Next card',()=>complete(),'primary'));return}
+   c.affected??=[];panel(heading('Who chose the consequence?'),text('Select only players who choose it. Everyone else passes freely.'),box('row',E.orderFrom(session,c.p).map(id=>{const b=button(who(id),()=>refresh(()=>c.affected=c.affected.includes(id)?c.affected.filter(x=>x!==id):[...c.affected,id]),'chip '+(c.affected.includes(id)?'selected':''));b.setAttribute('aria-pressed',String(c.affected.includes(id)));return b})),button(c.affected.length?(quick()?'Apply & next card':'Review consequences'):'No consequence · next card',()=>affected(c.affected),'primary'));return
  }
  if(type==='X'){
-   const group=/^(Everyone|Group challenge|Pretend the floor)/i.test(c.text);
+   const group=groupChallenge(c);
    // Cooperative prompts aren't personal failure traps.
-   if(group){panel(text('Do the challenge together or pass. No group penalty.'),button('Next card',()=>complete(),'primary'));return}
-   panel(text('Attempt the challenge, or pass without consequence.'),button('Completed',()=>complete([c.p]),'primary'),button('Attempted but failed',()=>fail([c.p]),'secondary'),button('Pass',()=>complete(),'ghost'));return
+   if(group){panel(button('Next card',()=>complete(),'primary'));return}
+   panel(button('Completed',()=>complete([c.p]),'primary'),button('Attempted but failed',()=>fail([c.p]),'secondary'),button('Pass',()=>complete(),'ghost'));return
  }
  panel(text(type==='T'||type==='S'?'Share your answer, or pass.':'Complete the prompt, or pass.'),button('Next card',()=>complete(),'primary'));
 }
