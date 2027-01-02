@@ -73,22 +73,61 @@ function catalog(packs){
  }
  return out;
 }
+// Content-based variety guard: lexical terms plus broad answer themes.
+const themePatterns={
+ care:/\b(help|support|care|kindness|favor|encourage|advice|comfort|reassur)\w*/i,
+ relationships:/\b(friend|relationship|partner|closeness|connection|companionship|together|reconnect)\w*/i,
+ trust:/\b(trust|confidence|promise|honest|loyal|secret|confiden)\w*/i,
+ conflict:/\b(disagree|argument|conflict|apolog|misunderstand|tension|fairness)\w*/i,
+ identity:/\b(identity|personality|character|worth|approval|judg|recognition|status|self)\w*/i,
+ routine:/\b(habit|routine|ritual|everyday|schedule|ordinary|weekday)\w*/i,
+ choices:/\b(decision|choice|choose|priorit|commitment|obligation|permission)\w*/i,
+ change:/\b(change|growth|progress|evolv|outgrown|future|ambition|opportunit)\w*/i,
+ memory:/\b(childhood|memory|remember|past|grew up|generation|ancestor)\w*/i,
+ food:/\b(food|meal|restaurant|snack|cook|recipe|dish|flavor|cafe|café)\w*/i,
+ creativity:/\b(invent|imagin|design|create|fictional|story|museum|art)\w*/i,
+ work:/\b(work|job|career|skill|project|responsibil|task|learn)\w*/i,
+ social:/\b(group|guest|gathering|event|community|neighbor|celebrat|host|visit)\w*/i,
+ travel:/\b(travel|trip|journey|vacation|hometown|place|destination)\w*/i
+};
+const themes=s=>Object.entries(themePatterns).filter(([,re])=>re.test(s)).map(([k])=>k);
+const fillerWords=new Set(['what','would','your','thing','someone','have','with','ever','from','name','most','here','something','that','were','about','could','which','their','everyone','person','people','feel','kind','sort','share','want']);
+const words=s=>new Set(norm(s).split(' ').filter(w=>w.length>3&&!fillerWords.has(w)));
 function pick(deck,history,preferred,r=Math.random){
  let pool=deck.filter(c=>!preferred||c.pack===preferred);if(!pool.length)pool=deck;
- // Penalize recent mechanics, recent packs, and lexical overlap, rather than fixed alternation.
- const recent=history.slice(-7);
- const words=s=>new Set(norm(s).split(' ').filter(w=>w.length>3&&!['what','would','your','thing','someone','have','with','ever','from','name','most','here','something','that','were','about','could','which','their','everyone'].includes(w)));
- const score=c=>{
-  let penalty=0; const a=words(c.text);
+ const recent=history.slice(-7).map(h=>({...h,words:words(h.text),themes:themes(h.text)}));
+ let best=null,bestScore=Infinity;
+ for(const c of pool){
+  let penalty=0;const a=words(c.text),tags=themes(c.text);
   recent.forEach((h,i)=>{
    const weight=(i+1)/recent.length;
    if(h.type===c.type)penalty+=3*weight;
    if(h.pack===c.pack)penalty+=2*weight;
-   const b=words(h.text), overlap=[...a].filter(w=>b.has(w)).length;
-   if(overlap>=2)penalty+=10*overlap/Math.max(1,Math.min(a.size,b.size))*weight;
-  });return penalty+r()*2;
- };
- return pool.map(c=>[c,score(c)]).sort((a,b)=>a[1]-b[1])[0]?.[0];
+   const overlap=[...a].filter(w=>h.words.has(w)).length;
+   if(overlap>=2)penalty+=10*overlap/Math.max(1,Math.min(a.size,h.words.size))*weight;
+   if(c.depth||h.depth){
+    const related=tags.filter(t=>h.themes.includes(t)).length;
+    penalty+=Math.min(2,related)*1.15*weight;
+   }
+  });
+  const score=penalty+r()*2;if(score<bestScore){best=c;bestScore=score}
+ }
+ return best
+}
+function conversationPlan(cards,limit,format){
+ const depths=[...new Set(cards.map(c=>c.depth).filter(Boolean))].sort((a,b)=>a-b);
+ const caps=depths.map(d=>cards.filter(c=>c.depth===d).length);
+ const total=Math.min(limit||cards.length,caps.reduce((a,b)=>a+b,0));
+ const weights=depths.map(d=>format==='connection'?1:[0,40,30,20,10][d]||1);
+ const weightSum=weights.reduce((a,b)=>a+b,0);
+ const ideals=weights.map(w=>total*w/weightSum), counts=ideals.map((n,i)=>Math.min(caps[i],Math.floor(n)));
+ let remaining=total-counts.reduce((a,b)=>a+b,0);
+ while(remaining>0){
+  let best=-1,deficit=-Infinity;
+  for(let i=0;i<counts.length;i++)if(counts[i]<caps[i]&&ideals[i]-counts[i]>deficit){best=i;deficit=ideals[i]-counts[i]}
+  if(best<0)break;counts[best]++;remaining--;
+ }
+ return depths.map((depth,i)=>({depth,count:counts[i]}))
 }
 // Consequence configuration is independent of the 22 card mechanics.
 const modes={classic:'Classic Party',dare:'Dares',points:'Competition',random:'Random',casual:'Casual'};
@@ -192,19 +231,39 @@ function draw(s,r=Math.random){
  if(s.current||s.finished||s.paused)return s.current;
  if((s.settings.limit&&s.played>=s.settings.limit)||s.used.length>=s.cards.length){s.finished=true;return null}
  let eligible=s.cards.filter(c=>!s.used.includes(c.id));
- // Conversation formats deliberately increase disclosure depth over the session.
- if(['icebreakers','deep','connection'].includes(s.settings.format)){
-   const depths=[...new Set(s.cards.map(c=>c.depth).filter(Boolean))].sort((a,b)=>a-b);
-   const weights=depths.map(d=>s.settings.format==='connection'?1:[0,40,30,20,10][d]||1);
-   const total=Math.min(s.settings.limit||s.cards.length,s.cards.length), progress=s.played/Math.max(1,total);
-   let upto=0, target=depths.at(-1);const weightSum=weights.reduce((a,b)=>a+b,0);
-   for(let i=0;i<depths.length;i++){upto+=weights[i]/weightSum;if(progress<upto){target=depths[i];break}}
-   const stage=eligible.filter(c=>c.depth===target);if(stage.length)eligible=stage;
-   else{const available=[...new Set(eligible.map(c=>c.depth).filter(Boolean))].sort((a,b)=>a-b);const fallback=available.find(d=>d>=target)??available.at(-1);if(fallback)eligible=eligible.filter(c=>c.depth===fallback)}
+ // Explicit wildcard pack choice wins over normal variety/cadence.
+ const preferred=eligible.filter(c=>c.pack===s.preferred);
+ if(s.preferred&&preferred.length)eligible=preferred;
+ else if(['icebreakers','deep','connection'].includes(s.settings.format)){
+   const plan=conversationPlan(s.cards,s.settings.limit,s.settings.format);
+   const priorDepth=s.history.at(-1)?.depth||s.cards.find(c=>c.id===s.history.at(-1)?.id)?.depth||0;
+   const targetTotal=plan.reduce((sum,p)=>sum+p.count,0);
+   let cumulative=0,target=null;
+   for(const phase of plan){
+     cumulative+=phase.count;
+     if(phase.depth<priorDepth)continue;
+     const stage=eligible.filter(c=>c.depth===phase.depth);
+     if(!stage.length)continue;
+     const later=eligible.filter(c=>c.depth>phase.depth).length;
+     // Extend the current phase if deeper eligible cards cannot fill the remaining rounds.
+     if(s.played<cumulative||later<targetTotal-s.played){target=phase.depth;break}
+   }
+   if(target==null){const next=eligible.filter(c=>c.depth>=priorDepth);target=next.length?Math.min(...next.map(c=>c.depth)):null}
+   eligible=target==null?[]:eligible.filter(c=>c.depth===target);
+ }else if(s.settings.format==='mixed'){
+   // Open with an icebreaker; thereafter roughly one conversation per three completed rounds.
+   const conversation=eligible.filter(c=>c.depth),party=eligible.filter(c=>!c.depth);
+   if(conversation.length&&party.length){
+     if(s.played%3===0){
+       const tiers=[...new Set(s.cards.map(c=>c.depth).filter(Boolean))].sort((a,b)=>a-b);
+       const total=Math.min(s.settings.limit||s.cards.length,s.cards.length);
+       const cap=tiers[Math.min(tiers.length-1,Math.floor(s.played/Math.max(1,total)*tiers.length))];
+       const lighter=conversation.filter(c=>c.depth<=cap);eligible=lighter.length?lighter:conversation;
+     }else eligible=party;
+   }
  }
- const pool=s.preferred?eligible.filter(c=>c.pack===s.preferred):eligible;
- const unseen=pool.filter(c=>!(s.settings.recent||[]).includes(c.id));
- const c=pick(unseen.length?unseen:eligible,s.history,s.preferred,r);
+ const unseen=eligible.filter(c=>!(s.settings.recent||[]).includes(c.id));
+ const c=pick(unseen.length?unseen:eligible,s.history,null,r);
  if(!c){s.finished=true;return null}
  s.preferred=null;const p=turn(s),q=shuffle(s.order.filter(id=>id!==p),r)[0];
  s.used.push(c.id);
@@ -217,7 +276,7 @@ function draw(s,r=Math.random){
 function finish(s,{skip=false,winners=[],affected=[],failed=[],rule=false,mission=false}={}){
  initOutcomes(s);if(!s.current||s.finished||s.paused||s.pendingOutcomes.length)return;
  checkpoint(s); const c=s.current;s.lastOutcomes=[];s.lastSlip=null;
- s.history.push({id:c.id,type:c.type,pack:c.pack,text:c.text});
+ s.history.push({id:c.id,type:c.type,pack:c.pack,text:c.text,depth:c.depth||0,skipped:skip});
  if(skip){s.skipped++;s.lastRewards=[];s.lastShields=[]}else{
    s.played++;
    if(c.partners?.length&&['T','S'].includes(c.type))delete s.joint[c.p];
@@ -291,5 +350,6 @@ function timerStart(c,seconds,now=Date.now()){c.deadline=now+seconds*1000;c.rema
 function timerPause(c,now=Date.now()){if(c.deadline!==null){c.remaining=Math.max(0,c.deadline-now);c.deadline=null}}
 function timerResume(c,now=Date.now()){if(c.remaining!==null){c.deadline=now+c.remaining;c.remaining=null}}
 function timerLeft(c,now=Date.now()){return c.deadline!==null?Math.max(0,Math.ceil((c.deadline-now)/1000)):c.remaining!==null?Math.ceil(c.remaining/1000):null}
-root.Spill={titles,levels,icePacks,connectionPack,depthNames,modes,consequences,presets,policy,preview,choicesForPenalty,rewardEnabled,applyCardOutcome,replaceOutcome,resolveOutcomes,reviseLastOutcome,initOutcomes,clone,shuffle,norm,catalog,pick,start,player,participants,turn,orderFrom,draw,finish,undo,setEffect,useWildcard,reportSlip,claimMission,voteResult,submit,pauseSession,resumeSession,endSession,timerStart,timerPause,timerResume,timerLeft};
+const revisedIds={"Warmup:1lo3u2r":"Warmup:quu4sd","Spicy:3jje4m":"Spicy:13v0aio","Chaos:s9cgui":"Chaos:pqkbj1","Chaos:dhxn87":"Chaos:9tjzey","Chaos:1p591au":"Chaos:uqhar5","Random:azi4is":"Random:bobk1p","Fill the Blank:14t9az9":"Fill the Blank:7wmsrd","70s:fbtyc1":"70s:19cw8wm","80s:zqhcty":"80s:3j4thu","2000s:1pt08uj":"2000s:14mpnfo","2000s:j8nmnr":"2000s:1k6v510","Food:z0qxn6":"Food:1ygpw30","Movies & TV:g7fma7":"Movies & TV:1ljrnw5","Story Time:19nbyfu":"Story Time:1o5b3h9","Adulting:39yw75":"Adulting:1y9a9n4","Icebreakers · Casual:uzti3i":"Icebreakers · Casual:k5ovid","Icebreakers · Casual:26ebkq":"Icebreakers · Casual:1yicdhp","Icebreakers · Casual:11lo3yo":"Icebreakers · Casual:de6gh9","Icebreakers · Casual:195t3r0":"Icebreakers · Casual:14qr0tn","Icebreakers · Casual:12c5yak":"Icebreakers · Casual:1stpmah","Icebreakers · Casual:1x1i2dc":"Icebreakers · Casual:fav1m3","Icebreakers · Casual:10ul52i":"Icebreakers · Casual:1k9qbis","Icebreakers · Casual:10j8rhx":"Icebreakers · Casual:1qpcbwe","Icebreakers · Casual:cakgka":"Icebreakers · Casual:vuch8b","Icebreakers · Casual:1xarkfh":"Icebreakers · Casual:hvgkku","Icebreakers · Getting Personal:1gijuwv":"Icebreakers · Getting Personal:1spmisy","Icebreakers · Getting Personal:67103t":"Icebreakers · Getting Personal:60997u","Icebreakers · Getting Personal:1l0qt0x":"Icebreakers · Getting Personal:181d76m","Icebreakers · Getting Personal:49lw0d":"Icebreakers · Getting Personal:1ctre0z","Icebreakers · Getting Personal:76fnc5":"Icebreakers · Getting Personal:1he7wc0","Icebreakers · Getting Personal:v4rhlu":"Icebreakers · Getting Personal:kmvp3w","Icebreakers · Getting Personal:hk4ud":"Icebreakers · Getting Personal:8wwwyt","Icebreakers · Getting Personal:8o8chr":"Icebreakers · Getting Personal:ndci0g","Icebreakers · Getting Personal:1m0twac":"Icebreakers · Getting Personal:11d2tja","Icebreakers · Getting Personal:1nn52j9":"Icebreakers · Getting Personal:1nf11pg","Icebreakers · Getting Personal:ya9iqn":"Icebreakers · Getting Personal:g10d77","Icebreakers · Getting Personal:lcgc29":"Icebreakers · Getting Personal:1qf2dh7","Icebreakers · Getting Personal:8chm8r":"Icebreakers · Getting Personal:16uo3v1","Icebreakers · Getting Personal:1wwuh0l":"Icebreakers · Getting Personal:rhemzp","Icebreakers · Getting Personal:1wdujx6":"Icebreakers · Getting Personal:1i8nwl5","Icebreakers · Getting Personal:ivowc9":"Icebreakers · Getting Personal:i6t4ki","Icebreakers · Getting Personal:11v0sdh":"Icebreakers · Getting Personal:102xbew","Icebreakers · Getting Personal:cdfzhk":"Icebreakers · Getting Personal:jmzqvp","Icebreakers · Deep Connections:1kfi9ns":"Icebreakers · Deep Connections:cq7wry","Icebreakers · Deep Connections:1ase54z":"Icebreakers · Deep Connections:1wov8ov","Icebreakers · Deep Connections:18jwm0b":"Icebreakers · Deep Connections:c56a57","Icebreakers · Deep Connections:1lmtyyb":"Icebreakers · Deep Connections:iakzld","Icebreakers · Deep Connections:pshvmi":"Icebreakers · Deep Connections:1xfmeqe","Icebreakers · Deep Connections:1gl59as":"Icebreakers · Deep Connections:6ux7j4","Icebreakers · Deep Connections:14c36pt":"Icebreakers · Deep Connections:1sfpwqq","Icebreakers · Deep Connections:bgkg79":"Icebreakers · Deep Connections:baoleh","Icebreakers · Deep Connections:1oaxaxl":"Icebreakers · Deep Connections:1ag0wyk","Icebreakers · Deep Connections:1e7llq1":"Icebreakers · Deep Connections:rw0tyg","Icebreakers · Deep Connections:1hqy7qx":"Icebreakers · Deep Connections:9306tp","Icebreakers · Deep Connections:1ay9clj":"Icebreakers · Deep Connections:1eozwmm","Icebreakers · Deep Connections:1nb5pl1":"Icebreakers · Deep Connections:1ss6xkn","Icebreakers · Deep Connections:zta6y6":"Icebreakers · Deep Connections:4wr2bp","Icebreakers · Deep Connections:qa5s9d":"Icebreakers · Deep Connections:1qumjfg","Icebreakers · Deep Connections:cnzd5q":"Icebreakers · Deep Connections:1lv6uz6","Icebreakers · Deep Connections:4wj4dv":"Icebreakers · Deep Connections:y16spl","Icebreakers · Deep Connections:p6043n":"Icebreakers · Deep Connections:stu05t","Icebreakers · Deep Connections:mlg9hv":"Icebreakers · Deep Connections:1bqwfzb","Icebreakers · Deep Connections:btqs4i":"Icebreakers · Deep Connections:3gr70i","Icebreakers · Deep Connections:1h40tgu":"Icebreakers · Deep Connections:1cgbtc9","Icebreakers · Deep Connections:1seavzi":"Icebreakers · Deep Connections:1h3mdlk","Icebreakers · Deep Connections:1p2ddij":"Icebreakers · Deep Connections:gf7jvs","Icebreakers · Deep Connections:153829r":"Icebreakers · Deep Connections:fs88t5","Icebreakers · Deep Connections:1rajyg8":"Icebreakers · Deep Connections:1dtxx4u","Icebreakers · Deep Connections:15zrmqn":"Icebreakers · Deep Connections:mbph6p","Icebreakers · Deep Connections:1tdwc5j":"Icebreakers · Deep Connections:3o2jue","Icebreakers · Deep Connections:1lnc8vk":"Icebreakers · Deep Connections:vv4u7s","Icebreakers · Unfiltered:npm69b":"Icebreakers · Unfiltered:t4irrb","Icebreakers · Unfiltered:5rsnef":"Icebreakers · Unfiltered:1yh6krr","Icebreakers · Unfiltered:1nhy4ap":"Icebreakers · Unfiltered:hc5k13","Icebreakers · Unfiltered:1oi6u31":"Icebreakers · Unfiltered:dtmjzc","Icebreakers · Unfiltered:y16iw3":"Icebreakers · Unfiltered:58iv7p","Icebreakers · Unfiltered:8cajtg":"Icebreakers · Unfiltered:ixvole","Icebreakers · Unfiltered:73c0h1":"Icebreakers · Unfiltered:1g51kxe","Icebreakers · Unfiltered:1ipg3wk":"Icebreakers · Unfiltered:frpqhm","Icebreakers · Unfiltered:1nsiel":"Icebreakers · Unfiltered:qa6470","Icebreakers · Unfiltered:1x7d3dh":"Icebreakers · Unfiltered:10b66ty","Icebreakers · Unfiltered:gtkm29":"Icebreakers · Unfiltered:a48tfh","Icebreakers · Unfiltered:14znvbj":"Icebreakers · Unfiltered:19ei8ss","Icebreakers · Unfiltered:149vtt0":"Icebreakers · Unfiltered:1riuquv","Icebreakers · Unfiltered:diwfew":"Icebreakers · Unfiltered:13d63go","Icebreakers · Unfiltered:17u1npz":"Icebreakers · Unfiltered:iwfn2e","Icebreakers · Unfiltered:vntu92":"Icebreakers · Unfiltered:11wlbpd","Icebreakers · Unfiltered:1x7pghv":"Icebreakers · Unfiltered:1dfqs60","Icebreakers · Unfiltered:niis94":"Icebreakers · Unfiltered:rglxiw","Icebreakers · Unfiltered:1io2ykn":"Icebreakers · Unfiltered:djjg2t","Icebreakers · Unfiltered:wpqerh":"Icebreakers · Unfiltered:1c4cj72","Icebreakers · Unfiltered:cowszz":"Icebreakers · Unfiltered:1v5kywv","Icebreakers · Unfiltered:b05axw":"Icebreakers · Unfiltered:26tkbe","Icebreakers · Unfiltered:tiwe6":"Icebreakers · Unfiltered:1c5tk9e","Icebreakers · Unfiltered:1r85rcb":"Icebreakers · Unfiltered:e58o8r","Icebreakers · Unfiltered:1d4dp49":"Icebreakers · Unfiltered:1kakf98","Icebreakers · Unfiltered:s24ma6":"Icebreakers · Unfiltered:16y4bn3","Icebreakers · Unfiltered:2krdma":"Icebreakers · Unfiltered:xhtfwf","Icebreakers · Unfiltered:3zeoyv":"Icebreakers · Unfiltered:sceekm","Icebreakers · Unfiltered:18xlcc8":"Icebreakers · Unfiltered:w2o6rv","Icebreakers · Unfiltered:4crkdb":"Icebreakers · Unfiltered:bjuef5","Icebreakers · Unfiltered:14plj83":"Icebreakers · Unfiltered:1ej9m6o","Icebreakers · Unfiltered:97u4mj":"Icebreakers · Unfiltered:5ole73","Closer Connections:1tc0syf":"Closer Connections:3ib0lf","Closer Connections:16wzdzp":"Closer Connections:57ch94","Closer Connections:1f35dx":"Closer Connections:rodtgc","Closer Connections:yh9km7":"Closer Connections:1yxi0kr","Closer Connections:y5v3iw":"Closer Connections:15wux8x","Closer Connections:130otst":"Closer Connections:ucid8c","Closer Connections:1kj2pud":"Closer Connections:13fknpj","Closer Connections:11yj0hb":"Closer Connections:91soj3","Closer Connections:kp7k9p":"Closer Connections:86agrr","Closer Connections:15eepe8":"Closer Connections:7pbob1","Closer Connections:147hmgq":"Closer Connections:1u7eq49","Closer Connections:uwjtfw":"Closer Connections:1n1iap1","Closer Connections:1bh1v7":"Closer Connections:m5tb5d","Closer Connections:6wwt5u":"Closer Connections:1tgf99d","Closer Connections:1pub0yv":"Closer Connections:hktxer","Closer Connections:nrtqkr":"Closer Connections:1i1n4ku","Closer Connections:5immxc":"Closer Connections:88gw6o","Closer Connections:68ah1i":"Closer Connections:v3rmwm","Closer Connections:iccr99":"Closer Connections:12x40es","Closer Connections:12cjaz9":"Closer Connections:egeghv","Closer Connections:1v16o5s":"Closer Connections:obrnc1","Closer Connections:of8c5c":"Closer Connections:p3pwzd","Closer Connections:167nppd":"Closer Connections:1c72w4e","Closer Connections:pwmysc":"Closer Connections:1fz0sci","Closer Connections:13anq4d":"Closer Connections:kqrro4","Closer Connections:dtrpxn":"Closer Connections:13sjxk5","Closer Connections:13megq":"Closer Connections:1b6j720","Closer Connections:3g0vg0":"Closer Connections:1ubjzgo","Closer Connections:13ho71x":"Closer Connections:ivaofc"};
+root.Spill={revisedIds,titles,levels,icePacks,connectionPack,depthNames,conversationPlan,modes,consequences,presets,policy,preview,choicesForPenalty,rewardEnabled,applyCardOutcome,replaceOutcome,resolveOutcomes,reviseLastOutcome,initOutcomes,clone,shuffle,norm,catalog,pick,start,player,participants,turn,orderFrom,draw,finish,undo,setEffect,useWildcard,reportSlip,claimMission,voteResult,submit,pauseSession,resumeSession,endSession,timerStart,timerPause,timerResume,timerLeft};
 })(typeof module!=='undefined'?module.exports:globalThis);

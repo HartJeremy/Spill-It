@@ -1,5 +1,5 @@
 'use strict';
-const VERSION='v2.6';
+const VERSION='v2.6.2';
 const E=Spill, app=document.getElementById('app'), KEY='spill-v2-settings', SESSION='spill-v2-session';
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
@@ -8,13 +8,13 @@ let cfg=load(KEY,{players:oldNames.filter((x,i,a)=>a.findIndex(y=>y.toLowerCase(
 cfg={players:[],packs:['Warmup'],levels:['Chill','Party'],limit:60,mode:'classic',custom:[],favorites:[],excluded:[],favoritesOnly:false,recent:[],...cfg};
 // The v2.4 default is Classic Party. Existing competitive settings remain.
 if(!cfg.outcomeVersion){cfg.mode=cfg.mode==='points'?'points':'classic';cfg.outcomeVersion=1;cfg.penalties={}}
-cfg.format??='party';cfg.maxDepth??=2;cfg.flow??='quick';cfg.penalties??={};if(!E.modes[cfg.mode])cfg.mode='classic';
+cfg.format??='party';cfg.maxDepth??=2;if(cfg.format==='party'&&cfg.packs.some(p=>E.icePacks.includes(p)||p===E.connectionPack))cfg.format='mixed';if(cfg.format==='deep'&&cfg.maxDepth<2)cfg.maxDepth=2;if(cfg.format==='connection'&&cfg.maxDepth>3)cfg.maxDepth=3;cfg.flow??='quick';cfg.penalties??={};if(!E.modes[cfg.mode])cfg.mode='classic';
 // Replace retired pack selections on upgrade; active games keep their original deck.
 const replacementPacks=['Around the USA','Around the World','Travel & Adventure'];
 if(cfg.packs.includes('New England')){
  cfg.packs=[...new Set(cfg.packs.flatMap(p=>p==='New England'?replacementPacks:[p]))];
 }
-for(const key of ['favorites','excluded','recent'])cfg[key]=cfg[key].filter(id=>!id.startsWith('New England:'));
+for(const key of ['favorites','excluded','recent'])cfg[key]=[...new Set(cfg[key].filter(id=>!id.startsWith('New England:')).map(id=>E.revisedIds[id]||id))];
 save(KEY,cfg);
 let session=load(SESSION,null), screen=session?.version===2?(session.finished&&!session.pendingOutcomes?.length?'summary':'resume'):'setup', error='', tick=null;
 let reportingRule=null, missionView=null, holdCleanup=null, openGroups=new Set(['Party starters']), gameToolsOpen=false, setupAdvanced=false, resultEditing=false, endFrom='game';
@@ -36,11 +36,18 @@ const button=(s,fn,cls='',disabled=false)=>{let b=el('button',cls,s);b.type='but
 const input=(placeholder,value='',type='text')=>{let n=el('input');n.type=type;n.placeholder=placeholder;n.value=value;n.setAttribute('aria-label',placeholder);return n};
 const select=(values,value,on)=>{let n=el('select');for(const [v,label] of values){let o=el('option','',label);o.value=v;n.append(o)}n.value=value;n.onchange=()=>on(n.value);return n};
 const heading=(s)=>el('h2','',s);
-const commit=()=>{if(session?.used){cfg.recent=[...new Set([...(cfg.recent||[]),...session.used])].slice(-150)}save(KEY,cfg);if(session)save(SESSION,session);else try{localStorage.removeItem(SESSION)}catch{}};
+const commit=()=>{if(session?.used){cfg.recent=[...new Set([...(cfg.recent||[]),...session.used.map(id=>E.revisedIds[id]||id)])].slice(-150)}save(KEY,cfg);if(session)save(SESSION,session);else try{localStorage.removeItem(SESSION)}catch{}};
 function change(fn){fn();error='';commit();render()}
 function catalog(){return E.catalog({...P,Custom:cfg.custom})}
 const conversational=()=>['icebreakers','deep','connection'].includes(cfg.format);
-function available(){return catalog().filter(c=>cfg.packs.includes(c.pack)&&(c.depth?c.depth<=cfg.maxDepth&&(!conversational()|| (cfg.format==='connection'?c.pack===E.connectionPack:E.icePacks.includes(c.pack))):!conversational()&&cfg.levels.includes(c.level))&&c.min<=cfg.players.length&&!cfg.excluded.includes(c.id)&&(!cfg.favoritesOnly||cfg.favorites.includes(c.id))&&(cfg.mode!=='casual'||!(c.type==='J'&&(/bonus point|shield/.test(c.text)))))}
+function packAllowed(pack){const ice=E.icePacks.includes(pack),connection=pack===E.connectionPack;
+ if(cfg.format==='connection')return connection;
+ if(cfg.format==='icebreakers')return ice;
+ if(cfg.format==='deep')return ice&&pack!==E.icePacks[0];
+ if(cfg.format==='party')return !ice&&!connection;
+ return true
+}
+function available(){return catalog().filter(c=>packAllowed(c.pack)&&cfg.packs.includes(c.pack)&&(c.depth?c.depth<=cfg.maxDepth:!conversational()&&cfg.levels.includes(c.level))&&c.min<=cfg.players.length&&!cfg.excluded.includes(c.id)&&(!cfg.favoritesOnly||cfg.favorites.includes(c.id))&&(cfg.mode!=='casual'||!(c.type==='J'&&(/bonus point|shield/.test(c.text)))))}
 const quick=()=>session?.settings?.flow!=='tracked';
 const who=id=>E.player(session,id)?.name||'Player';
 function reset(){if(holdCleanup){holdCleanup();holdCleanup=null}app.replaceChildren();clearInterval(tick);tick=null}
@@ -50,7 +57,7 @@ const formatNames={party:'Party',icebreakers:'Icebreakers',deep:'Deep Dive',conn
 function applyFormat(format){cfg.format=format;cfg.levels=['Chill','Party'];cfg.favoritesOnly=false;cfg.maxDepth=format==='deep'||format==='connection'?3:2;cfg.limit=format==='connection'?18:30;cfg.packs=format==='connection'?[E.connectionPack]:format==='icebreakers'?[...E.icePacks]:format==='deep'?E.icePacks.slice(1):format==='mixed'?[...quickPacks,...E.icePacks]:[...quickPacks];if(format!=='party')openGroups.add('Icebreakers & connections')}
 const groups={'Icebreakers & connections':[...E.icePacks,E.connectionPack],'Party starters':['Warmup','Random','Chaos','Plot Twist','Unhinged'],'Conversation':['Hot Takes','Story Time','How Well Do You Know Me?','Confessions','Raw','Spicy','Couples','Adulting'],'Party games':['Fill the Blank','Would You Rather'],'Themes':['Theatre','Food','Movies & TV','Music'],'Places & Travel':replacementPacks,'Decades':['70s','80s','90s','2000s','2010s'],'Your cards':['Custom']};
 function setup(){
- const cards=catalog(),ready=available();
+ const cards=catalog(),ready=available(),mixedIncomplete=cfg.format==='mixed'&&ready.length>0&&(!ready.some(c=>c.depth)||!ready.some(c=>!c.depth));
  add(app,box('setup-header',box('row between',el('h1','wordmark','Spill It'),versionTag()),text('Good questions. Bad answers. Better stories.','tagline'),text('Adults · Drinking optional · Pass anytime','tiny')));
  const name=input('Player name');name.maxLength=24;name.autocomplete='off';
  const addPlayer=()=>{let n=name.value.trim();if(!n)return;if(cfg.players.some(p=>p.name.toLowerCase()===n.toLowerCase())){error='Choose a unique player name.';render();return}change(()=>cfg.players.push({id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:n}));app.querySelector?.('input')?.focus({preventScroll:true})};
@@ -58,30 +65,32 @@ function setup(){
  add(app,box('panel',heading('Players'),box('row',box('grow',name),button('Add',addPlayer,'primary')),box('row',cfg.players.map(p=>button(p.name+' ×',()=>change(()=>cfg.players=cfg.players.filter(x=>x.id!==p.id)),'chip'))),text(cfg.players.length+' added · at least 2 required')));
  const fmt=select(Object.entries(formatNames),cfg.format,v=>change(()=>applyFormat(v)));fmt.setAttribute('aria-label','Game format');
  const depth=select([[1,'Casual'],[2,'Getting Personal'],[3,'Deep Connections'],[4,'Unfiltered']].filter(([n])=>(cfg.format!=='connection'||n<=3)&&(cfg.format!=='deep'||n>=2)).map(([n,l])=>[String(n),l]),String(cfg.maxDepth),v=>change(()=>cfg.maxDepth=+v));depth.setAttribute('aria-label','Maximum conversation depth');
- add(app,box('panel',heading('Game format'),fmt,cfg.format==='connection'?text('18 questions by default; choose 36 for the full deck. Both players, or everyone in a group, answer aloud.'):cfg.format==='icebreakers'||cfg.format==='deep'?text('Start lighter and move gradually toward your selected depth. Everyone answers aloud.'):null,el('label','','Maximum conversation depth'),depth,text('Deep and personal prompts are always optional.'))); 
- let packs=box('panel',box('row between',heading('Card packs'),el('span','selection-count',cfg.packs.length+' selected')),box('row',button('Quick mix',()=>change(()=>{applyFormat('party')}),'secondary chip'),button('Select all',()=>change(()=>cfg.packs=conversational()?(cfg.format==='connection'?[E.connectionPack]:[...E.icePacks]):Object.keys(P).concat(cfg.custom.length?['Custom']:[])),'chip'),button('Clear',()=>change(()=>cfg.packs=[]),'chip')));
+ add(app,box('panel',heading('Game format'),fmt,cfg.format==='connection'?text('18 questions by default; choose 36 for the full deck. Both players, or everyone in a group, answer aloud.'):cfg.format==='icebreakers'||cfg.format==='deep'?text('Start lighter and move gradually toward your selected depth. Everyone answers aloud.'):cfg.format==='mixed'?text('Start with an icebreaker, then alternate conversation with party challenges.'):text('Traditional party cards and challenges.'),cfg.format!=='party'?el('label','','Maximum conversation depth'):null,cfg.format!=='party'?depth:null,cfg.format!=='party'?text('Personal questions are always optional.'):null)); 
+ let packs=box('panel',box('row between',heading('Card packs'),el('span','selection-count',cfg.packs.filter(packAllowed).length+' selected')),box('row',button(cfg.format==='party'?'Quick mix':'Reset format',()=>change(()=>applyFormat(cfg.format)),'secondary chip'),button('Select all',()=>change(()=>cfg.packs=Object.keys(P).concat(cfg.custom.length?['Custom']:[]).filter(packAllowed)),'chip'),button('Clear',()=>change(()=>cfg.packs=[]),'chip')));
  for(const [g,items] of Object.entries(groups)){
-   const list=items.filter(k=>(k!=='Custom'||cfg.custom.length)&&(!conversational()||(cfg.format==='connection'?k===E.connectionPack:E.icePacks.includes(k))));if(!list.length)continue;
+   const list=items.filter(k=>(k!=='Custom'||cfg.custom.length)&&packAllowed(k));if(!list.length)continue;
    const count=list.filter(k=>cfg.packs.includes(k)).length;
    const toggle=button(g+' · '+count+'/'+list.length+(openGroups.has(g)?'  −':'  +'),()=>{openGroups.has(g)?openGroups.delete(g):openGroups.add(g);render()},'group-toggle');
    toggle.setAttribute('aria-expanded',String(openGroups.has(g)));add(packs,toggle);
-   if(openGroups.has(g))add(packs,box('row pack-options',list.map(k=>{const b=button(k+' · '+cards.filter(c=>c.pack===k).length,()=>change(()=>cfg.packs=cfg.packs.includes(k)?cfg.packs.filter(x=>x!==k):[...cfg.packs,k]),'chip '+(cfg.packs.includes(k)?'selected':''));b.setAttribute('aria-pressed',String(cfg.packs.includes(k)));return b})));
+   if(openGroups.has(g))add(packs,box('row pack-options',list.map(k=>{const total=cards.filter(c=>c.pack===k).length, permitted=cards.filter(c=>c.pack===k&&(!c.depth||c.depth<=cfg.maxDepth)).length;const b=button(k+' · '+(permitted===total?total:permitted+'/'+total),()=>change(()=>cfg.packs=cfg.packs.includes(k)?cfg.packs.filter(x=>x!==k):[...cfg.packs,k]),'chip '+(cfg.packs.includes(k)?'selected':''));b.setAttribute('aria-pressed',String(cfg.packs.includes(k)));return b})));
  }
+ if(cfg.format!=='party')add(packs,text('Pack counts reflect the selected maximum conversation depth.','tiny'));
  add(app,packs);
+ if(conversational()&&ready.length){const plan=E.conversationPlan(ready,cfg.limit,cfg.format);add(app,box('conversation-plan',text('Conversation path','tiny'),box('row',plan.filter(p=>p.count).map(p=>el('span','phase-tag',(cfg.format==='connection'?['','Discovery','Understanding','Connection'][p.depth]:E.depthNames[p.depth])+' · '+p.count)))))}
  const levels=['Chill','Party','Spicy','Unfiltered','Deep'];
  if(!conversational())add(app,box('panel compact-panel',heading('Intensity'),box('row',levels.map(l=>{const b=button(l,()=>change(()=>cfg.levels=cfg.levels.includes(l)?cfg.levels.filter(x=>x!==l):[...cfg.levels,l]),'chip '+(cfg.levels.includes(l)?'selected':''));b.setAttribute('aria-pressed',String(cfg.levels.includes(l)));return b})),text('Chill and Party by default. Adult and personal topics are opt-in.')));
- add(app,box('panel',heading('Game settings'),el('label','','Length'),select([['18','Short conversation · 18 cards'],['36','Full connection · 36 cards'],['30','Quick · 30 cards'],['60','Standard · 60 cards'],['100','Long · 100 cards'],['0','Until the deck is exhausted']],String(cfg.limit),v=>change(()=>cfg.limit=+v)),el('label','','Play style'),select([['quick','Quick play · talk and tap'],['tracked','Tracked play · detailed rounds']],cfg.flow,v=>change(()=>cfg.flow=v)),el('label','','Penalty system'),select(Object.entries(E.modes),cfg.mode,v=>change(()=>{cfg.mode=v;cfg.penalties={}})),text(cfg.mode==='casual'?'No penalties or scoring.':'Minor: '+E.consequences[E.policy(cfg,'minor')].label+' · Major: '+E.consequences[E.policy(cfg,'major')].label),cfg.mode!=='casual'?button('Customize consequences',()=>{setupAdvanced=!setupAdvanced;render()},'secondary'):null));
+ add(app,box('panel',heading('Game settings'),el('label','','Length'),select(cfg.format==='connection'?[['18','Short connection · 18 cards'],['36','Full connection · 36 cards'],['0','All available cards']]:[['18','Short · 18 cards'],['30','Quick · 30 cards'],['36','36 cards'],['60','Standard · 60 cards'],['100','Long · 100 cards'],['0','Until the deck is exhausted']],String(cfg.limit),v=>change(()=>cfg.limit=+v)),!conversational()?el('label','','Play style'):null,!conversational()?select([['quick','Quick play · talk and tap'],['tracked','Tracked play · detailed rounds']],cfg.flow,v=>change(()=>cfg.flow=v)):text('Everyone answers aloud; no typing or separate voting.'),el('label','',conversational()?'Optional alternative':'Penalty system'),select(Object.entries(E.modes),cfg.mode,v=>change(()=>{cfg.mode=v;cfg.penalties={}})),text(cfg.mode==='casual'?'No penalties or scoring.':conversational()?'Optional: '+E.consequences[E.policy(cfg,'minor')].label+' · Passing is always free.':'Minor: '+E.consequences[E.policy(cfg,'minor')].label+' · Major: '+E.consequences[E.policy(cfg,'major')].label),cfg.mode!=='casual'?button('Customize consequences',()=>{setupAdvanced=!setupAdvanced;render()},'secondary'):null));
  const custom=input('Write a custom question');
  let customPanel=box('panel',heading('Custom cards'),box('row',box('grow',custom),button('Add',()=>{let v=custom.value.trim();if(v&&!cfg.custom.some(q=>E.norm(q)===E.norm(v)))change(()=>{cfg.custom.push(v);if(!cfg.packs.includes('Custom'))cfg.packs.push('Custom')})},'secondary')),box('stack',cfg.custom.map((q,i)=>box('row',box('grow',text(q,'')),button('Remove',()=>change(()=>cfg.custom.splice(i,1)),'chip')))));
  if(cfg.excluded.length)add(customPanel,button('Restore excluded cards ('+cfg.excluded.length+')',()=>change(()=>cfg.excluded=[]),'ghost'));
  const extra=button((setupAdvanced?'Hide':'More')+' options',()=>{setupAdvanced=!setupAdvanced;render()},'group-toggle');extra.setAttribute('aria-expanded',String(setupAdvanced));add(app,extra);
  if(setupAdvanced&&cfg.mode!=='casual'){
   const settings=box('panel',heading('Replace default consequences'),text('Select your preferred consequence for minor and major outcomes. Players can always decline or choose an alternative.'));
-  for(const kind of ['minor','major'])add(settings,el('label','',kind==='minor'?'Minor penalty':'Major penalty'),select([['','Mode default'],...E.choicesForPenalty(kind).map(k=>[k,E.consequences[k].label])],cfg.penalties[kind]||'',v=>change(()=>{if(v)cfg.penalties[kind]=v;else delete cfg.penalties[kind]})));
+  for(const kind of conversational()?['minor']:['minor','major'])add(settings,el('label','',kind==='minor'?'Minor penalty':'Major penalty'),select([['','Mode default'],...E.choicesForPenalty(kind).map(k=>[k,E.consequences[k].label])],cfg.penalties[kind]||'',v=>change(()=>{if(v)cfg.penalties[kind]=v;else delete cfg.penalties[kind]})));
   add(app,settings);
  }
- if(setupAdvanced)add(app,box('panel',button(cfg.favoritesOnly?'✓ Favorites only':'Favorites only ('+cfg.favorites.length+')',()=>change(()=>cfg.favoritesOnly=!cfg.favoritesOnly),cfg.favoritesOnly?'selected':'')),customPanel);
- add(app,box('setup-action stack',text(ready.length+' playable · '+cfg.players.length+' players'+(cfg.limit&&ready.length<cfg.limit?' · shorter deck':'')),error?text(error,'error'):null,button('Start game',()=>{if(cfg.players.length<2||!ready.length){error='Add at least two players and choose playable packs and intensities.';render();return}session=E.start(cfg.players,ready,{limit:cfg.limit,mode:cfg.mode,flow:cfg.flow,format:cfg.format,maxDepth:cfg.maxDepth,penalties:{...cfg.penalties},recent:cfg.recent.slice(-150)});E.draw(session);screen='game';commit();render();window.scrollTo(0,0)},'primary')));
+ if(setupAdvanced)add(app,box('panel',button(cfg.favoritesOnly?'✓ Favorites only':'Favorites only ('+cfg.favorites.length+')',()=>change(()=>cfg.favoritesOnly=!cfg.favoritesOnly),cfg.favoritesOnly?'selected':'')),!conversational()?customPanel:null);
+ add(app,box('setup-action stack',text(ready.length+' playable · '+cfg.players.length+' players'+(ready.length?' · '+Math.min(cfg.limit||ready.length,ready.length)+' cards this game':'')),mixedIncomplete?text('Mixed needs at least one playable conversation pack and one party pack.','error'):null,error?text(error,'error'):null,button('Start game',()=>{if(mixedIncomplete){error='Choose both kinds of packs, or switch game format.';render();return}if(cfg.players.length<2||!ready.length){error='Add at least two players and choose playable packs and intensities.';render();return}session=E.start(cfg.players,ready,{limit:cfg.limit,mode:cfg.mode,flow:conversational()?'quick':cfg.flow,format:cfg.format,maxDepth:cfg.maxDepth,penalties:{...cfg.penalties},recent:cfg.recent.slice(-150)});E.draw(session);screen='game';commit();render();window.scrollTo(0,0)},'primary')));
 }
 function versionTag(){return el('span','version-label',VERSION)}
 function brand(){return box('brand-lockup',el('span','logo-small','Spill It'),versionTag())}
@@ -152,7 +161,7 @@ function game(){
    add(app,rules);
  }
  let prompt=formatPrompt(card);
- let cardbox=box('gamecard',box('row between',el('span','tag',card.pack),button(cfg.favorites.includes(card.id)?'★':'☆',()=>change(()=>cfg.favorites=cfg.favorites.includes(card.id)?cfg.favorites.filter(x=>x!==card.id):[...cfg.favorites,card.id]),'chip')),box('row between',el('h2','mechanic-title',(card.depth?'Everyone answers':E.titles[card.type])),el('span','scope-label',card.type==='R'?(card.scope==='player'?who(card.p):'Everyone'):roleFor(card))),el('p','prompt',prompt),outcomePreview(card),card.partners.length?text('Answer together with '+card.partners.map(who).join(', '),''):null);
+ let cardbox=box('gamecard',box('row between',el('span','tag',card.pack),button(cfg.favorites.includes(card.id)?'★':'☆',()=>change(()=>cfg.favorites=cfg.favorites.includes(card.id)?cfg.favorites.filter(x=>x!==card.id):[...cfg.favorites,card.id]),'chip')),box('row between',el('h2','mechanic-title',(card.depth?'Everyone answers':E.titles[card.type])),el('span','scope-label',card.depth?(card.pack===E.connectionPack?['','Discovery','Understanding','Connection'][card.depth]:E.depthNames[card.depth]):card.type==='R'?(card.scope==='player'?who(card.p):'Everyone'):roleFor(card))),el('p','prompt',prompt),outcomePreview(card),card.partners.length?text('Answer together with '+card.partners.map(who).join(', '),''):null);
  cardbox.style.background=palette[session.used.length%palette.length];add(app,cardbox);
  if(session.shields?.[card.p])add(app,box('shield-note',text(who(card.p)+' has a shield for their next penalty.','')));
  if(session.passes[card.p]>0&&card.stage==='prompt'){

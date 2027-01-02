@@ -68,7 +68,7 @@ E|Drink if you’ve checked your phone in the last five minutes.
 E|Drink if you’re wearing black.
 E|Drink if you have a pet. Show a photo to give out a sip.
 E|Last to touch their nose takes 2 sips.
-E|Everybody drinks some water. Yes, really.
+E|Everyone invent a two-word nickname for the current gathering.
 R|Everyone: Do not say another player's name in conversation (reading a card is exempt).
 R|Everyone: Do not point with your index finger.
 R|{p}: Pass the phone using your non-dominant hand if comfortable.
@@ -156,7 +156,7 @@ N|gone on two dates in one day
 N|kissed someone whose name I didn’t know
 T|{p}, who here would you call to bail you out? The others sip.
 T|{p}, tell your worst date story or take 3 sips.
-T|{p}, what is the funniest compliment you have ever been given?
+T|{p}, what unconventional quality makes a person instantly more attractive to you?
 T|{p}, what fictional romantic gesture would be embarrassing in real life?
 D|{p} and {q}: best pickup line. The room picks the loser.
 D|{p} and {q}: compliment battle. First to blush sips.
@@ -164,7 +164,7 @@ R|{p}: End your spoken answers with “if you know what I mean”.
 R|{p}: Give a dramatic nod to {q} before each of your turns.
 D|{p} and {q}: write competing imaginary text replies to a baffling message.`,
 "Chaos": `C|bad names for a band
-C|weird things to collect
+C|objects you would never want to discover in a lost-and-found bin
 V|accidentally wear mismatched shoes to an important event
 V|adopt a goat on impulse
 C|things a ghost would complain about
@@ -180,7 +180,7 @@ V|get locked in a store overnight
 C|terrible superpowers
 C|invented names for a superhero's hometown
 C|things not to say at a wedding
-C|rejected ice cream flavors
+C|ridiculous rules for a hotel swimming pool
 C|objects that would make terrible doorstops
 E|Everyone swap seats. Last one seated sips.
 E|Youngest player gives out 2 sips.
@@ -190,7 +190,7 @@ E|{p} starts a round of cheers. Everyone takes one sip.
 E|Everyone silently holds up between one and five fingers. See which number the most players chose. Last one takes 2 sips.
 E|Anyone who has said “um” in the last minute sips.
 R|Everyone: Do not laugh out loud.
-R|{p}: Begin each spoken answer with “Ahoy”.
+R|{p}: End each spoken answer with a playful drumroll sound.
 R|{p}: Use a whisper when giving a spoken answer, if comfortable.
 R|Everyone: Do not say the word “no”.
 R|{p}: Clap once before giving a spoken answer.
@@ -214,7 +214,7 @@ X|{p}, invent a handshake with {q}.
 X|{p}, sell the nearest object like an infomercial.
 X|{p}, explain the rules of an invented sport in 15 seconds.
 X|{p}, draw a cat in the air with your elbow. {q} rates it.
-X|{p}, do a dramatic weather report about this room.
+X|{p}, announce a delayed fictional train as if you were a station announcer.
 X|{p}, design a three-step celebration for discovering five dollars in a coat pocket.
 X|{p}, say the alphabet backward from J or sip.
 X|{p}, balance something safe on your head until your next turn.
@@ -267,7 +267,7 @@ B|New from the gift shop: ___.
 B|The most requested item in the emergency kit is ___.
 B|The group chat was never the same after ___.
 B|Scientists are baffled by ___.
-B|My superpower is useless: ___.
+B|The superhero got stuck because ___.
 B|The wedding was going fine until ___.
 B|In my will, I’m leaving you ___.
 B|Doctors hate this one trick: ___.
@@ -397,7 +397,7 @@ N|owned a lava lamp
 N|written a letter to a radio station requesting a song
 N|listened to an 8-track
 T|{p}, strike your best disco pose. The room rates it; a flop sips twice.
-E|Choose one retro object from the 1970s to put in a time capsule for the future.`,
+E|Describe a 1970s invention to a future archaeologist without naming it.`,
 "80s": `C|things associated with a 1980s shopping mall
 T|{p}, what would your 80s movie be called? Answer or sip.
 T|{p}, which piece of 1980s technology would you give a futuristic upgrade?
@@ -420,7 +420,7 @@ C|fictional robots from 1980s entertainment
 C|80s cartoons
 C|things in an 80s bedroom
 V|join a hair band
-V|do aerobics in leg warmers
+V|organize a mall-wide scavenger hunt with a boombox
 V|own a car phone the size of a brick
 V|own a collection of vintage movie posters
 V|quote an 80s movie daily
@@ -507,9 +507,9 @@ V|frost their tips
 V|download a virus
 V|own a tiny dog in a bag
 V|update their status hourly
-V|build a fan website dedicated to an obscure TV character
+V|watch every DVD bonus feature before the movie
 V|bring back low-rise jeans
-V|have a flip phone meltdown
+V|turn an internet café into a business meeting
 C|2000s reality shows
 C|ringtones or phone brands back then
 C|2000s dance crazes
@@ -536,7 +536,7 @@ C|fruits
 C|soups
 C|foods that change texture when frozen
 C|desserts
-C|things on a breakfast menu
+C|ingredients that can be used in salad dressings
 C|foods eaten with your hands
 C|pasta shapes
 V|put pineapple on everything
@@ -583,7 +583,7 @@ V|cry during the trailer
 V|become a movie critic
 V|survive a reality island show
 V|recognize an actor only from their voice
-V|quote movies nobody knows
+V|spot an anachronism in a period drama
 V|fall asleep ten minutes in
 V|play the villain
 V|die first in a horror movie

@@ -1,4 +1,4 @@
-# Spill It 2.6
+# Spill It 2.6.2
 
 A local, single-device party game for adults. No server or account required.
 Unzip the archive and open index.html to play. For installation as a PWA and
@@ -12,9 +12,11 @@ with access to the device or browser developer tools.
 
 ## What's new
 
+- Version 2.6.2 (audited release): 132 prompt rewrites, 1,232 cards retained, format-specific pack selection, capacity-aware conversation phases, clear depth labels, and a predictable Mixed cadence. See RELEASE_AUDIT.md and audit/card-changes.csv.
+
 - 32 packs, 1,232 distinct catalog prompts, 22 mechanic types, 50 fill-blank responses.
-- Version 2.6 includes 200 original icebreakers and 36 Closer Connections prompts. Choose Party, Icebreakers, Deep Dive, Closer Connections or Mixed. Conversation formats advance gradually and allow a maximum depth; Closer Connections defaults to 18 questions (six per phase), or 36 for the full deck. See CONVERSATION_PACKS.md.
-- Version 2.6 adds an always-visible Pause game / End game toolbar, persistent pause with frozen timers, private handoff protection, a confirmed end action, and final results for early and natural endings. The release number appears on setup, play, pause, and results. See SESSION_CONTROLS.md.
+- Version 2.6.1 includes 200 original icebreakers and 36 Closer Connections prompts. Choose Party, Icebreakers, Deep Dive, Closer Connections or Mixed. Conversation formats advance gradually and allow a maximum depth; Closer Connections defaults to 18 questions (six per phase), or 36 for the full deck. See CONVERSATION_PACKS.md.
+- Version 2.6.0 adds an always-visible Pause game / End game toolbar, persistent pause with frozen timers, private handoff protection, a confirmed end action, and final results for early and natural endings. The release number appears on setup, play, pause, and results. See SESSION_CONTROLS.md.
 - Version 2.5 makes Quick play the default: talk aloud, tap once to record most results, and move to the next card. Consequences and rewards appear as a compact summary on the following card. Choose Change to revise or decline the last consequence. Tracked play preserves detailed input and confirmation screens. The catalog remains unchanged. See QUICK_PLAY.md.
 - Version 2.4 introduces five consequence presets, replaceable minor/major consequences, explicit outcome confirmation, points for challenge wins, and four new Plot Twist cards. See OUTCOME_DESIGN.md for the full 22-mechanic policy. Start a new game to use the new defaults and catalog.
 - Version 2.3 makes setup and play more phone-friendly, adds optional spoken group rounds, anonymous blank judging, round-ready timers, direction-aware group play, and two-sided timed debates. The 992-card catalog is unchanged. See UX_REVIEW.md for the individual mechanic review.
