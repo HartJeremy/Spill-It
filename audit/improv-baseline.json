@@ -1,0 +1,1202 @@
+[
+  {
+    "id": "Improv Night:eesu62",
+    "pack": "Improv Night",
+    "type": "X",
+    "text": "Weather report from a tiny planet",
+    "min": 2,
+    "level": "Chill",
+    "improv": {
+      "style": "Character",
+      "tier": "Warm-Up",
+      "kind": "personal",
+      "seconds": 15,
+      "min": 2,
+      "title": "Weather report from a tiny planet",
+      "rules": "{p} is a weather presenter reporting from a planet where everything is the size of a pea. Give one forecast and one practical warning.",
+      "success": "Deliver both details in character before 15 seconds.",
+      "failure": "Missing either detail or stopping early.",
+      "type": "X"
+    }
+  },
+  {
+    "id": "Improv Night:ume0ib",
+    "pack": "Improv Night",
+    "type": "X",
+    "text": "The librarian's unusual sorting system",
+    "min": 2,
+    "level": "Chill",
+    "improv": {
+      "style": "Character",
+      "tier": "Warm-Up",
+      "kind": "personal",
+      "seconds": 15,
+      "min": 2,
+      "title": "The librarian's unusual sorting system",
+      "rules": "{p} is a librarian who sorts books by imaginary moods rather than titles. Describe three different shelves and one book that belongs on each.",
+      "success": "Three distinct shelves with a fitting fictional book on each.",
+      "failure": "Fewer than three matched shelves and books.",
+      "type": "X"
+    }
+  },
+  {
+    "id": "Improv Night:1nvsjdw",
+    "pack": "Improv Night",
+    "type": "X",
+    "text": "A museum guard's secret tour",
+    "min": 2,
+    "level": "Chill",
+    "improv": {
+      "style": "Character",
+      "tier": "Warm-Up",
+      "kind": "personal",
+      "seconds": 20,
+      "min": 2,
+      "title": "A museum guard's secret tour",
+      "rules": "{p} describes two ordinary objects as priceless museum exhibits. Invent what each supposedly did in history.",
+      "success": "Present two objects and one historical fact for each.",
+      "failure": "Fewer than two complete exhibits.",
+      "type": "X"
+    }
+  },
+  {
+    "id": "Improv Night:j4m9e4",
+    "pack": "Improv Night",
+    "type": "X",
+    "text": "The robot learning manners",
+    "min": 2,
+    "level": "Chill",
+    "improv": {
+      "style": "Character",
+      "tier": "Warm-Up",
+      "kind": "personal",
+      "seconds": 15,
+      "min": 2,
+      "title": "The robot learning manners",
+      "rules": "{p} is a polite robot asked to greet a visitor, offer an imaginary seat and say goodbye. Perform all three in a robot voice.",
+      "success": "All three courtesies delivered in character.",
+      "failure": "A greeting, offer or goodbye is missing.",
+      "type": "X"
+    }
+  },
+  {
+    "id": "Improv Night:11n1xfz",
+    "pack": "Improv Night",
+    "type": "X",
+    "text": "An astronaut's complaint department",
+    "min": 2,
+    "level": "Party",
+    "improv": {
+      "style": "Character",
+      "tier": "Scene Work",
+      "kind": "personal",
+      "seconds": 20,
+      "min": 2,
+      "title": "An astronaut's complaint department",
+      "rules": "{p} calls an imaginary help desk from orbit, describes one absurd problem and requests a specific fix.",
+      "success": "Include the problem and requested fix within 20 seconds.",
+      "failure": "Either part is missing at the end.",
+      "type": "X"
+    }
+  },
+  {
+    "id": "Improv Night:z9uhcz",
+    "pack": "Improv Night",
+    "type": "X",
+    "text": "The garden gnome running for office",
+    "min": 2,
+    "level": "Party",
+    "improv": {
+      "style": "Character",
+      "tier": "Scene Work",
+      "kind": "personal",
+      "seconds": 20,
+      "min": 2,
+      "title": "The garden gnome running for office",
+      "rules": "{p} campaigns as a garden gnome. Introduce a campaign slogan, one policy for garden decorations and one promise to the flowers.",
+      "success": "Three distinct campaign details in character.",
+      "failure": "Fewer than three details.",
+      "type": "X"
+    }
+  },
+  {
+    "id": "Improv Night:1txueql",
+    "pack": "Improv Night",
+    "type": "X",
+    "text": "A luxury hotel for insects",
+    "min": 2,
+    "level": "Party",
+    "improv": {
+      "style": "Character",
+      "tier": "Scene Work",
+      "kind": "personal",
+      "seconds": 20,
+      "min": 2,
+      "title": "A luxury hotel for insects",
+      "rules": "{p} is the concierge. Welcome an imaginary insect guest, offer a room feature and explain one house rule.",
+      "success": "Welcome, room feature and rule all delivered.",
+      "failure": "One or more is missing.",
+      "type": "X"
+    }
+  },
+  {
+    "id": "Improv Night:1cknskq",
+    "pack": "Improv Night",
+    "type": "X",
+    "text": "The emotional elevator operator",
+    "min": 2,
+    "level": "Party",
+    "improv": {
+      "style": "Character",
+      "tier": "Unscripted",
+      "kind": "personal",
+      "seconds": 25,
+      "min": 2,
+      "title": "The emotional elevator operator",
+      "rules": "{p} announces three fictional floors. Sound thrilled about the first, worried about the second and relieved about the third.",
+      "success": "Each floor has a recognizably different stated emotion.",
+      "failure": "Fewer than three floors or emotions.",
+      "type": "X"
+    }
+  },
+  {
+    "id": "Improv Night:11rkfde",
+    "pack": "Improv Night",
+    "type": "X",
+    "text": "The time-travel tech support call",
+    "min": 2,
+    "level": "Party",
+    "improv": {
+      "style": "Character",
+      "tier": "Unscripted",
+      "kind": "personal",
+      "seconds": 25,
+      "min": 2,
+      "title": "The time-travel tech support call",
+      "rules": "{p} is an engineer from 2120 helping someone use a modern toaster. Describe its purpose, misunderstand one feature and invent a fix.",
+      "success": "Include all three beats in character.",
+      "failure": "Any beat is missing.",
+      "type": "X"
+    }
+  },
+  {
+    "id": "Improv Night:1ho2gf6",
+    "pack": "Improv Night",
+    "type": "X",
+    "text": "The statue with a press conference",
+    "min": 2,
+    "level": "Party",
+    "improv": {
+      "style": "Character",
+      "tier": "Unscripted",
+      "kind": "personal",
+      "seconds": 25,
+      "min": 2,
+      "title": "The statue with a press conference",
+      "rules": "{p} is a monument addressing reporters after being moved to a different park. Explain the move, a surprising new neighbor and one demand.",
+      "success": "Three distinct facts delivered in character.",
+      "failure": "Fewer than three facts.",
+      "type": "X"
+    }
+  },
+  {
+    "id": "Improv Night:29trdp",
+    "pack": "Improv Night",
+    "type": "X",
+    "text": "A bakery with no bread",
+    "min": 2,
+    "level": "Chill",
+    "improv": {
+      "style": "Duo Scenes",
+      "tier": "Warm-Up",
+      "kind": "pair",
+      "seconds": 30,
+      "min": 2,
+      "title": "A bakery with no bread",
+      "rules": "{p} is a customer seeking bread; {q} runs a bakery that sells everything except bread. Exchange at least three lines each and agree on an alternative.",
+      "success": "Both speak three times and agree on a fictional purchase.",
+      "failure": "No agreement or fewer than three lines each.",
+      "type": "X"
+    }
+  },
+  {
+    "id": "Improv Night:1gsy7xc",
+    "pack": "Improv Night",
+    "type": "X",
+    "text": "The world's smallest apartment",
+    "min": 2,
+    "level": "Chill",
+    "improv": {
+      "style": "Duo Scenes",
+      "tier": "Warm-Up",
+      "kind": "pair",
+      "seconds": 30,
+      "min": 2,
+      "title": "The world's smallest apartment",
+      "rules": "{p} shows {q} around an imaginary apartment that fits inside a suitcase. Describe two features; the visitor asks a question about each.",
+      "success": "Both features and matching questions are included.",
+      "failure": "One feature or question is missing.",
+      "type": "X"
+    }
+  },
+  {
+    "id": "Improv Night:xn7efb",
+    "pack": "Improv Night",
+    "type": "X",
+    "text": "An unexpected delivery",
+    "min": 2,
+    "level": "Chill",
+    "improv": {
+      "style": "Duo Scenes",
+      "tier": "Warm-Up",
+      "kind": "pair",
+      "seconds": 30,
+      "min": 2,
+      "title": "An unexpected delivery",
+      "rules": "{p} is a courier delivering an imaginary box that makes odd noises. {q} is the surprised recipient. Decide what is inside and where it belongs.",
+      "success": "Both contribute and agree on the contents and destination.",
+      "failure": "Either decision remains unresolved.",
+      "type": "X"
+    }
+  },
+  {
+    "id": "Improv Night:gsom0f",
+    "pack": "Improv Night",
+    "type": "X",
+    "text": "The worst job interview",
+    "min": 2,
+    "level": "Chill",
+    "improv": {
+      "style": "Duo Scenes",
+      "tier": "Warm-Up",
+      "kind": "pair",
+      "seconds": 30,
+      "min": 2,
+      "title": "The worst job interview",
+      "rules": "{p} interviews {q} for the invented job of cloud organizer. The candidate offers two qualifications; the interviewer explains one job duty.",
+      "success": "All three fictional details emerge and the interview ends.",
+      "failure": "Missing a qualification, duty or conclusion.",
+      "type": "X"
+    }
+  },
+  {
+    "id": "Improv Night:17hwhsf",
+    "pack": "Improv Night",
+    "type": "X",
+    "text": "The campsite reservation mix-up",
+    "min": 2,
+    "level": "Party",
+    "improv": {
+      "style": "Duo Scenes",
+      "tier": "Scene Work",
+      "kind": "pair",
+      "seconds": 35,
+      "min": 2,
+      "title": "The campsite reservation mix-up",
+      "rules": "{p} reserved a campsite; {q} is a ranger who thinks the booking is for a campsite on the moon. Agree on transport and one thing to pack.",
+      "success": "Both explain their misunderstanding and settle both decisions.",
+      "failure": "No shared plan by the end.",
+      "type": "X"
+    }
+  },
+  {
+    "id": "Improv Night:1o79y1j",
+    "pack": "Improv Night",
+    "type": "X",
+    "text": "The shop that sells memories",
+    "min": 2,
+    "level": "Party",
+    "improv": {
+      "style": "Duo Scenes",
+      "tier": "Scene Work",
+      "kind": "pair",
+      "seconds": 35,
+      "min": 2,
+      "title": "The shop that sells memories",
+      "rules": "{p} wants to buy an imaginary memory. {q} describes two memories for sale; {p} chooses one and bargains using a fictional trade.",
+      "success": "Two options, a choice and a trade are agreed.",
+      "failure": "One step is missing.",
+      "type": "X"
+    }
+  },
+  {
+    "id": "Improv Night:5luhmw",
+    "pack": "Improv Night",
+    "type": "X",
+    "text": "A restaurant for invisible guests",
+    "min": 2,
+    "level": "Party",
+    "improv": {
+      "style": "Duo Scenes",
+      "tier": "Scene Work",
+      "kind": "pair",
+      "seconds": 35,
+      "min": 2,
+      "title": "A restaurant for invisible guests",
+      "rules": "{p} is the server; {q} is an invisible guest. Together resolve how to locate the guest, take the order and deliver the food.",
+      "success": "All three practical problems get a fictional solution.",
+      "failure": "At least one remains unresolved.",
+      "type": "X"
+    }
+  },
+  {
+    "id": "Improv Night:ff8dwn",
+    "pack": "Improv Night",
+    "type": "X",
+    "text": "The prophecy was about laundry",
+    "min": 2,
+    "level": "Party",
+    "improv": {
+      "style": "Duo Scenes",
+      "tier": "Unscripted",
+      "kind": "pair",
+      "seconds": 40,
+      "min": 2,
+      "title": "The prophecy was about laundry",
+      "rules": "{p} is a fortune teller; {q} is a visitor expecting a grand destiny. Every prediction must somehow refer to laundry. End by agreeing on the visitor's next action.",
+      "success": "Three predictions relate to laundry and both agree on an ending.",
+      "failure": "Missing predictions or no shared ending.",
+      "type": "X"
+    }
+  },
+  {
+    "id": "Improv Night:uy2zc5",
+    "pack": "Improv Night",
+    "type": "X",
+    "text": "A train station for lost thoughts",
+    "min": 2,
+    "level": "Party",
+    "improv": {
+      "style": "Duo Scenes",
+      "tier": "Unscripted",
+      "kind": "pair",
+      "seconds": 40,
+      "min": 2,
+      "title": "A train station for lost thoughts",
+      "rules": "{p} is the station agent; {q} has misplaced an imaginary thought. Establish what the thought was, how it escaped and how to retrieve it.",
+      "success": "All three details fit the same scene.",
+      "failure": "Any detail is missing or contradictory.",
+      "type": "X"
+    }
+  },
+  {
+    "id": "Improv Night:scf0mf",
+    "pack": "Improv Night",
+    "type": "X",
+    "text": "An alien's driving test",
+    "min": 2,
+    "level": "Party",
+    "improv": {
+      "style": "Duo Scenes",
+      "tier": "Unscripted",
+      "kind": "pair",
+      "seconds": 40,
+      "min": 2,
+      "title": "An alien's driving test",
+      "rules": "{p} is an examiner; {q} is an alien learning to operate an imaginary human vehicle. Examiner gives three instructions; the learner interprets each literally.",
+      "success": "Three instruction-response pairs and a final fictional result.",
+      "failure": "Fewer than three pairs or no conclusion.",
+      "type": "X"
+    }
+  },
+  {
+    "id": "Improv Night:18z1wk6",
+    "pack": "Improv Night",
+    "type": "X",
+    "text": "An absurd picnic plan",
+    "min": 2,
+    "level": "Chill",
+    "improv": {
+      "style": "Yes, And",
+      "tier": "Warm-Up",
+      "kind": "group",
+      "seconds": 0,
+      "min": 2,
+      "title": "An absurd picnic plan",
+      "rules": "Starting with {p}, go around the willing players twice. Each adds one new picnic detail beginning with Yes, and. Keep all earlier ideas true.",
+      "success": "Two full rounds with no rejected contribution.",
+      "failure": "Around-the-table sequence stops or someone contradicts an established detail.",
+      "type": "X"
+    }
+  },
+  {
+    "id": "Improv Night:1onffxy",
+    "pack": "Improv Night",
+    "type": "X",
+    "text": "Build a new holiday",
+    "min": 2,
+    "level": "Chill",
+    "improv": {
+      "style": "Yes, And",
+      "tier": "Warm-Up",
+      "kind": "group",
+      "seconds": 0,
+      "min": 2,
+      "title": "Build a new holiday",
+      "rules": "Starting with {p}, each person adds one distinct tradition to a newly invented holiday. Go around twice; keep earlier traditions.",
+      "success": "Every willing player contributes two compatible traditions.",
+      "failure": "A turn is missing or an earlier idea is erased.",
+      "type": "X"
+    }
+  },
+  {
+    "id": "Improv Night:1fs2r4u",
+    "pack": "Improv Night",
+    "type": "X",
+    "text": "The mystery of the empty pedestal",
+    "min": 2,
+    "level": "Chill",
+    "improv": {
+      "style": "Yes, And",
+      "tier": "Warm-Up",
+      "kind": "group",
+      "seconds": 0,
+      "min": 2,
+      "title": "The mystery of the empty pedestal",
+      "rules": "{p} invents what is missing from a museum pedestal. Each willing player in turn adds one clue. The final player proposes a solution using at least two clues.",
+      "success": "The solution uses two clues without contradicting the story.",
+      "failure": "No solution or it ignores the established clues.",
+      "type": "X"
+    }
+  },
+  {
+    "id": "Improv Night:1b6gozr",
+    "pack": "Improv Night",
+    "type": "X",
+    "text": "The imaginary neighborhood",
+    "min": 2,
+    "level": "Party",
+    "improv": {
+      "style": "Yes, And",
+      "tier": "Scene Work",
+      "kind": "group",
+      "seconds": 0,
+      "min": 2,
+      "title": "The imaginary neighborhood",
+      "rules": "{p} names a fictional street. Each willing player adds a landmark; on the second circuit each adds a connection to an existing landmark.",
+      "success": "Two circuits create a connected neighborhood.",
+      "failure": "An earlier feature is contradicted or the second circuit is unfinished.",
+      "type": "X"
+    }
+  },
+  {
+    "id": "Improv Night:1ul58gp",
+    "pack": "Improv Night",
+    "type": "X",
+    "text": "An invention built from mistakes",
+    "min": 2,
+    "level": "Party",
+    "improv": {
+      "style": "Yes, And",
+      "tier": "Scene Work",
+      "kind": "group",
+      "seconds": 0,
+      "min": 2,
+      "title": "An invention built from mistakes",
+      "rules": "{p} starts with a fictional device that does not work. Each person in turn adds a helpful feature, then repeats one earlier feature. Go around once.",
+      "success": "Each contribution keeps one prior detail and adds something distinct.",
+      "failure": "A willing player cannot continue or an established feature is discarded.",
+      "type": "X"
+    }
+  },
+  {
+    "id": "Improv Night:1edexv",
+    "pack": "Improv Night",
+    "type": "X",
+    "text": "The impossible dinner party",
+    "min": 2,
+    "level": "Party",
+    "improv": {
+      "style": "Yes, And",
+      "tier": "Scene Work",
+      "kind": "group",
+      "seconds": 0,
+      "min": 2,
+      "title": "The impossible dinner party",
+      "rules": "{p} announces an imaginary guest. Each willing player adds a new guest and one reason that guest came. Finish by inventing a reason they are all at the same table.",
+      "success": "All guests have reasons and the last speaker connects them.",
+      "failure": "A guest has no reason or the final link is missing.",
+      "type": "X"
+    }
+  },
+  {
+    "id": "Improv Night:czt6gg",
+    "pack": "Improv Night",
+    "type": "X",
+    "text": "One village, one problem",
+    "min": 3,
+    "level": "Party",
+    "improv": {
+      "style": "Yes, And",
+      "tier": "Scene Work",
+      "kind": "group",
+      "seconds": 0,
+      "min": 3,
+      "title": "One village, one problem",
+      "rules": "{p} describes a fictional village problem. In turn, each other willing player adds one resource; {p} proposes a solution using at least two of them.",
+      "success": "A coherent solution uses at least two contributed resources.",
+      "failure": "The solution contradicts contributions or uses fewer than two.",
+      "type": "X"
+    }
+  },
+  {
+    "id": "Improv Night:1pjirhj",
+    "pack": "Improv Night",
+    "type": "X",
+    "text": "A story with borrowed details",
+    "min": 2,
+    "level": "Party",
+    "improv": {
+      "style": "Yes, And",
+      "tier": "Unscripted",
+      "kind": "group",
+      "seconds": 0,
+      "min": 2,
+      "title": "A story with borrowed details",
+      "rules": "{p} opens with a sentence about a mysterious door. Each willing player adds a sentence that explicitly uses one detail from the previous line. Go around twice.",
+      "success": "Every line uses a previous detail and the last closes the story.",
+      "failure": "A detail is lost or no ending emerges.",
+      "type": "X"
+    }
+  },
+  {
+    "id": "Improv Night:toidsp",
+    "pack": "Improv Night",
+    "type": "X",
+    "text": "A fictional society in three decisions",
+    "min": 2,
+    "level": "Party",
+    "improv": {
+      "style": "Yes, And",
+      "tier": "Unscripted",
+      "kind": "group",
+      "seconds": 0,
+      "min": 2,
+      "title": "A fictional society in three decisions",
+      "rules": "Agree through successive turns on the society's currency, transportation and one custom. Each new decision must explain how it fits a prior one.",
+      "success": "Three linked decisions with no contradictions.",
+      "failure": "Fewer than three decisions or an unresolved contradiction.",
+      "type": "X"
+    }
+  },
+  {
+    "id": "Improv Night:2yomrw",
+    "pack": "Improv Night",
+    "type": "X",
+    "text": "An unexpected expedition",
+    "min": 3,
+    "level": "Party",
+    "improv": {
+      "style": "Yes, And",
+      "tier": "Unscripted",
+      "kind": "group",
+      "seconds": 0,
+      "min": 3,
+      "title": "An unexpected expedition",
+      "rules": "{p} names the destination. Each other willing player adds one obstacle and the next offers a solution before adding their own obstacle; {p} solves the final one.",
+      "success": "Every obstacle has a solution and the expedition reaches the destination.",
+      "failure": "An obstacle remains unsolved.",
+      "type": "X"
+    }
+  },
+  {
+    "id": "Improv Night:ea2v0s",
+    "pack": "Improv Night",
+    "type": "X",
+    "text": "The mystery occupation",
+    "min": 2,
+    "level": "Chill",
+    "improv": {
+      "style": "Guessing",
+      "tier": "Warm-Up",
+      "kind": "group",
+      "seconds": 20,
+      "min": 2,
+      "title": "The mystery occupation",
+      "rules": "{p} privately chooses an everyday occupation. Give three spoken clues about its work without saying its name. Others guess; reveal the choice after time.",
+      "success": "Someone guesses the chosen occupation within 20 seconds.",
+      "failure": "No correct guess or the name is revealed too soon.",
+      "type": "X"
+    }
+  },
+  {
+    "id": "Improv Night:1g4pbbw",
+    "pack": "Improv Night",
+    "type": "X",
+    "text": "An object with an attitude",
+    "min": 2,
+    "level": "Chill",
+    "improv": {
+      "style": "Guessing",
+      "tier": "Warm-Up",
+      "kind": "group",
+      "seconds": 20,
+      "min": 2,
+      "title": "An object with an attitude",
+      "rules": "{p} privately chooses an everyday household object and speaks as that object without saying its name. Give at least two clues about how it is used.",
+      "success": "Another player identifies the object before time ends.",
+      "failure": "No correct guess or the object's name is spoken.",
+      "type": "X"
+    }
+  },
+  {
+    "id": "Improv Night:oj4fsy",
+    "pack": "Improv Night",
+    "type": "X",
+    "text": "An invisible activity",
+    "min": 2,
+    "level": "Chill",
+    "improv": {
+      "style": "Guessing",
+      "tier": "Warm-Up",
+      "kind": "group",
+      "seconds": 20,
+      "min": 2,
+      "title": "An invisible activity",
+      "rules": "{p} privately picks a harmless ordinary activity and mimes it while seated or in place. No talking; reveal the activity after guesses.",
+      "success": "Someone identifies the activity before time ends.",
+      "failure": "No correct guess or the actor speaks a clue.",
+      "type": "X"
+    }
+  },
+  {
+    "id": "Improv Night:4hlbx6",
+    "pack": "Improv Night",
+    "type": "X",
+    "text": "An imaginary location",
+    "min": 2,
+    "level": "Party",
+    "improv": {
+      "style": "Guessing",
+      "tier": "Scene Work",
+      "kind": "group",
+      "seconds": 25,
+      "min": 2,
+      "title": "An imaginary location",
+      "rules": "{p} chooses a real type of location in their head. Deliver a short announcement that hints at the location without naming it. Others guess.",
+      "success": "A correct location-type guess before the timer ends.",
+      "failure": "No correct guess or the place is named outright.",
+      "type": "X"
+    }
+  },
+  {
+    "id": "Improv Night:19fe30l",
+    "pack": "Improv Night",
+    "type": "X",
+    "text": "A fictional machine with a purpose",
+    "min": 2,
+    "level": "Party",
+    "improv": {
+      "style": "Guessing",
+      "tier": "Scene Work",
+      "kind": "group",
+      "seconds": 25,
+      "min": 2,
+      "title": "A fictional machine with a purpose",
+      "rules": "{p} secretly chooses a simple everyday machine and demonstrates its function using only original sound effects and gestures. Others guess.",
+      "success": "Someone names the machine before time ends.",
+      "failure": "No correct guess or a spoken clue gives it away.",
+      "type": "X"
+    }
+  },
+  {
+    "id": "Improv Night:wftfqf",
+    "pack": "Improv Night",
+    "type": "X",
+    "text": "The oddly specific emotion",
+    "min": 2,
+    "level": "Party",
+    "improv": {
+      "style": "Guessing",
+      "tier": "Scene Work",
+      "kind": "group",
+      "seconds": 25,
+      "min": 2,
+      "title": "The oddly specific emotion",
+      "rules": "{p} privately picks one emotion: relief, excitement, suspicion, boredom or surprise. Use the same line twice: The package arrived. Others guess the emotion.",
+      "success": "A correct guess within 25 seconds.",
+      "failure": "No correct guess or the emotion is named.",
+      "type": "X"
+    }
+  },
+  {
+    "id": "Improv Night:mupzv4",
+    "pack": "Improv Night",
+    "type": "X",
+    "text": "Guess the missing ingredient",
+    "min": 2,
+    "level": "Party",
+    "improv": {
+      "style": "Guessing",
+      "tier": "Scene Work",
+      "kind": "group",
+      "seconds": 25,
+      "min": 2,
+      "title": "Guess the missing ingredient",
+      "rules": "{p} secretly chooses one common food ingredient. Describe an imaginary recipe in character as a cook without naming the ingredient. Others guess.",
+      "success": "Someone identifies the chosen ingredient in time.",
+      "failure": "No correct guess or the ingredient is named.",
+      "type": "X"
+    }
+  },
+  {
+    "id": "Improv Night:ww7wov",
+    "pack": "Improv Night",
+    "type": "X",
+    "text": "The ordinary problem in disguise",
+    "min": 2,
+    "level": "Party",
+    "improv": {
+      "style": "Guessing",
+      "tier": "Unscripted",
+      "kind": "group",
+      "seconds": 30,
+      "min": 2,
+      "title": "The ordinary problem in disguise",
+      "rules": "{p} secretly chooses an everyday problem. Describe it like an epic quest without naming the original problem. Others guess.",
+      "success": "The group identifies the exact ordinary problem or a close equivalent.",
+      "failure": "No accepted guess before time ends.",
+      "type": "X"
+    }
+  },
+  {
+    "id": "Improv Night:fkjogc",
+    "pack": "Improv Night",
+    "type": "X",
+    "text": "The two careers in one",
+    "min": 2,
+    "level": "Party",
+    "improv": {
+      "style": "Guessing",
+      "tier": "Unscripted",
+      "kind": "group",
+      "seconds": 30,
+      "min": 2,
+      "title": "The two careers in one",
+      "rules": "{p} secretly picks two different everyday occupations. Portray a character who does both, giving a clue for each. Others guess both.",
+      "success": "Both occupations are identified within 30 seconds.",
+      "failure": "Fewer than two correct guesses or a name is revealed.",
+      "type": "X"
+    }
+  },
+  {
+    "id": "Improv Night:1h3sqvo",
+    "pack": "Improv Night",
+    "type": "X",
+    "text": "The silent three-step process",
+    "min": 2,
+    "level": "Party",
+    "improv": {
+      "style": "Guessing",
+      "tier": "Unscripted",
+      "kind": "group",
+      "seconds": 30,
+      "min": 2,
+      "title": "The silent three-step process",
+      "rules": "{p} chooses a familiar three-step task in their head and mimes the three steps in sequence. Others describe the task and its steps.",
+      "success": "Someone identifies the task and at least two of its steps.",
+      "failure": "No accepted task or fewer than two steps identified.",
+      "type": "X"
+    }
+  },
+  {
+    "id": "Improv Night:1tkhyfn",
+    "pack": "Improv Night",
+    "type": "X",
+    "text": "Three-word sentences",
+    "min": 2,
+    "level": "Chill",
+    "improv": {
+      "style": "Dialogue Games",
+      "tier": "Warm-Up",
+      "kind": "pair",
+      "seconds": 25,
+      "min": 2,
+      "title": "Three-word sentences",
+      "rules": "{p} and {q} plan an imaginary road trip. Alternate five dialogue lines total, each exactly three words; agree on a destination.",
+      "success": "Five valid lines and a named destination.",
+      "failure": "A line has the wrong word count or the destination is missing.",
+      "type": "X"
+    }
+  },
+  {
+    "id": "Improv Night:m7s2qg",
+    "pack": "Improv Night",
+    "type": "X",
+    "text": "Only compliments to the objects",
+    "min": 2,
+    "level": "Chill",
+    "improv": {
+      "style": "Dialogue Games",
+      "tier": "Warm-Up",
+      "kind": "pair",
+      "seconds": 30,
+      "min": 2,
+      "title": "Only compliments to the objects",
+      "rules": "{p} and {q} exchange compliments about imaginary objects at a yard sale. Alternate three lines each; every line must praise a different object.",
+      "success": "Six friendly lines about six distinct objects.",
+      "failure": "A repeat or missing line.",
+      "type": "X"
+    }
+  },
+  {
+    "id": "Improv Night:xoqupy",
+    "pack": "Improv Night",
+    "type": "X",
+    "text": "One word at a time",
+    "min": 2,
+    "level": "Chill",
+    "improv": {
+      "style": "Dialogue Games",
+      "tier": "Warm-Up",
+      "kind": "pair",
+      "seconds": 25,
+      "min": 2,
+      "title": "One word at a time",
+      "rules": "{p} and {q} alternate single words to construct one grammatically understandable sentence about a fictional pet dragon. End when the sentence is complete.",
+      "success": "One complete sentence of at least six words.",
+      "failure": "A player says multiple words at once or no sentence is completed.",
+      "type": "X"
+    }
+  },
+  {
+    "id": "Improv Night:dagdfq",
+    "pack": "Improv Night",
+    "type": "X",
+    "text": "The forbidden adjective",
+    "min": 2,
+    "level": "Party",
+    "improv": {
+      "style": "Dialogue Games",
+      "tier": "Scene Work",
+      "kind": "pair",
+      "seconds": 35,
+      "min": 2,
+      "title": "The forbidden adjective",
+      "rules": "{p} and {q} describe an imaginary haunted hotel in dialogue. Neither may use scary, spooky or haunted. Alternate three lines each.",
+      "success": "Six valid dialogue lines without any forbidden word.",
+      "failure": "A forbidden word is used or fewer than six lines are delivered.",
+      "type": "X"
+    }
+  },
+  {
+    "id": "Improv Night:aw9o7f",
+    "pack": "Improv Night",
+    "type": "X",
+    "text": "Questions-only airport scene",
+    "min": 2,
+    "level": "Party",
+    "improv": {
+      "style": "Dialogue Games",
+      "tier": "Scene Work",
+      "kind": "pair",
+      "seconds": 35,
+      "min": 2,
+      "title": "Questions-only airport scene",
+      "rules": "{p} is a traveler; {q} runs the lost luggage desk. Alternate six lines total, each a question. Establish what is lost and a likely location.",
+      "success": "Six questions and both story details.",
+      "failure": "A statement is spoken instead of a question or a detail is missing.",
+      "type": "X"
+    }
+  },
+  {
+    "id": "Improv Night:7hvnl1",
+    "pack": "Improv Night",
+    "type": "X",
+    "text": "Alphabet conversation",
+    "min": 2,
+    "level": "Party",
+    "improv": {
+      "style": "Dialogue Games",
+      "tier": "Scene Work",
+      "kind": "pair",
+      "seconds": 35,
+      "min": 2,
+      "title": "Alphabet conversation",
+      "rules": "{p} and {q} are planning a surprise party. Alternate six lines, starting successive lines with A, B, C, D, E and F.",
+      "success": "Six lines in order that make sense together.",
+      "failure": "A wrong starting letter or unfinished sequence.",
+      "type": "X"
+    }
+  },
+  {
+    "id": "Improv Night:totli7",
+    "pack": "Improv Night",
+    "type": "X",
+    "text": "Change of emotion on cue",
+    "min": 2,
+    "level": "Party",
+    "improv": {
+      "style": "Dialogue Games",
+      "tier": "Unscripted",
+      "kind": "pair",
+      "seconds": 40,
+      "min": 2,
+      "title": "Change of emotion on cue",
+      "rules": "{p} and {q} discuss a surprise phone bill. First each sounds delighted; next each sounds confused; final each sounds relieved. Alternate lines.",
+      "success": "Six lines in the stated emotional order.",
+      "failure": "A stage is skipped or fewer than six lines.",
+      "type": "X"
+    }
+  },
+  {
+    "id": "Improv Night:qoi0a4",
+    "pack": "Improv Night",
+    "type": "X",
+    "text": "Opposite meanings",
+    "min": 2,
+    "level": "Party",
+    "improv": {
+      "style": "Dialogue Games",
+      "tier": "Unscripted",
+      "kind": "pair",
+      "seconds": 40,
+      "min": 2,
+      "title": "Opposite meanings",
+      "rules": "{p} plans an imaginary parade and states three ideas one at a time. {q} responds to each with a literal opposite; both finish with one compromise.",
+      "success": "Three clear opposites and a shared compromise.",
+      "failure": "A missing opposite or no compromise.",
+      "type": "X"
+    }
+  },
+  {
+    "id": "Improv Night:prt3qh",
+    "pack": "Improv Night",
+    "type": "X",
+    "text": "Dialogue with shrinking lines",
+    "min": 2,
+    "level": "Party",
+    "improv": {
+      "style": "Dialogue Games",
+      "tier": "Unscripted",
+      "kind": "pair",
+      "seconds": 40,
+      "min": 2,
+      "title": "Dialogue with shrinking lines",
+      "rules": "{p} and {q} discuss a lost umbrella. Alternate four lines of exactly five, four, three and two words, then agree on a one-word ending.",
+      "success": "All four word counts correct and a one-word ending agreed.",
+      "failure": "A wrong count or missing ending.",
+      "type": "X"
+    }
+  },
+  {
+    "id": "Improv Night:qm6qhv",
+    "pack": "Improv Night",
+    "type": "X",
+    "text": "The literal translator",
+    "min": 2,
+    "level": "Party",
+    "improv": {
+      "style": "Dialogue Games",
+      "tier": "Unscripted",
+      "kind": "pair",
+      "seconds": 40,
+      "min": 2,
+      "title": "The literal translator",
+      "rules": "{p} speaks aloud three ordinary idioms, one at a time. {q} responds to each as if it were literally true. End with a fictional misunderstanding resolved.",
+      "success": "Three idiom-response pairs and a clear ending.",
+      "failure": "An idiom lacks a literal interpretation or there is no ending.",
+      "type": "X"
+    }
+  },
+  {
+    "id": "Improv Night:1b3wwt7",
+    "pack": "Improv Night",
+    "type": "D",
+    "text": "A slogan for a cloud",
+    "min": 2,
+    "level": "Chill",
+    "improv": {
+      "style": "Improv Duels",
+      "tier": "Warm-Up",
+      "kind": "duel",
+      "seconds": 15,
+      "min": 2,
+      "title": "A slogan for a cloud",
+      "rules": "Each named player invents a short slogan for a cloud-rental business. Take turns, up to 15 seconds each. Use Restart for the second turn if using the timer. Other players judge; if only two play, agree or tie.",
+      "success": "The group chooses the more memorable slogan.",
+      "failure": "No clear winner or either player passes: tie/no winner.",
+      "type": "D"
+    }
+  },
+  {
+    "id": "Improv Night:17xbbdc",
+    "pack": "Improv Night",
+    "type": "D",
+    "text": "A dramatic announcement about socks",
+    "min": 2,
+    "level": "Chill",
+    "improv": {
+      "style": "Improv Duels",
+      "tier": "Warm-Up",
+      "kind": "duel",
+      "seconds": 15,
+      "min": 2,
+      "title": "A dramatic announcement about socks",
+      "rules": "Each player gives a dramatic breaking-news announcement about a missing sock, including how it vanished and where it might be. Take turns; 15 seconds each. Use Restart for the second turn if using the timer. Other players judge; if only two play, agree or tie.",
+      "success": "The group chooses the more entertaining complete announcement.",
+      "failure": "No clear winner or either player passes: tie/no winner.",
+      "type": "D"
+    }
+  },
+  {
+    "id": "Improv Night:58c54n",
+    "pack": "Improv Night",
+    "type": "D",
+    "text": "An impossible instruction manual",
+    "min": 2,
+    "level": "Chill",
+    "improv": {
+      "style": "Improv Duels",
+      "tier": "Warm-Up",
+      "kind": "duel",
+      "seconds": 15,
+      "min": 2,
+      "title": "An impossible instruction manual",
+      "rules": "Each player explains how to use an imaginary self-folding map in three clear steps. Take turns, up to 15 seconds each. Use Restart for the second turn if using the timer. Other players judge; if only two play, agree or tie.",
+      "success": "The group chooses the clearer and funnier three-step instructions.",
+      "failure": "No clear winner or either player passes: tie/no winner.",
+      "type": "D"
+    }
+  },
+  {
+    "id": "Improv Night:1knq5jr",
+    "pack": "Improv Night",
+    "type": "D",
+    "text": "An absurd nature documentary",
+    "min": 2,
+    "level": "Party",
+    "improv": {
+      "style": "Improv Duels",
+      "tier": "Scene Work",
+      "kind": "duel",
+      "seconds": 20,
+      "min": 2,
+      "title": "An absurd nature documentary",
+      "rules": "Each player narrates an imaginary creature adapting to life inside a vending machine. Include its habitat and one survival behavior. Take turns; 20 seconds each. Use Restart for the second turn if using the timer. Other players judge; if only two play, agree or tie.",
+      "success": "The group chooses the more original and coherent documentary.",
+      "failure": "No clear winner or either player passes: tie/no winner.",
+      "type": "D"
+    }
+  },
+  {
+    "id": "Improv Night:uxtvf5",
+    "pack": "Improv Night",
+    "type": "D",
+    "text": "A tour guide at the bottom of the ocean",
+    "min": 2,
+    "level": "Party",
+    "improv": {
+      "style": "Improv Duels",
+      "tier": "Scene Work",
+      "kind": "duel",
+      "seconds": 20,
+      "min": 2,
+      "title": "A tour guide at the bottom of the ocean",
+      "rules": "Each player describes one fictional underwater tourist attraction, what visitors see and one rule. Take turns; up to 20 seconds each. Use Restart for the second turn if using the timer. Other players judge; if only two play, agree or tie.",
+      "success": "The group chooses the more appealing complete tour.",
+      "failure": "No clear winner or either player passes: tie/no winner.",
+      "type": "D"
+    }
+  },
+  {
+    "id": "Improv Night:1j57eb2",
+    "pack": "Improv Night",
+    "type": "D",
+    "text": "An imaginary game show pitch",
+    "min": 2,
+    "level": "Party",
+    "improv": {
+      "style": "Improv Duels",
+      "tier": "Scene Work",
+      "kind": "duel",
+      "seconds": 20,
+      "min": 2,
+      "title": "An imaginary game show pitch",
+      "rules": "Each player invents a game show title, one rule and one ridiculous prize. Take turns; up to 20 seconds each. Use Restart for the second turn if using the timer. Other players judge; if only two play, agree or tie.",
+      "success": "The group chooses the more entertaining complete concept.",
+      "failure": "No clear winner or either player passes: tie/no winner.",
+      "type": "D"
+    }
+  },
+  {
+    "id": "Improv Night:85ialm",
+    "pack": "Improv Night",
+    "type": "D",
+    "text": "An argument for an absurd law",
+    "min": 2,
+    "level": "Party",
+    "improv": {
+      "style": "Improv Duels",
+      "tier": "Unscripted",
+      "kind": "duel",
+      "seconds": 20,
+      "min": 2,
+      "title": "An argument for an absurd law",
+      "rules": "Each player defends a different harmless imaginary law: {p} requires hats for houseplants; {q} requires birthday cards for furniture. Give two reasons in 20 seconds each. Use Restart for the second turn if using the timer. Other players judge; if only two play, agree or tie.",
+      "success": "The group chooses the more persuasive or entertaining argument.",
+      "failure": "No clear winner or either player passes: tie/no winner.",
+      "type": "D"
+    }
+  },
+  {
+    "id": "Improv Night:18mkdj1",
+    "pack": "Improv Night",
+    "type": "D",
+    "text": "A character switch commercial",
+    "min": 2,
+    "level": "Party",
+    "improv": {
+      "style": "Improv Duels",
+      "tier": "Unscripted",
+      "kind": "duel",
+      "seconds": 20,
+      "min": 2,
+      "title": "A character switch commercial",
+      "rules": "Each player pitches a fictional umbrella. Start as an enthusiastic salesperson, then switch to a very cautious one. Give one benefit in each voice; 20 seconds each. Use Restart for the second turn if using the timer. Other players judge; if only two play, agree or tie.",
+      "success": "The group chooses the more convincing character switch and pitch.",
+      "failure": "No clear winner or either player passes: tie/no winner.",
+      "type": "D"
+    }
+  },
+  {
+    "id": "Improv Night:dv9lz8",
+    "pack": "Improv Night",
+    "type": "D",
+    "text": "A rescue plan for a runaway balloon",
+    "min": 2,
+    "level": "Party",
+    "improv": {
+      "style": "Improv Duels",
+      "tier": "Unscripted",
+      "kind": "duel",
+      "seconds": 20,
+      "min": 2,
+      "title": "A rescue plan for a runaway balloon",
+      "rules": "Each player describes an imaginary nonphysical way to recover a balloon, including two creative steps and a fallback. Take turns; up to 20 seconds each. Use Restart for the second turn if using the timer. Other players judge; if only two play, agree or tie.",
+      "success": "The group chooses the most inventive complete plan.",
+      "failure": "No clear winner or either player passes: tie/no winner.",
+      "type": "D"
+    }
+  },
+  {
+    "id": "Improv Night:h1xs3q",
+    "pack": "Improv Night",
+    "type": "D",
+    "text": "A fictional courtroom closing",
+    "min": 2,
+    "level": "Party",
+    "improv": {
+      "style": "Improv Duels",
+      "tier": "Unscripted",
+      "kind": "duel",
+      "seconds": 20,
+      "min": 2,
+      "title": "A fictional courtroom closing",
+      "rules": "Each player defends the same imaginary piano accused of playing itself. Offer one alibi and one piece of invented evidence. Take turns, 20 seconds each. Use Restart for the second turn if using the timer. Other players judge; if only two play, agree or tie.",
+      "success": "The group chooses the more convincing complete closing.",
+      "failure": "No clear winner or either player passes: tie/no winner.",
+      "type": "D"
+    }
+  }
+]
