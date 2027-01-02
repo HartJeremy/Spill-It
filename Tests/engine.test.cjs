@@ -82,4 +82,19 @@ test('full connection session plays all 36 without repeating, icebreaker progres
 test('conversation cards have no automatic penalty; only explicitly opted-in alternatives are recorded',()=>{
  let s=mk(cards.filter(c=>c.pack===E.icePacks[0]).slice(0,3),{mode:'points',limit:0,format:'icebreakers'});E.draw(s);E.finish(s);assert.equal(s.pendingOutcomes.length,0);E.finish(s,{affected:['b']});assert.equal(s.pendingOutcomes.length,1);assert.equal(s.pendingOutcomes[0].playerId,'b');E.resolveOutcomes(s);assert.equal(s.scores.b,-1)
 });
+test('capacity-aware conversation plan never asks for unavailable cards',()=>{
+ const deck=[...cards.filter(c=>c.depth===1).slice(0,20),...cards.filter(c=>c.depth===2).slice(0,1),...cards.filter(c=>c.depth===3).slice(0,2)];
+ const plan=E.conversationPlan(deck,18,'connection');assert.equal(plan.reduce((n,p)=>n+p.count,0),18);assert.ok(plan.find(p=>p.depth===2).count<=1);assert.ok(plan.find(p=>p.depth===3).count<=2);
+ let s=mk(deck,{limit:18,mode:'casual',format:'connection'});E.draw(s);let depths=[];while(!s.finished){depths.push(s.current.depth);E.finish(s)}assert.equal(s.played,18);assert.ok(depths.every((d,i)=>i===0||d>=depths[i-1]));
+});
+test('skipped tiers advance without backtracking',()=>{
+ const deck=cards.filter(c=>c.pack===E.connectionPack);let s=mk(deck,{limit:18,mode:'casual',format:'connection'});E.draw(s);const depths=[];while(!s.finished){depths.push(s.current.depth);E.finish(s,{skip:s.current.depth===1})}assert.equal(s.skipped,12);assert.equal(s.played,18);assert.ok(depths.every((d,i)=>i===0||d>=depths[i-1]));
+});
+test('Mixed uses one conversation then two party cards when available',()=>{
+ let deck=[...cards.filter(c=>c.depth&&c.depth<=2),...cards.filter(c=>!c.depth&&c.pack==='Warmup')];let s=mk(deck,{limit:30,mode:'casual',format:'mixed'});E.draw(s);let kinds=[];while(!s.finished){kinds.push(Boolean(s.current.depth));E.finish(s)}assert.equal(kinds.length,30);assert.ok(kinds.every((x,i)=>x===(i%3===0)));assert.equal(s.history[0].depth,1)
+});
+test('Mixed honors explicitly requested wildcard pack',()=>{
+ let s=mk([card('J','Choose next pack','Plot Twist'),...cards.filter(c=>c.pack===E.icePacks[0]).slice(0,5),...cards.filter(c=>c.pack==='Food').slice(0,5)],{limit:10,mode:'casual',format:'mixed'});s.current={...s.cards[0],p:'a',q:'b'};s.used=[s.current.id];assert.ok(E.setEffect(s,'pack',E.icePacks[0]));assert.equal(s.current.pack,E.icePacks[0])
+});
+test('revised IDs migrate uniquely to valid final catalog cards',()=>{const ids=new Set(cards.map(c=>c.id));assert.equal(Object.keys(E.revisedIds).length,132);assert.ok(Object.values(E.revisedIds).every(id=>ids.has(id)));assert.equal(new Set(Object.values(E.revisedIds)).size,132)});
 console.log(tests+' passed; '+cards.length+' playable cards.');
