@@ -1,12 +1,12 @@
 const assert=require('node:assert/strict'),vm=require('vm'),fs=require('fs'),path=require('path');
-const ctx={};vm.createContext(ctx);for(const f of ['cards.js','new-packs.js','engine.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,'..',f),'utf8'),ctx);
+const ctx={};vm.createContext(ctx);for(const f of ['cards.js','new-packs.js','improv-cards.js','engine.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,'..',f),'utf8'),ctx);
 const E=ctx.Spill,cards=vm.runInContext('Spill.catalog(P)',ctx);
 const players=[{id:'a',name:'A'},{id:'b',name:'B'},{id:'c',name:'C'}];
 const settings={limit:0,mode:'points'};
 const mk=(cards,opts=settings)=>E.start(players,cards,opts);
 function card(type,text='Test prompt',pack='Test'){return {id:type+text,type,pack,text,min:2,level:'Party'}}
 let tests=0;function test(n,f){f();tests++;console.log('PASS',n)}
-test('catalog: 32 packs, all cards have stable unique IDs and supported types',()=>{assert.equal(new Set(cards.map(c=>c.pack)).size,32);assert.equal(new Set(cards.map(c=>c.id)).size,cards.length);assert.equal(cards.length,1232);assert.ok(cards.every(c=>E.titles[c.type]&&c.text.length>=5));assert.equal(new Set(cards.map(c=>E.norm(c.text.replace(/\{[pq]\}/g,'')))).size,cards.length)});
+test('catalog: 33 packs, all cards have stable unique IDs and supported types',()=>{assert.equal(new Set(cards.map(c=>c.pack)).size,33);assert.equal(new Set(cards.map(c=>c.id)).size,cards.length);assert.equal(cards.length,1292);assert.ok(cards.every(c=>E.titles[c.type]&&c.text.length>=5));assert.equal(new Set(cards.map(c=>E.norm(c.text.replace(/\{[pq]\}/g,'')))).size,cards.length)});
 test('geographic expansion has three 40-card packs and no retired regional pack',()=>{
 for(const pack of ['Around the USA','Around the World','Travel & Adventure'])assert.equal(cards.filter(c=>c.pack===pack).length,40);
 assert.ok(!cards.some(c=>c.pack==='New England'));
@@ -97,5 +97,105 @@ test('Mixed honors explicitly requested wildcard pack',()=>{
  let s=mk([card('J','Choose next pack','Plot Twist'),...cards.filter(c=>c.pack===E.icePacks[0]).slice(0,5),...cards.filter(c=>c.pack==='Food').slice(0,5)],{limit:10,mode:'casual',format:'mixed'});s.current={...s.cards[0],p:'a',q:'b'};s.used=[s.current.id];assert.ok(E.setEffect(s,'pack',E.icePacks[0]));assert.equal(s.current.pack,E.icePacks[0])
 });
 test('all historical IDs resolve directly to valid final catalog cards',()=>{const ids=new Set(cards.map(c=>c.id));assert.equal(Object.keys(E.revisedIds).length,365);assert.ok(Object.entries(E.revisedIds).every(([old,id])=>old!==id&&ids.has(id)&&!E.revisedIds[id]));const previous=JSON.parse(fs.readFileSync(path.join(__dirname,'../audit/catalog-before.json')));for(let i=0;i<previous.length;i++){const old=previous[i];if(old.id!==cards[i].id)assert.equal(E.revisedIds[old.id],cards[i].id)}}); 
-test('editorial update preserves all 996 other cards, five conversation pack sizes, and phase order',()=>{const before=JSON.parse(fs.readFileSync(path.join(__dirname,'../audit/catalog-before.json')));assert.equal(JSON.stringify(cards.slice(0,996)),JSON.stringify(before.slice(0,996)));assert.equal(cards.slice(996).length,236);for(let i=996;i<cards.length;i++){assert.equal(cards[i].pack,before[i].pack);assert.equal(cards[i].depth,before[i].depth);assert.equal(cards[i].type,'E');assert.ok(cards[i].text.length<=160)}});
+test('editorial update preserves all 996 other cards, five conversation pack sizes, and phase order',()=>{const before=JSON.parse(fs.readFileSync(path.join(__dirname,'../audit/catalog-before.json')));assert.equal(JSON.stringify(cards.slice(0,996).map(({min,...c})=>c)),JSON.stringify(before.slice(0,996).map(({min,...c})=>c)));assert.equal(cards.slice(996,1232).length,236);for(let i=996;i<1232;i++){assert.equal(cards[i].pack,before[i].pack);assert.equal(cards[i].depth,before[i].depth);assert.equal(cards[i].type,'E');assert.ok(cards[i].text.length<=160)}});
+test('Improv Night adds 60 original cards without modifying any v2.6.6 catalog row',()=>{
+ const base=JSON.parse(fs.readFileSync(path.join(__dirname,'../audit/catalog-after.json')));
+ assert.equal(JSON.stringify(cards.slice(0,1232).map(({min,...c})=>c)),JSON.stringify(base.map(({min,...c})=>c)));
+ const improv=cards.filter(c=>c.pack==='Improv Night');
+ assert.equal(improv.length,60);
+ for(const tier of ['Warm-Up','Scene Work','Unscripted'])assert.equal(improv.filter(c=>c.improv.tier===tier).length,20);
+ for(const style of ['Character','Duo Scenes','Yes, And','Guessing','Dialogue Games','Improv Duels'])assert.equal(improv.filter(c=>c.improv.style===style).length,10);
+ assert.ok(improv.every(c=>c.improv.rules&&c.improv.success&&c.improv.failure&&c.type===(c.improv.kind==='duel'?'D':'X')&&c.min>=2));
+ assert.equal(new Set(improv.map(c=>E.norm(c.improv.rules))).size,60);
+});
+test('Improv solo format opens with two warmups, separates styles, and exhausts only eligible cards',()=>{
+ const improv=cards.filter(c=>c.improv),s=E.start(players.slice(0,2),improv,{limit:0,mode:'casual',format:'improv'});
+ assert.equal(s.cards.length,60);assert.ok(s.cards.every(c=>c.min===2));
+ E.draw(s,()=>0.37);assert.equal(s.current.improv.tier,'Warm-Up');const first=s.current.improv.style;
+ E.finish(s);assert.equal(s.current.improv.tier,'Warm-Up');assert.notEqual(s.current.improv.style,first);
+ while(!s.finished)E.finish(s);assert.equal(s.played,60);assert.equal(new Set(s.used).size,60);
+ const hard=improv.filter(c=>c.improv.tier==='Unscripted'),hardSession=E.start(players,hard,{limit:0,format:'improv',mode:'points'});
+ E.draw(hardSession);assert.equal(hardSession.current.improv.tier,'Unscripted');
+});
+test('Improv outcomes are neutral for group/pair, scoped for solo, and fair for duels in every mode',()=>{
+ const i=cards.filter(c=>c.improv);
+ for(const mode of Object.keys(E.modes))for(const kind of ['personal','pair','group','duel']){
+  const c=i.find(c=>c.improv.kind===kind),s=E.start(players,[c],{mode,flow:'quick',limit:0});
+  E.draw(s,()=>0.4);
+  const p=s.current.p,q=s.current.q,other=s.order.find(id=>id!==p&&id!==q);
+  if(kind==='personal'){
+    E.finish(s,{winners:[p,other],failed:[q]});assert.equal(s.scores[p],mode==='casual'?0:1);assert.equal(s.scores[other],0);assert.equal(s.pendingOutcomes.length,0);
+  }else if(kind==='duel'){
+    E.finish(s,{winners:[p,other]});assert.equal(s.scores[p],mode==='casual'?0:1);assert.equal(s.pendingOutcomes.length,mode==='casual'?0:1);if(mode!=='casual')assert.equal(s.pendingOutcomes[0].playerId,q);
+  }else{
+    E.finish(s,{winners:[p,q],failed:[p],challengeResult:'not-completed'});assert.ok(Object.values(s.scores).every(v=>v===0));assert.equal(s.pendingOutcomes.length,0);assert.equal(s.history[0].challengeResult,'not-completed');
+  }
+ }
+});
+test('All 60 revised improv cards preserve their v2.6.7 IDs and are eligible for two players',()=>{
+ const baseline=JSON.parse(fs.readFileSync(path.join(__dirname,'../audit/improv-baseline.json')));
+ const current=cards.filter(c=>c.improv);
+ assert.deepEqual(Array.from(current,c=>c.id),baseline.map(c=>c.id));
+ assert.ok(current.every(c=>c.min===2&&c.improv.min===2));
+ assert.ok(current.filter(c=>c.improv.style==='Yes, And').every(c=>c.improv.seconds===0));
+});
+test('Full-deck improv play for 2, 3, 4, 6 and 8 players: no repeated cards, balanced co-performer selection and non-repeating styles while alternatives exist',()=>{
+ for(const n of [2,3,4,6,8]){
+  const group=Array.from({length:n},(_,i)=>({id:'g'+i,name:'Player '+(i+1)}));
+  const s=E.start(group,cards.filter(c=>c.improv),{format:'improv',mode:'casual',limit:0});
+  E.draw(s);
+  let priorStyle;
+  while(!s.finished){
+   const c=s.current;assert.ok(c&&c.improv&&c.min===2);
+   assert.equal(c.p,group[s.played%n].id);assert.notEqual(c.p,c.q);assert.ok(group.some(p=>p.id===c.p)&&group.some(p=>p.id===c.q));
+   let alternatives=s.cards.filter(x=>!s.used.includes(x.id)&&x.improv.style!==priorStyle);
+   if(s.played<2)alternatives=alternatives.filter(x=>x.improv.tier==='Warm-Up');
+   if(alternatives.length&&priorStyle)assert.notEqual(c.improv.style,priorStyle);
+   if(['pair','duel'].includes(c.improv.kind)){
+    const appearance=id=>s.history.filter(h=>!h.skipped&&(h.improvLead===id||h.improvPartner===id)).length;
+    const minimum=Math.min(...s.order.filter(id=>id!==c.p).map(appearance));assert.equal(appearance(c.q),minimum);
+   }
+   priorStyle=c.improv.style;E.finish(s);
+  }
+  assert.equal(s.played,60);assert.equal(new Set(s.used).size,60);
+ }
+});
+test('All 1292 built-in cards have reviewed minima; 1241 pair cards and 51 group-only cards',()=>{
+ assert.equal(cards.length,1292);
+ const counts=Object.fromEntries([2,3,4,6,8,12].map(n=>[n,cards.filter(c=>E.playerEligible(c,n)).length]));
+ assert.deepEqual(counts,{2:1241,3:1292,4:1292,6:1292,8:1292,12:1292});
+ assert.ok(cards.every(c=>c.min===E.requiredPlayers(c)&&[2,3].includes(c.min)));
+ assert.equal(cards.filter(c=>c.type==='B'&&c.min===3).length,40);
+ assert.equal(cards.filter(c=>c.type==='I'&&c.min===3).length,6);
+ assert.equal(cards.filter(c=>c.type==='H'&&c.min===2).length,8);
+ assert.equal(cards.filter(c=>c.type==='Y'&&c.min===2).length,5);
+ assert.equal(cards.filter(c=>c.type==='J'&&c.min===3).length,2);
+});
+test('Every built-in card is engine-started/drawn or automatically rejected at 2, 3 and 8 players',()=>{
+ let checked=0;
+ for(const n of [2,3,8]){
+  const g=Array.from({length:n},(_,i)=>({id:'u'+i,name:'User '+i}));
+  for(const c of cards){
+   if(c.min>n){assert.throws(()=>E.start(g,[c],{limit:1,mode:'casual'}));checked++;continue}
+   const s=E.start(g,[c],{limit:1,mode:'casual'});E.draw(s);
+   assert.equal(s.current.id,c.id);assert.notEqual(s.current.p,s.current.q);
+   assert.ok(!/\{[pq]\}|undefined/.test(s.current.text));E.finish(s);assert.equal(s.played,1);assert.ok(s.finished);checked++;
+  }
+ }
+ assert.equal(checked,3876);
+});
+test('Old saved decks, wildcards, pack choices and stale current cards cannot bypass player count',()=>{
+ const pair=players.slice(0,2),forbidden=cards.find(c=>c.id==='Plot Twist:eljb5d'),wild=cards.find(c=>c.id==='Plot Twist:5pwyp8'),blank=cards.find(c=>c.type==='B'),warm=cards.find(c=>c.pack==='Warmup'&&c.type==='T');
+ const s=E.start(pair,[wild,warm,forbidden,blank],{limit:0,mode:'points'});
+ assert.equal(s.cards.length,2);
+ // Inject an old saved deck carrying pre-audit minima.
+ s.cards.push({...forbidden,min:2},{...blank,min:2});s.current={...wild,p:'a',q:'b'};s.used=[wild.id];s.passes.a=1;
+ assert.ok(!E.availableCards(s).some(c=>[forbidden.id,blank.id].includes(c.id)));
+ assert.equal(E.setEffect(s,'pack',blank.pack),false);assert.equal(E.useWildcard(s,blank.pack),false);assert.equal(s.passes.a,1);
+ assert.equal(E.setEffect(s,'pack',warm.pack),true);assert.equal(s.current.id,warm.id);
+ E.finish(s);assert.ok(s.finished);assert.equal(s.played,2);
+ const old=E.start(pair,[warm],{limit:0,mode:'points'});old.cards.push({...forbidden,min:2});old.current={...forbidden,min:2,p:'a',q:'b'};old.used=[forbidden.id];
+ E.finish(old,{winners:['a'],failed:['b']});assert.equal(old.played,0);assert.equal(old.current.id,warm.id);assert.equal(old.pendingOutcomes.length,0);assert.equal(old.scores.a,0);
+ E.finish(old);assert.ok(old.finished);
+});
 console.log(tests+' passed; '+cards.length+' playable cards.');
