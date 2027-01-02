@@ -70,3 +70,94 @@ input,textarea,select{font-size:16px}
 .final-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.final-stat{border:1px solid var(--line);border-radius:12px;padding:12px 3px;display:flex;flex-direction:column;align-items:center;gap:3px}.final-stat strong{font-size:1.65rem;line-height:1.1}.final-stat p{font-size:.77rem}.final-leader{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:15px;display:flex;flex-direction:column;gap:5px}.final-leader h2{font-size:1.5rem;overflow-wrap:anywhere}.screen-summary .finish{padding:4px 0}.screen-summary .score{text-align:left;gap:12px}.screen-summary .score span{overflow-wrap:anywhere}
 @media(min-width:390px){.game-toolbar{gap:10px}.session-control{padding:8px 10px}}
 .conversation-plan{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);display:flex;flex-direction:column;gap:7px}.phase-tag{font-size:.79rem;font-weight:700;color:var(--ink);background:var(--bg);border:1px solid var(--line);padding:6px 9px;border-radius:999px}.scope-label{max-width:56%;text-align:right}
+
+/* v2.6.4 — phone-first setup and prompt-led game screen. */
+:root{color-scheme:light dark;--surface-raised:#f1ebfa;--format-active:#eee4fb;--format-border:#8661bd;--action-bottom:max(12px,env(safe-area-inset-bottom,0px))}
+@media(prefers-color-scheme:dark){:root{--bg:#191326;--surface:#251c33;--surface-raised:#30243f;--line:#4c3b61;--format-active:#362746;--format-border:#ffd23f;--muted:#c2b5d2}}
+main{max-width:600px;gap:10px;padding-block-end:max(18px,env(safe-area-inset-bottom,0px))}
+.setup-header{padding-block:2px 8px}
+.setup-section{display:flex;flex-direction:column;gap:8px}
+.setup-section>h2{padding:2px 0;font-size:1.03rem}
+.players-panel{gap:8px}
+.player-entry{flex-wrap:nowrap}
+.player-chip{max-width:100%;overflow-wrap:anywhere;white-space:normal;text-align:left}
+.players-panel>.error:empty{display:none}
+.format-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+.format-card{width:100%;text-align:left;display:flex;align-items:center;gap:11px;padding:10px 13px;background:var(--surface);border:1.5px solid var(--line);border-radius:15px;min-height:60px;box-shadow:none}
+.format-card.active{background:var(--format-active);border-color:var(--format-border);box-shadow:inset 0 0 0 1px var(--format-border)}
+.format-symbol{font-size:1.5rem;width:30px;flex-shrink:0;text-align:center;font-weight:500;line-height:1.15;color:var(--format-border)}
+.format-copy{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}
+.format-copy strong{font-size:1rem;font-weight:800;line-height:1.2}
+.format-description{font-size:.8rem;color:var(--muted);font-weight:500;line-height:1.25}
+.format-check{color:var(--format-border);font-size:1.1rem;font-weight:900}
+.setup-settings{gap:7px}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
+.setting-row label{font-size:.85rem;flex:0 1 43%;overflow-wrap:anywhere;line-height:1.3}
+.setting-row select{min-width:0;flex:1 1 55%;max-width:65%;min-height:44px;padding:8px 9px;background:var(--bg);font-size:16px}
+.customize-summary{display:flex;flex-direction:column;gap:4px}
+.customize-toggle{background:var(--surface);font-size:.95rem}
+.customize-summary>.tiny{padding:0 4px}
+.unavailable-pack{border-style:dashed}
+.setup-action{gap:5px}
+.setup-action .primary{min-height:53px}
+.setup-action>.error,.setup-action>.tiny{font-size:.78rem;line-height:1.3}
+.screen-setup{padding-bottom:120px}
+.game-toolbar{gap:4px;flex-wrap:nowrap;padding:4px 0 6px;min-height:48px}
+.logo-small{font-size:1.2rem}
+.session-tools{gap:3px;flex-wrap:nowrap}
+.session-control,.menu-control{padding:6px 8px;min-height:44px;font-size:.75rem}
+.menu-control{min-width:44px;font-size:1.25rem}
+.progress-label{gap:6px}
+.progress-label .muted{font-size:.82rem}
+.progress-label .turn-name{font-size:.8rem;text-align:right;max-width:66%}
+.gamecard{border:0;box-shadow:none;min-height:200px;padding:19px;gap:13px;border-radius:25px;color:#24153e;background:#ffd23f}
+.gamecard.tone-party{background:#ffd23f;color:#24153e}
+.gamecard.tone-casual{background:#24695f;color:#fff}
+.gamecard.tone-personal{background:#355b8f;color:#fff}
+.gamecard.tone-deep{background:#62468d;color:#fff}
+.gamecard.tone-unfiltered{background:#97374b;color:#fff}
+.gamecard.tone-connection{background:#78445f;color:#fff}
+.gamecard .tag{background:#24153e;color:white;font-size:.74rem;max-width:calc(100% - 52px);line-height:1.25;overflow-wrap:anywhere}
+.gamecard:not(.tone-party) .tag{background:#0003}
+.gamecard .favorite-button{width:44px;padding:4px;background:transparent;color:inherit;border:1px solid currentColor;font-size:1.4rem;font-weight:600;flex-shrink:0}
+.gamecard .mechanic-title{font-size:1rem;font-weight:750;line-height:1.2;opacity:.88}
+.gamecard .prompt{font-size:clamp(1.5rem,5.8vw,2rem);font-weight:800;line-height:1.25;letter-spacing:-.025em;overflow-wrap:anywhere}
+.gamecard .prompt:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:4px}
+.gamecard .card-scope{display:flex;align-items:center;gap:7px;margin-top:auto}
+.gamecard .scope-label{color:inherit;text-align:left;max-width:100%;font-size:.85rem;opacity:.93}
+.gamecard .outcome-preview{border-color:#23144740;padding-top:6px;gap:2px}
+.gamecard .outcome-line{font-size:.78rem;line-height:1.3;font-weight:650}
+.gamecard.conversation-card{min-height:clamp(240px,40dvh,360px);justify-content:space-between;gap:14px;padding:21px}
+.conversation-card .prompt{font-size:clamp(1.65rem,6.3vw,2.3rem);font-weight:750;line-height:1.23}
+.conversation-card .card-scope{margin-top:0}
+.screen-game .action-dock{border-top:0;background:var(--bg);padding:9px 0 var(--action-bottom);gap:3px;box-shadow:0 -8px 13px -10px #0003}
+.action-dock .primary{min-height:55px}
+.action-dock .compact-link{min-height:44px;font-size:.83rem}
+.game-footer{gap:6px;min-height:44px}
+.game-footer button{min-height:44px;font-size:.86rem}
+.quick-actions{gap:7px}
+.quick-actions .choice{min-height:50px;display:flex;align-items:center;justify-content:center;text-align:center}
+.quick-actions .muted{padding:1px 3px;font-size:.87rem}
+.quick-actions>.ghost.chip{border-color:var(--line);border-radius:12px;width:auto;align-self:center;padding:8px 14px}
+.quick-round-actions{display:flex;flex-direction:column;gap:7px;margin-top:auto}
+.screen-game>.game-footer{margin-top:auto}
+.compact-link{min-height:44px;padding:7px 10px;font-size:.83rem}
+.active-rules .compact-link,.mission-strip .compact-link{align-self:flex-start}
+.rule-summary{padding:6px 9px}
+.rule-summary .rule-text{font-size:.8rem}
+.mission-strip{display:flex;flex-direction:column;gap:4px}
+.mission-strip .row{padding:0 4px}
+.quick-result{font-size:.8rem;padding:5px 9px}
+.quick-result .result-line{font-size:.81rem}
+.score span,.scope-label,.private-prompt,.result-line{overflow-wrap:anywhere}
+.handoff-screen{min-height:min(420px,58dvh);justify-content:center}
+.screen-game .private-prompt .tag{align-self:flex-start}
+@media(max-width:360px){main{padding-left:12px;padding-right:12px}.setup-header .wordmark{font-size:2.5rem}.format-card{padding:9px 10px;gap:8px}.gamecard,.gamecard.conversation-card{padding:16px}.game-toolbar .session-control{padding:6px 6px;font-size:.73rem}.game-toolbar .logo-small{font-size:1.03rem}.game-toolbar .menu-control{min-width:44px;padding:4px}.setting-row{gap:6px}.setting-row select{max-width:65%}}
+@media(max-height:590px){.gamecard.conversation-card{min-height:190px}.screen-game .game-toolbar,.screen-game .action-dock{position:static}.handoff-screen{min-height:280px}}
+@media(min-width:500px){.format-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.format-card:last-child{grid-column:1/-1}}
+@media(max-width:640px){.screen-setup:has(input:focus) .setup-action{position:static;transform:none;width:auto}.screen-setup:has(input:focus){padding-bottom:20px}}
+/* Complex rounds also keep their controls toward the thumb area without
+   trapping large lists or keyboards in a fixed-height container. */
+.screen-game>.mechanic-panel{margin-top:auto}
+.screen-game>.mechanic-panel+.game-footer{margin-top:0}
+@media(max-height:590px){.screen-game .game-toolbar{position:sticky}}

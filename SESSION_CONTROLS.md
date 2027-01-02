@@ -1,4 +1,4 @@
-# Spill It v2.6.3 — session controls
+# Spill It v2.6.4 — session controls
 
 ## Playing
 The sticky header contains Pause game, End game, and the release version.
@@ -28,5 +28,5 @@ view and retains the option to undo the final card. Ending early does not reopen
 the game. There is no new server, account or cloud synchronization.
 
 ## Version
-The visible release label is v2.6.3; the service worker cache is also versioned.
+The visible release label is v2.6.4; the service worker cache is also versioned.
 The session controls work with the expanded catalog of 1,232 cards across 32 packs. All 22 mechanics are unchanged.
