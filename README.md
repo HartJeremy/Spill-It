@@ -1,4 +1,4 @@
-# Spill It 2.6.5
+# Spill It 2.6.8
 
 A local, single-device party game for adults. No server or account required.
 Unzip the archive and open index.html to play. For installation as a PWA and
@@ -12,6 +12,14 @@ with access to the device or browser developer tools.
 
 ## What's new
 
+- Version 2.6.8 (player-count audit): all 1,292 existing cards across 33 packs reviewed; 1,241 support two players and 51 require three or more. Eligibility is enforced by setup and the engine, including favorites, wildcards, and saved sessions. Pair-friendly prediction, voting, judging, storytelling and secret mission flows; no additional mandatory taps. See PLAYER_COUNT_REVIEW_2.6.8.md and audit/player-count-review-v2.6.8.csv.
+
+- Version 2.6.7.1 (Improv playtest revision): all 60 improv rules reviewed, all 60 playable with two or more people, 30 titles changed, stable cards retained, less repeated gameplay, fairer partner selection, explicit roles and bounded group turns. See IMPROV_REVIEW_2.6.7.1.md. All 1,232 original cards and v2.6.6 improvements preserved.
+
+- Version 2.6.7 (Improv Night): 60 original improv games, six styles and three difficulty bands. Play the pack directly from the home screen or add it to Party/Mixed. Quick one-tap outcomes, optional task-specific timers, a one-tap duel restart, and a neutral default for collaborative play. Includes all v2.6.6 improvements; no intermediate install needed. See IMPROV_NIGHT_2.6.7.md.
+
+- Version 2.6.6 (challenge clarity): 386 action/challenge cards have card-specific rules, observable success and failure conditions, and mode-aware outcomes. Shared challenges have neutral one-tap success/not-completed results; optional time aids are specific to the task. 50 ambiguous prompts are clarified through a stable-ID overlay. Secret mission criteria are revealed only on hold. All 1,232 cards, 32 packs and 22 mechanics remain. See CHALLENGE_REVIEW_2.6.6.md and audit/challenge-review-v2.6.6.csv.
+
 - Version 2.6.5 (gameplay clarity): all 22 mechanics now use an on-card who / what / next guide, explicit action and judging labels, contextual private entry, and clear consequence and pass language. No new mandatory interaction steps. Cards, packs, mechanics, and engine unchanged. See GAMEPLAY_GUIDES_2.6.5.md.
 
 - Version 2.6.4 (phone-first UI/UX): simpler setup, remembered per-format preferences, conversation-first cards, compact rules and missions, consistent quick-play controls, deferred optional alternatives, and spoken timer expiry confirmation. All 1,232 cards, 32 packs and 22 mechanics are retained. See UX_REVIEW_2.6.4.md.
@@ -20,7 +28,7 @@ with access to the device or browser developer tools.
 
 - Version 2.6.2 (audited release): 132 prompt rewrites, 1,232 cards retained, format-specific pack selection, capacity-aware conversation phases, clear depth labels, and a predictable Mixed cadence. See RELEASE_AUDIT.md and audit/v2.6.2/card-changes.csv.
 
-- 32 packs, 1,232 distinct catalog prompts, 22 mechanic types, 50 fill-blank responses.
+- 33 packs, 1,292 distinct catalog prompts, 22 mechanic types, 50 fill-blank responses.
 - Version 2.6.1 includes 200 original icebreakers and 36 Closer Connections prompts. Choose Party, Icebreakers, Deep Dive, Closer Connections or Mixed. Conversation formats advance gradually and allow a maximum depth; Closer Connections defaults to 18 questions (six per phase), or 36 for the full deck. See CONVERSATION_PACKS.md.
 - Version 2.6.0 adds an always-visible Pause game / End game toolbar, persistent pause with frozen timers, private handoff protection, a confirmed end action, and final results for early and natural endings. The release number appears on setup, play, pause, and results. See SESSION_CONTROLS.md.
 - Version 2.5 makes Quick play the default: talk aloud, tap once to record most results, and move to the next card. Consequences and rewards appear as a compact summary on the following card. Choose Change to revise or decline the last consequence. Tracked play preserves detailed input and confirmation screens. The catalog remains unchanged. See QUICK_PLAY.md.

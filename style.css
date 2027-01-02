@@ -175,3 +175,15 @@ main{max-width:600px;gap:10px;padding-block-end:max(18px,env(safe-area-inset-bot
 .quick-actions>h2,.mechanic-panel>h2{font-size:1rem;line-height:1.3}
 .quick-actions .primary,.action-dock .primary{white-space:normal;overflow-wrap:anywhere}
 @media(max-width:360px){.gamecard .guide-action{font-size:.9rem}.gamecard .guide-next{font-size:.79rem}.gamecard.conversation-card .prompt{font-size:1.5rem}.gamecard{gap:9px}}
+
+/* Card-specific rules and outcomes; one compact reading block. */
+.gamecard .challenge-guide{gap:7px}
+.gamecard .challenge-result{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 5px;line-height:1.35;font-size:.88rem}
+.gamecard .challenge-label{font-weight:850}
+.gamecard .challenge-value{display:inline;font-size:inherit;line-height:inherit;margin:0}
+.secret-text.revealed{white-space:pre-line;text-align:left;display:block;line-height:1.45;font-size:1rem}
+
+/* Improv Night: warm amber on deep plum, distinct from the standard yellow card. */
+.gamecard.tone-improv{background:#583b75;color:#fff3d6}
+.gamecard.tone-improv .tag{background:#2f1d49;color:#fff3d6}
+.gamecard.tone-improv .favorite-button{color:inherit;border-color:currentColor}
