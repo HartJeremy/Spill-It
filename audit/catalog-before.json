@@ -544,10 +544,10 @@
     "level": "Chill"
   },
   {
-    "id": "Warmup:1lo3u2r",
+    "id": "Warmup:quu4sd",
     "pack": "Warmup",
     "type": "E",
-    "text": "Everyone takes a water break.",
+    "text": "Everyone invent a two-word nickname for the current gathering.",
     "min": 2,
     "level": "Chill"
   },
@@ -1256,10 +1256,10 @@
     "level": "Spicy"
   },
   {
-    "id": "Spicy:3jje4m",
+    "id": "Spicy:13v0aio",
     "pack": "Spicy",
     "type": "T",
-    "text": "{p}, what is the funniest compliment you have ever been given?",
+    "text": "{p}, what unconventional quality makes a person instantly more attractive to you?",
     "min": 2,
     "level": "Spicy"
   },
@@ -1322,10 +1322,10 @@
     "level": "Party"
   },
   {
-    "id": "Chaos:s9cgui",
+    "id": "Chaos:pqkbj1",
     "pack": "Chaos",
     "type": "C",
-    "text": "weird things to collect",
+    "text": "objects you would never want to discover in a lost-and-found bin",
     "min": 2,
     "level": "Party"
   },
@@ -1450,10 +1450,10 @@
     "level": "Party"
   },
   {
-    "id": "Chaos:dhxn87",
+    "id": "Chaos:9tjzey",
     "pack": "Chaos",
     "type": "C",
-    "text": "rejected ice cream flavors",
+    "text": "ridiculous rules for a hotel swimming pool",
     "min": 2,
     "level": "Party"
   },
@@ -1531,10 +1531,10 @@
     "scope": "everyone"
   },
   {
-    "id": "Chaos:1p591au",
+    "id": "Chaos:uqhar5",
     "pack": "Chaos",
     "type": "R",
-    "text": "{p}: Begin each spoken answer with “Ahoy”.",
+    "text": "{p}: End each spoken answer with a playful drumroll sound.",
     "min": 2,
     "level": "Party",
     "scope": "player"
@@ -1727,10 +1727,10 @@
     "level": "Party"
   },
   {
-    "id": "Random:azi4is",
+    "id": "Random:bobk1p",
     "pack": "Random",
     "type": "X",
-    "text": "{p}, do a dramatic weather report about this room.",
+    "text": "{p}, announce a delayed fictional train as if you were a station announcer.",
     "min": 2,
     "level": "Party"
   },
@@ -2151,10 +2151,10 @@
     "level": "Chill"
   },
   {
-    "id": "Fill the Blank:14t9az9",
+    "id": "Fill the Blank:7wmsrd",
     "pack": "Fill the Blank",
     "type": "B",
-    "text": "My superpower is useless: ___.",
+    "text": "The superhero got stuck because ___.",
     "min": 3,
     "level": "Chill"
   },
@@ -3191,10 +3191,10 @@
     "level": "Chill"
   },
   {
-    "id": "70s:fbtyc1",
+    "id": "70s:19cw8wm",
     "pack": "70s",
     "type": "E",
-    "text": "Choose one retro object from the 1970s to put in a time capsule for the future.",
+    "text": "Describe a 1970s invention to a future archaeologist without naming it.",
     "min": 2,
     "level": "Chill"
   },
@@ -3375,10 +3375,10 @@
     "level": "Party"
   },
   {
-    "id": "80s:zqhcty",
+    "id": "80s:3j4thu",
     "pack": "80s",
     "type": "V",
-    "text": "do aerobics in leg warmers",
+    "text": "organize a mall-wide scavenger hunt with a boombox",
     "min": 2,
     "level": "Party"
   },
@@ -4071,10 +4071,10 @@
     "level": "Party"
   },
   {
-    "id": "2000s:1pt08uj",
+    "id": "2000s:14mpnfo",
     "pack": "2000s",
     "type": "V",
-    "text": "build a fan website dedicated to an obscure TV character",
+    "text": "watch every DVD bonus feature before the movie",
     "min": 2,
     "level": "Party"
   },
@@ -4087,10 +4087,10 @@
     "level": "Party"
   },
   {
-    "id": "2000s:j8nmnr",
+    "id": "2000s:1k6v510",
     "pack": "2000s",
     "type": "V",
-    "text": "have a flip phone meltdown",
+    "text": "turn an internet café into a business meeting",
     "min": 2,
     "level": "Party"
   },
@@ -4303,10 +4303,10 @@
     "level": "Chill"
   },
   {
-    "id": "Food:z0qxn6",
+    "id": "Food:1ygpw30",
     "pack": "Food",
     "type": "C",
-    "text": "things on a breakfast menu",
+    "text": "ingredients that can be used in salad dressings",
     "min": 2,
     "level": "Chill"
   },
@@ -4679,10 +4679,10 @@
     "level": "Party"
   },
   {
-    "id": "Movies & TV:g7fma7",
+    "id": "Movies & TV:1ljrnw5",
     "pack": "Movies & TV",
     "type": "V",
-    "text": "quote movies nobody knows",
+    "text": "spot an anachronism in a period drama",
     "min": 2,
     "level": "Party"
   },
@@ -5503,10 +5503,10 @@
     "level": "Chill"
   },
   {
-    "id": "Story Time:19nbyfu",
+    "id": "Story Time:1o5b3h9",
     "pack": "Story Time",
     "type": "S",
-    "text": "What's the best thing you found by accident?",
+    "text": "Tell us about a time a small act of curiosity led you somewhere completely unexpected.",
     "min": 2,
     "level": "Chill"
   },
@@ -6653,10 +6653,10 @@
     "level": "Chill"
   },
   {
-    "id": "Adulting:39yw75",
+    "id": "Adulting:1y9a9n4",
     "pack": "Adulting",
     "type": "T",
-    "text": "What grown-up responsibility would you trade for one month of somebody else's responsibility?",
+    "text": "What adult errand would benefit most from a drive-through window?",
     "min": 2,
     "level": "Chill"
   },
@@ -8151,10 +8151,10 @@
     "depth": 1
   },
   {
-    "id": "Icebreakers · Casual:uzti3i",
+    "id": "Icebreakers · Casual:k5ovid",
     "pack": "Icebreakers · Casual",
     "type": "E",
-    "text": "What kind of souvenir actually means something to you?",
+    "text": "Which kind of souvenir tells the best story about how it was found?",
     "min": 2,
     "level": "Chill",
     "depth": 1
@@ -8187,10 +8187,10 @@
     "depth": 1
   },
   {
-    "id": "Icebreakers · Casual:26ebkq",
+    "id": "Icebreakers · Casual:1yicdhp",
     "pack": "Icebreakers · Casual",
     "type": "E",
-    "text": "What harmless thing makes you feel like a kid again?",
+    "text": "Invent a new playground game that could be played sitting down.",
     "min": 2,
     "level": "Chill",
     "depth": 1
@@ -8214,10 +8214,10 @@
     "depth": 1
   },
   {
-    "id": "Icebreakers · Casual:11lo3yo",
+    "id": "Icebreakers · Casual:de6gh9",
     "pack": "Icebreakers · Casual",
     "type": "E",
-    "text": "What is something you learned simply by watching someone else?",
+    "text": "Which unnoticed job would you find fascinating to shadow for an hour?",
     "min": 2,
     "level": "Chill",
     "depth": 1
@@ -8232,10 +8232,10 @@
     "depth": 1
   },
   {
-    "id": "Icebreakers · Casual:195t3r0",
+    "id": "Icebreakers · Casual:14qr0tn",
     "pack": "Icebreakers · Casual",
     "type": "E",
-    "text": "What is the first thing you notice about a new room?",
+    "text": "Look around: which object here would make the strangest museum exhibit?",
     "min": 2,
     "level": "Chill",
     "depth": 1
@@ -8322,10 +8322,10 @@
     "depth": 1
   },
   {
-    "id": "Icebreakers · Casual:12c5yak",
+    "id": "Icebreakers · Casual:1stpmah",
     "pack": "Icebreakers · Casual",
     "type": "E",
-    "text": "What is a small skill you would enjoy demonstrating to this group?",
+    "text": "If you could make one household gadget transparent, which one would you choose?",
     "min": 2,
     "level": "Chill",
     "depth": 1
@@ -8340,19 +8340,19 @@
     "depth": 1
   },
   {
-    "id": "Icebreakers · Casual:1x1i2dc",
+    "id": "Icebreakers · Casual:fav1m3",
     "pack": "Icebreakers · Casual",
     "type": "E",
-    "text": "What is a favorite detail about where you grew up?",
+    "text": "Describe a landmark from your childhood neighborhood without naming it.",
     "min": 2,
     "level": "Chill",
     "depth": 1
   },
   {
-    "id": "Icebreakers · Casual:10ul52i",
+    "id": "Icebreakers · Casual:1k9qbis",
     "pack": "Icebreakers · Casual",
     "type": "E",
-    "text": "What would you include in a one-hour tour of your hometown?",
+    "text": "Which local business would you miss if it vanished tomorrow?",
     "min": 2,
     "level": "Chill",
     "depth": 1
@@ -8385,19 +8385,19 @@
     "depth": 1
   },
   {
-    "id": "Icebreakers · Casual:10j8rhx",
+    "id": "Icebreakers · Casual:1qpcbwe",
     "pack": "Icebreakers · Casual",
     "type": "E",
-    "text": "What is a quirky tradition you would start with a group of friends?",
+    "text": "Invent a five-minute activity that a group could do at the start of a reunion.",
     "min": 2,
     "level": "Chill",
     "depth": 1
   },
   {
-    "id": "Icebreakers · Casual:cakgka",
+    "id": "Icebreakers · Casual:vuch8b",
     "pack": "Icebreakers · Casual",
     "type": "E",
-    "text": "What sort of challenge would make a rainy afternoon memorable?",
+    "text": "Choose a mystery ingredient for a cooperative cooking challenge.",
     "min": 2,
     "level": "Chill",
     "depth": 1
@@ -8412,10 +8412,10 @@
     "depth": 1
   },
   {
-    "id": "Icebreakers · Casual:1xarkfh",
+    "id": "Icebreakers · Casual:hvgkku",
     "pack": "Icebreakers · Casual",
     "type": "E",
-    "text": "What makes you choose one seat over another in a public space?",
+    "text": "Would you rather browse a street market or a small workshop? Explain your pick.",
     "min": 2,
     "level": "Chill",
     "depth": 1
@@ -8448,10 +8448,10 @@
     "depth": 2
   },
   {
-    "id": "Icebreakers · Getting Personal:1gijuwv",
+    "id": "Icebreakers · Getting Personal:1spmisy",
     "pack": "Icebreakers · Getting Personal",
     "type": "E",
-    "text": "What kind of compliment actually means something to you?",
+    "text": "What kind of introduction makes you excited to meet someone?",
     "min": 2,
     "level": "Party",
     "depth": 2
@@ -8466,10 +8466,10 @@
     "depth": 2
   },
   {
-    "id": "Icebreakers · Getting Personal:67103t",
+    "id": "Icebreakers · Getting Personal:60997u",
     "pack": "Icebreakers · Getting Personal",
     "type": "E",
-    "text": "What is a personal habit you originally picked up from someone else?",
+    "text": "Which everyday phrase did you borrow from a mentor or coworker?",
     "min": 2,
     "level": "Party",
     "depth": 2
@@ -8511,28 +8511,28 @@
     "depth": 2
   },
   {
-    "id": "Icebreakers · Getting Personal:1l0qt0x",
+    "id": "Icebreakers · Getting Personal:181d76m",
     "pack": "Icebreakers · Getting Personal",
     "type": "E",
-    "text": "What type of help are you comfortable offering but reluctant to request?",
+    "text": "Name a task you once thought required talent but turned out to require practice.",
     "min": 2,
     "level": "Party",
     "depth": 2
   },
   {
-    "id": "Icebreakers · Getting Personal:49lw0d",
+    "id": "Icebreakers · Getting Personal:1ctre0z",
     "pack": "Icebreakers · Getting Personal",
     "type": "E",
-    "text": "What is something you have learned to appreciate with age?",
+    "text": "What is a responsibility you now find genuinely enjoyable?",
     "min": 2,
     "level": "Party",
     "depth": 2
   },
   {
-    "id": "Icebreakers · Getting Personal:76fnc5",
+    "id": "Icebreakers · Getting Personal:1he7wc0",
     "pack": "Icebreakers · Getting Personal",
     "type": "E",
-    "text": "What makes you feel at ease in an unfamiliar group?",
+    "text": "When you arrive early at an event, how do you spend the extra time?",
     "min": 2,
     "level": "Party",
     "depth": 2
@@ -8610,10 +8610,10 @@
     "depth": 2
   },
   {
-    "id": "Icebreakers · Getting Personal:v4rhlu",
+    "id": "Icebreakers · Getting Personal:kmvp3w",
     "pack": "Icebreakers · Getting Personal",
     "type": "E",
-    "text": "What has someone taught you without intending to teach you?",
+    "text": "Tell us about a time you learned something useful from a younger person.",
     "min": 2,
     "level": "Party",
     "depth": 2
@@ -8655,19 +8655,19 @@
     "depth": 2
   },
   {
-    "id": "Icebreakers · Getting Personal:hk4ud",
+    "id": "Icebreakers · Getting Personal:8wwwyt",
     "pack": "Icebreakers · Getting Personal",
     "type": "E",
-    "text": "What would you like your friends to ask you about more often?",
+    "text": "Which part of your day would surprise a person who followed you around?",
     "min": 2,
     "level": "Party",
     "depth": 2
   },
   {
-    "id": "Icebreakers · Getting Personal:8o8chr",
+    "id": "Icebreakers · Getting Personal:ndci0g",
     "pack": "Icebreakers · Getting Personal",
     "type": "E",
-    "text": "What is something you do to make a guest feel comfortable?",
+    "text": "What is a detail you like to get right when planning a celebration for someone else?",
     "min": 2,
     "level": "Party",
     "depth": 2
@@ -8700,19 +8700,19 @@
     "depth": 2
   },
   {
-    "id": "Icebreakers · Getting Personal:1m0twac",
+    "id": "Icebreakers · Getting Personal:11d2tja",
     "pack": "Icebreakers · Getting Personal",
     "type": "E",
-    "text": "What have you changed your mind about after getting older?",
+    "text": "Describe a harmless rule you believed as a child that turned out to be invented.",
     "min": 2,
     "level": "Party",
     "depth": 2
   },
   {
-    "id": "Icebreakers · Getting Personal:1nn52j9",
+    "id": "Icebreakers · Getting Personal:1nf11pg",
     "pack": "Icebreakers · Getting Personal",
     "type": "E",
-    "text": "What personal boundary has made life easier for you?",
+    "text": "What kind of information do you prefer to keep off social media?",
     "min": 2,
     "level": "Party",
     "depth": 2
@@ -8727,10 +8727,10 @@
     "depth": 2
   },
   {
-    "id": "Icebreakers · Getting Personal:ya9iqn",
+    "id": "Icebreakers · Getting Personal:g10d77",
     "pack": "Icebreakers · Getting Personal",
     "type": "E",
-    "text": "What does a genuinely refreshing break look like to you?",
+    "text": "If you had an uninterrupted afternoon, which neglected project would get your attention?",
     "min": 2,
     "level": "Party",
     "depth": 2
@@ -8745,10 +8745,10 @@
     "depth": 2
   },
   {
-    "id": "Icebreakers · Getting Personal:lcgc29",
+    "id": "Icebreakers · Getting Personal:1qf2dh7",
     "pack": "Icebreakers · Getting Personal",
     "type": "E",
-    "text": "What makes you feel comfortable changing your mind in public?",
+    "text": "Tell us about a time you discovered your first impression of a place was inaccurate.",
     "min": 2,
     "level": "Party",
     "depth": 2
@@ -8790,10 +8790,10 @@
     "depth": 2
   },
   {
-    "id": "Icebreakers · Getting Personal:8chm8r",
+    "id": "Icebreakers · Getting Personal:16uo3v1",
     "pack": "Icebreakers · Getting Personal",
     "type": "E",
-    "text": "What is an ambition you have become more realistic about?",
+    "text": "Which aspiration would you happily pursue even without receiving public recognition?",
     "min": 2,
     "level": "Party",
     "depth": 2
@@ -8817,19 +8817,19 @@
     "depth": 2
   },
   {
-    "id": "Icebreakers · Getting Personal:1wwuh0l",
+    "id": "Icebreakers · Getting Personal:rhemzp",
     "pack": "Icebreakers · Getting Personal",
     "type": "E",
-    "text": "What has become less important to you than it once was?",
+    "text": "Name one item you once considered essential but could now live without.",
     "min": 2,
     "level": "Party",
     "depth": 2
   },
   {
-    "id": "Icebreakers · Getting Personal:1wdujx6",
+    "id": "Icebreakers · Getting Personal:1i8nwl5",
     "pack": "Icebreakers · Getting Personal",
     "type": "E",
-    "text": "What makes you feel that a conversation was worth having?",
+    "text": "What makes you remember a story long after hearing it?",
     "min": 2,
     "level": "Party",
     "depth": 2
@@ -8844,10 +8844,10 @@
     "depth": 2
   },
   {
-    "id": "Icebreakers · Getting Personal:ivowc9",
+    "id": "Icebreakers · Getting Personal:i6t4ki",
     "pack": "Icebreakers · Getting Personal",
     "type": "E",
-    "text": "What do you do differently when hosting rather than attending?",
+    "text": "What part of getting ready for a special occasion do you secretly enjoy?",
     "min": 2,
     "level": "Party",
     "depth": 2
@@ -8862,10 +8862,10 @@
     "depth": 2
   },
   {
-    "id": "Icebreakers · Getting Personal:11v0sdh",
+    "id": "Icebreakers · Getting Personal:102xbew",
     "pack": "Icebreakers · Getting Personal",
     "type": "E",
-    "text": "What is one thing you do to keep yourself accountable?",
+    "text": "What is a habit you would bring into a new household?",
     "min": 2,
     "level": "Party",
     "depth": 2
@@ -8880,19 +8880,19 @@
     "depth": 2
   },
   {
-    "id": "Icebreakers · Getting Personal:cdfzhk",
+    "id": "Icebreakers · Getting Personal:jmzqvp",
     "pack": "Icebreakers · Getting Personal",
     "type": "E",
-    "text": "What has inspired you to change a longstanding habit?",
+    "text": "Which experience made you reconsider how you learn?",
     "min": 2,
     "level": "Party",
     "depth": 2
   },
   {
-    "id": "Icebreakers · Deep Connections:1kfi9ns",
+    "id": "Icebreakers · Deep Connections:cq7wry",
     "pack": "Icebreakers · Deep Connections",
     "type": "E",
-    "text": "What does being emotionally present look like in your everyday life?",
+    "text": "Describe a time you noticed beauty in a period that otherwise felt ordinary.",
     "min": 2,
     "level": "Deep",
     "depth": 3
@@ -8916,10 +8916,10 @@
     "depth": 3
   },
   {
-    "id": "Icebreakers · Deep Connections:1ase54z",
+    "id": "Icebreakers · Deep Connections:1wov8ov",
     "pack": "Icebreakers · Deep Connections",
     "type": "E",
-    "text": "What do you need in order to feel heard when you are upset?",
+    "text": "When you are upset, what helps you find words for the actual problem?",
     "min": 2,
     "level": "Deep",
     "depth": 3
@@ -8934,10 +8934,10 @@
     "depth": 3
   },
   {
-    "id": "Icebreakers · Deep Connections:18jwm0b",
+    "id": "Icebreakers · Deep Connections:c56a57",
     "pack": "Icebreakers · Deep Connections",
     "type": "E",
-    "text": "When do you feel most connected to the person you are becoming?",
+    "text": "What part of your identity has nothing to do with the roles you hold?",
     "min": 2,
     "level": "Deep",
     "depth": 3
@@ -8961,19 +8961,19 @@
     "depth": 3
   },
   {
-    "id": "Icebreakers · Deep Connections:1lmtyyb",
+    "id": "Icebreakers · Deep Connections:iakzld",
     "pack": "Icebreakers · Deep Connections",
     "type": "E",
-    "text": "What gesture helps you feel welcome after being away for a while?",
+    "text": "Describe a place you used to know well and what returning there now would mean.",
     "min": 2,
     "level": "Deep",
     "depth": 3
   },
   {
-    "id": "Icebreakers · Deep Connections:pshvmi",
+    "id": "Icebreakers · Deep Connections:1xfmeqe",
     "pack": "Icebreakers · Deep Connections",
     "type": "E",
-    "text": "What kind of relationship allows you to be imperfect?",
+    "text": "What has surprised you about the way a friendship can evolve over years?",
     "min": 2,
     "level": "Deep",
     "depth": 3
@@ -8997,55 +8997,55 @@
     "depth": 3
   },
   {
-    "id": "Icebreakers · Deep Connections:1gl59as",
+    "id": "Icebreakers · Deep Connections:6ux7j4",
     "pack": "Icebreakers · Deep Connections",
     "type": "E",
-    "text": "What is one thing you wish more people understood about your responsibilities?",
+    "text": "What is a decision you inherited from a previous generation that you want to reconsider?",
     "min": 2,
     "level": "Deep",
     "depth": 3
   },
   {
-    "id": "Icebreakers · Deep Connections:14c36pt",
+    "id": "Icebreakers · Deep Connections:1sfpwqq",
     "pack": "Icebreakers · Deep Connections",
     "type": "E",
-    "text": "What has made you appreciate the difference between attention and care?",
+    "text": "Tell us about a moment when a quiet observer contributed more than the loudest person.",
     "min": 2,
     "level": "Deep",
     "depth": 3
   },
   {
-    "id": "Icebreakers · Deep Connections:bgkg79",
+    "id": "Icebreakers · Deep Connections:baoleh",
     "pack": "Icebreakers · Deep Connections",
     "type": "E",
-    "text": "What does repairing a misunderstanding look like to you?",
+    "text": "What does it take for two people to acknowledge they remember an event differently?",
     "min": 2,
     "level": "Deep",
     "depth": 3
   },
   {
-    "id": "Icebreakers · Deep Connections:1oaxaxl",
+    "id": "Icebreakers · Deep Connections:1ag0wyk",
     "pack": "Icebreakers · Deep Connections",
     "type": "E",
-    "text": "What quality helps you trust someone's intentions?",
+    "text": "When has keeping a confidence taught you something about your own character?",
     "min": 2,
     "level": "Deep",
     "depth": 3
   },
   {
-    "id": "Icebreakers · Deep Connections:1e7llq1",
+    "id": "Icebreakers · Deep Connections:rw0tyg",
     "pack": "Icebreakers · Deep Connections",
     "type": "E",
-    "text": "What part of the future do you want to approach more deliberately?",
+    "text": "Imagine yourself ten years from now. What ordinary part of today would you hope to remember?",
     "min": 2,
     "level": "Deep",
     "depth": 3
   },
   {
-    "id": "Icebreakers · Deep Connections:1hqy7qx",
+    "id": "Icebreakers · Deep Connections:9306tp",
     "pack": "Icebreakers · Deep Connections",
     "type": "E",
-    "text": "What do you want the people around you to feel free to tell you?",
+    "text": "What question would you ask an ancestor if you could have one honest conversation?",
     "min": 2,
     "level": "Deep",
     "depth": 3
@@ -9069,10 +9069,10 @@
     "depth": 3
   },
   {
-    "id": "Icebreakers · Deep Connections:1ay9clj",
+    "id": "Icebreakers · Deep Connections:1eozwmm",
     "pack": "Icebreakers · Deep Connections",
     "type": "E",
-    "text": "What does it mean to you to be dependable without overextending yourself?",
+    "text": "How would you redefine a good day during a demanding period of life?",
     "min": 2,
     "level": "Deep",
     "depth": 3
@@ -9087,10 +9087,10 @@
     "depth": 3
   },
   {
-    "id": "Icebreakers · Deep Connections:1nb5pl1",
+    "id": "Icebreakers · Deep Connections:1ss6xkn",
     "pack": "Icebreakers · Deep Connections",
     "type": "E",
-    "text": "What do you hope someone notices when you are trying your best?",
+    "text": "Which invisible form of work do you think deserves more public recognition?",
     "min": 2,
     "level": "Deep",
     "depth": 3
@@ -9132,28 +9132,28 @@
     "depth": 3
   },
   {
-    "id": "Icebreakers · Deep Connections:zta6y6",
+    "id": "Icebreakers · Deep Connections:4wr2bp",
     "pack": "Icebreakers · Deep Connections",
     "type": "E",
-    "text": "What would you like the people closest to you to never feel judged for?",
+    "text": "What life choice do you admire in another person even though you would not make it yourself?",
     "min": 2,
     "level": "Deep",
     "depth": 3
   },
   {
-    "id": "Icebreakers · Deep Connections:qa5s9d",
+    "id": "Icebreakers · Deep Connections:1qumjfg",
     "pack": "Icebreakers · Deep Connections",
     "type": "E",
-    "text": "What does emotional independence mean to you in a close relationship?",
+    "text": "Which parts of a meaningful relationship should remain entirely separate?",
     "min": 2,
     "level": "Deep",
     "depth": 3
   },
   {
-    "id": "Icebreakers · Deep Connections:cnzd5q",
+    "id": "Icebreakers · Deep Connections:1lv6uz6",
     "pack": "Icebreakers · Deep Connections",
     "type": "E",
-    "text": "What lesson about trust came from an ordinary everyday interaction?",
+    "text": "Describe an experience that taught you the difference between evidence and reassurance.",
     "min": 2,
     "level": "Deep",
     "depth": 3
@@ -9168,10 +9168,10 @@
     "depth": 3
   },
   {
-    "id": "Icebreakers · Deep Connections:4wj4dv",
+    "id": "Icebreakers · Deep Connections:y16spl",
     "pack": "Icebreakers · Deep Connections",
     "type": "E",
-    "text": "What do you want to give your attention to more consistently?",
+    "text": "What would you be curious to explore if you stopped treating learning as a way to get ahead?",
     "min": 2,
     "level": "Deep",
     "depth": 3
@@ -9186,10 +9186,10 @@
     "depth": 3
   },
   {
-    "id": "Icebreakers · Deep Connections:p6043n",
+    "id": "Icebreakers · Deep Connections:stu05t",
     "pack": "Icebreakers · Deep Connections",
     "type": "E",
-    "text": "What commitment to yourself is worth protecting when life gets busy?",
+    "text": "What part of your life deserves protection from constant optimization?",
     "min": 2,
     "level": "Deep",
     "depth": 3
@@ -9204,19 +9204,19 @@
     "depth": 3
   },
   {
-    "id": "Icebreakers · Deep Connections:mlg9hv",
+    "id": "Icebreakers · Deep Connections:1bqwfzb",
     "pack": "Icebreakers · Deep Connections",
     "type": "E",
-    "text": "What is something you would like to approach with more curiosity than criticism?",
+    "text": "What unfamiliar custom would you prefer to understand before forming an opinion about it?",
     "min": 2,
     "level": "Deep",
     "depth": 3
   },
   {
-    "id": "Icebreakers · Deep Connections:btqs4i",
+    "id": "Icebreakers · Deep Connections:3gr70i",
     "pack": "Icebreakers · Deep Connections",
     "type": "E",
-    "text": "What makes it easier to express appreciation sincerely?",
+    "text": "When was the last time someone explained why an ordinary action mattered to them?",
     "min": 2,
     "level": "Deep",
     "depth": 3
@@ -9231,10 +9231,10 @@
     "depth": 3
   },
   {
-    "id": "Icebreakers · Deep Connections:1h40tgu",
+    "id": "Icebreakers · Deep Connections:1cgbtc9",
     "pack": "Icebreakers · Deep Connections",
     "type": "E",
-    "text": "What is one way your understanding of loyalty has changed?",
+    "text": "What is a situation in which staying neutral is the most principled choice?",
     "min": 2,
     "level": "Deep",
     "depth": 3
@@ -9258,28 +9258,28 @@
     "depth": 3
   },
   {
-    "id": "Icebreakers · Deep Connections:1seavzi",
+    "id": "Icebreakers · Deep Connections:1h3mdlk",
     "pack": "Icebreakers · Deep Connections",
     "type": "E",
-    "text": "What does a sustainable kind of ambition look like to you?",
+    "text": "What would you consider enough if nobody could compare your achievements with theirs?",
     "min": 2,
     "level": "Deep",
     "depth": 3
   },
   {
-    "id": "Icebreakers · Deep Connections:1p2ddij",
+    "id": "Icebreakers · Deep Connections:gf7jvs",
     "pack": "Icebreakers · Deep Connections",
     "type": "E",
-    "text": "What is a recent example of choosing understanding over being right?",
+    "text": "Describe a time you had to distinguish fairness from treating everyone identically.",
     "min": 2,
     "level": "Deep",
     "depth": 3
   },
   {
-    "id": "Icebreakers · Deep Connections:153829r",
+    "id": "Icebreakers · Deep Connections:fs88t5",
     "pack": "Icebreakers · Deep Connections",
     "type": "E",
-    "text": "What would you do differently if you trusted your own judgment more?",
+    "text": "What is a decision you would still make even knowing the outcome would disappoint you?",
     "min": 2,
     "level": "Deep",
     "depth": 3
@@ -9303,46 +9303,46 @@
     "depth": 3
   },
   {
-    "id": "Icebreakers · Deep Connections:1rajyg8",
+    "id": "Icebreakers · Deep Connections:1dtxx4u",
     "pack": "Icebreakers · Deep Connections",
     "type": "E",
-    "text": "What do you wish people knew about the effort behind your progress?",
+    "text": "What part of your story is hard to summarize because small changes accumulated slowly?",
     "min": 2,
     "level": "Deep",
     "depth": 3
   },
   {
-    "id": "Icebreakers · Deep Connections:15zrmqn",
+    "id": "Icebreakers · Deep Connections:mbph6p",
     "pack": "Icebreakers · Deep Connections",
     "type": "E",
-    "text": "What makes a relationship feel reciprocal rather than transactional?",
+    "text": "What does it mean to you to leave a place better than you found it?",
     "min": 2,
     "level": "Deep",
     "depth": 3
   },
   {
-    "id": "Icebreakers · Deep Connections:1tdwc5j",
+    "id": "Icebreakers · Deep Connections:3o2jue",
     "pack": "Icebreakers · Deep Connections",
     "type": "E",
-    "text": "What is a simple act you hope becomes more common in your circle?",
+    "text": "What would a community you actually want to belong to do differently on an ordinary weekday?",
     "min": 2,
     "level": "Deep",
     "depth": 3
   },
   {
-    "id": "Icebreakers · Deep Connections:1lnc8vk",
+    "id": "Icebreakers · Deep Connections:vv4u7s",
     "pack": "Icebreakers · Deep Connections",
     "type": "E",
-    "text": "What are you learning about how to make change without abandoning who you are?",
+    "text": "Describe a time you chose a slower route because it gave you more time with someone.",
     "min": 2,
     "level": "Deep",
     "depth": 3
   },
   {
-    "id": "Icebreakers · Unfiltered:npm69b",
+    "id": "Icebreakers · Unfiltered:t4irrb",
     "pack": "Icebreakers · Unfiltered",
     "type": "E",
-    "text": "What expectation from other people would you like to release?",
+    "text": "Which unwritten rule in your family or community would you question if you could start fresh?",
     "min": 2,
     "level": "Unfiltered",
     "depth": 4
@@ -9375,10 +9375,10 @@
     "depth": 4
   },
   {
-    "id": "Icebreakers · Unfiltered:5rsnef",
+    "id": "Icebreakers · Unfiltered:1yh6krr",
     "pack": "Icebreakers · Unfiltered",
     "type": "E",
-    "text": "What have you outgrown but not quite learned to let go of?",
+    "text": "What loss of status or recognition would be surprisingly difficult for you to accept?",
     "min": 2,
     "level": "Unfiltered",
     "depth": 4
@@ -9402,28 +9402,28 @@
     "depth": 4
   },
   {
-    "id": "Icebreakers · Unfiltered:1nhy4ap",
+    "id": "Icebreakers · Unfiltered:hc5k13",
     "pack": "Icebreakers · Unfiltered",
     "type": "E",
-    "text": "What part of success are you no longer willing to sacrifice your peace for?",
+    "text": "When has more freedom exposed a limitation you did not expect?",
     "min": 2,
     "level": "Unfiltered",
     "depth": 4
   },
   {
-    "id": "Icebreakers · Unfiltered:1oi6u31",
+    "id": "Icebreakers · Unfiltered:dtmjzc",
     "pack": "Icebreakers · Unfiltered",
     "type": "E",
-    "text": "What responsibility would you reconsider if guilt were not a factor?",
+    "text": "If you could retire one recurring source of guilt, what would you replace it with?",
     "min": 2,
     "level": "Unfiltered",
     "depth": 4
   },
   {
-    "id": "Icebreakers · Unfiltered:y16iw3",
+    "id": "Icebreakers · Unfiltered:58iv7p",
     "pack": "Icebreakers · Unfiltered",
     "type": "E",
-    "text": "What is a pattern you notice in the way you respond to conflict?",
+    "text": "When a disagreement becomes personal, what do you need to remember about the other person?",
     "min": 2,
     "level": "Unfiltered",
     "depth": 4
@@ -9438,10 +9438,10 @@
     "depth": 4
   },
   {
-    "id": "Icebreakers · Unfiltered:8cajtg",
+    "id": "Icebreakers · Unfiltered:ixvole",
     "pack": "Icebreakers · Unfiltered",
     "type": "E",
-    "text": "What is something you have quietly stopped expecting from other people?",
+    "text": "What experience made you realize an old assumption about adulthood was no longer useful?",
     "min": 2,
     "level": "Unfiltered",
     "depth": 4
@@ -9456,10 +9456,10 @@
     "depth": 4
   },
   {
-    "id": "Icebreakers · Unfiltered:73c0h1",
+    "id": "Icebreakers · Unfiltered:1g51kxe",
     "pack": "Icebreakers · Unfiltered",
     "type": "E",
-    "text": "What do you sometimes mistake for a sense of belonging?",
+    "text": "When have you felt included in a group but still unable to contribute something meaningful?",
     "min": 2,
     "level": "Unfiltered",
     "depth": 4
@@ -9474,10 +9474,10 @@
     "depth": 4
   },
   {
-    "id": "Icebreakers · Unfiltered:1ipg3wk",
+    "id": "Icebreakers · Unfiltered:frpqhm",
     "pack": "Icebreakers · Unfiltered",
     "type": "E",
-    "text": "What do you wish you could express more directly without apologizing?",
+    "text": "What is a truth about your skills or knowledge that you sometimes hesitate to acknowledge?",
     "min": 2,
     "level": "Unfiltered",
     "depth": 4
@@ -9492,10 +9492,10 @@
     "depth": 4
   },
   {
-    "id": "Icebreakers · Unfiltered:1nsiel",
+    "id": "Icebreakers · Unfiltered:qa6470",
     "pack": "Icebreakers · Unfiltered",
     "type": "E",
-    "text": "What is one way you sometimes make decisions harder than they need to be?",
+    "text": "Describe a decision where gathering more information actually made the choice less clear.",
     "min": 2,
     "level": "Unfiltered",
     "depth": 4
@@ -9510,46 +9510,46 @@
     "depth": 4
   },
   {
-    "id": "Icebreakers · Unfiltered:1x7d3dh",
+    "id": "Icebreakers · Unfiltered:10b66ty",
     "pack": "Icebreakers · Unfiltered",
     "type": "E",
-    "text": "What is an example of something you have confused with being indispensable?",
+    "text": "What would happen in a situation you manage if you deliberately stepped back for a week?",
     "min": 2,
     "level": "Unfiltered",
     "depth": 4
   },
   {
-    "id": "Icebreakers · Unfiltered:gtkm29",
+    "id": "Icebreakers · Unfiltered:a48tfh",
     "pack": "Icebreakers · Unfiltered",
     "type": "E",
-    "text": "What part of the way you handle disappointment would you like to change?",
+    "text": "How do you respond when someone else receives an opportunity you wanted?",
     "min": 2,
     "level": "Unfiltered",
     "depth": 4
   },
   {
-    "id": "Icebreakers · Unfiltered:14znvbj",
+    "id": "Icebreakers · Unfiltered:19ei8ss",
     "pack": "Icebreakers · Unfiltered",
     "type": "E",
-    "text": "What is a choice you postponed because you were waiting for permission?",
+    "text": "What ambition have you allowed yourself to pursue without first having a plan?",
     "min": 2,
     "level": "Unfiltered",
     "depth": 4
   },
   {
-    "id": "Icebreakers · Unfiltered:149vtt0",
+    "id": "Icebreakers · Unfiltered:1riuquv",
     "pack": "Icebreakers · Unfiltered",
     "type": "E",
-    "text": "What do you wish you understood better about your own reactions?",
+    "text": "Which situation makes your usual sense of humor disappear?",
     "min": 2,
     "level": "Unfiltered",
     "depth": 4
   },
   {
-    "id": "Icebreakers · Unfiltered:diwfew",
+    "id": "Icebreakers · Unfiltered:13d63go",
     "pack": "Icebreakers · Unfiltered",
     "type": "E",
-    "text": "What makes it difficult for you to receive honest praise?",
+    "text": "What is a time you gave someone advice that you were unwilling to follow yourself?",
     "min": 2,
     "level": "Unfiltered",
     "depth": 4
@@ -9564,46 +9564,46 @@
     "depth": 4
   },
   {
-    "id": "Icebreakers · Unfiltered:17u1npz",
+    "id": "Icebreakers · Unfiltered:iwfn2e",
     "pack": "Icebreakers · Unfiltered",
     "type": "E",
-    "text": "What do you find hardest about admitting you need something different?",
+    "text": "What is a subject on which you have become reluctant to give advice?",
     "min": 2,
     "level": "Unfiltered",
     "depth": 4
   },
   {
-    "id": "Icebreakers · Unfiltered:vntu92",
+    "id": "Icebreakers · Unfiltered:11wlbpd",
     "pack": "Icebreakers · Unfiltered",
     "type": "E",
-    "text": "What would honest accountability look like in an area you care about?",
+    "text": "What would you do to make a wrong decision right even if nobody else knew about it?",
     "min": 2,
     "level": "Unfiltered",
     "depth": 4
   },
   {
-    "id": "Icebreakers · Unfiltered:1x7pghv",
+    "id": "Icebreakers · Unfiltered:1dfqs60",
     "pack": "Icebreakers · Unfiltered",
     "type": "E",
-    "text": "What part of your needs do you tend to communicate indirectly?",
+    "text": "When have you avoided asking a direct question because you feared the answer?",
     "min": 2,
     "level": "Unfiltered",
     "depth": 4
   },
   {
-    "id": "Icebreakers · Unfiltered:niis94",
+    "id": "Icebreakers · Unfiltered:rglxiw",
     "pack": "Icebreakers · Unfiltered",
     "type": "E",
-    "text": "What are you learning about the distinction between obligation and choice?",
+    "text": "Which obligation have you come to understand as a privilege?",
     "min": 2,
     "level": "Unfiltered",
     "depth": 4
   },
   {
-    "id": "Icebreakers · Unfiltered:1io2ykn",
+    "id": "Icebreakers · Unfiltered:djjg2t",
     "pack": "Icebreakers · Unfiltered",
     "type": "E",
-    "text": "What is a standard you apply more harshly to yourself than to others?",
+    "text": "What achievement are you reluctant to acknowledge because the journey was imperfect?",
     "min": 2,
     "level": "Unfiltered",
     "depth": 4
@@ -9618,37 +9618,37 @@
     "depth": 4
   },
   {
-    "id": "Icebreakers · Unfiltered:wpqerh",
+    "id": "Icebreakers · Unfiltered:1c4cj72",
     "pack": "Icebreakers · Unfiltered",
     "type": "E",
-    "text": "What familiar source of stress would you approach differently today?",
+    "text": "What recurring problem do you think needs a completely different definition rather than a new solution?",
     "min": 2,
     "level": "Unfiltered",
     "depth": 4
   },
   {
-    "id": "Icebreakers · Unfiltered:cowszz",
+    "id": "Icebreakers · Unfiltered:1v5kywv",
     "pack": "Icebreakers · Unfiltered",
     "type": "E",
-    "text": "What does protecting your time sometimes require you to risk?",
+    "text": "What would you be unwilling to exchange for greater financial security?",
     "min": 2,
     "level": "Unfiltered",
     "depth": 4
   },
   {
-    "id": "Icebreakers · Unfiltered:b05axw",
+    "id": "Icebreakers · Unfiltered:26tkbe",
     "pack": "Icebreakers · Unfiltered",
     "type": "E",
-    "text": "What is a belief about becoming successful that you no longer want to carry?",
+    "text": "If a plan you invested years in stopped making sense, how would you decide whether to abandon it?",
     "min": 2,
     "level": "Unfiltered",
     "depth": 4
   },
   {
-    "id": "Icebreakers · Unfiltered:tiwe6",
+    "id": "Icebreakers · Unfiltered:1c5tk9e",
     "pack": "Icebreakers · Unfiltered",
     "type": "E",
-    "text": "What do you wish you had recognized sooner about a recurring frustration?",
+    "text": "What is a time you confused being busy with making a difference?",
     "min": 2,
     "level": "Unfiltered",
     "depth": 4
@@ -9672,10 +9672,10 @@
     "depth": 4
   },
   {
-    "id": "Icebreakers · Unfiltered:1r85rcb",
+    "id": "Icebreakers · Unfiltered:e58o8r",
     "pack": "Icebreakers · Unfiltered",
     "type": "E",
-    "text": "What part of your life would benefit from a more honest conversation with yourself?",
+    "text": "What is a part of your past that you interpret differently depending on your mood?",
     "min": 2,
     "level": "Unfiltered",
     "depth": 4
@@ -9690,19 +9690,19 @@
     "depth": 4
   },
   {
-    "id": "Icebreakers · Unfiltered:1d4dp49",
+    "id": "Icebreakers · Unfiltered:1kakf98",
     "pack": "Icebreakers · Unfiltered",
     "type": "E",
-    "text": "What do you find difficult about accepting that progress is not always visible?",
+    "text": "What does it take to be satisfied with an outcome you cannot quantify?",
     "min": 2,
     "level": "Unfiltered",
     "depth": 4
   },
   {
-    "id": "Icebreakers · Unfiltered:s24ma6",
+    "id": "Icebreakers · Unfiltered:16y4bn3",
     "pack": "Icebreakers · Unfiltered",
     "type": "E",
-    "text": "What is an instance when trying to avoid disappointment kept you from an opportunity?",
+    "text": "What opportunity did you recognize only after it was no longer available?",
     "min": 2,
     "level": "Unfiltered",
     "depth": 4
@@ -9717,19 +9717,19 @@
     "depth": 4
   },
   {
-    "id": "Icebreakers · Unfiltered:2krdma",
+    "id": "Icebreakers · Unfiltered:xhtfwf",
     "pack": "Icebreakers · Unfiltered",
     "type": "E",
-    "text": "What is a kind of control you would like to rely on less?",
+    "text": "What would be hardest about handing over a project that carries your personal signature?",
     "min": 2,
     "level": "Unfiltered",
     "depth": 4
   },
   {
-    "id": "Icebreakers · Unfiltered:3zeoyv",
+    "id": "Icebreakers · Unfiltered:sceekm",
     "pack": "Icebreakers · Unfiltered",
     "type": "E",
-    "text": "What obligation feels different when you consider whether you actually chose it?",
+    "text": "What commitment would you make differently if you knew then what you know now?",
     "min": 2,
     "level": "Unfiltered",
     "depth": 4
@@ -9753,64 +9753,64 @@
     "depth": 4
   },
   {
-    "id": "Icebreakers · Unfiltered:18xlcc8",
+    "id": "Icebreakers · Unfiltered:w2o6rv",
     "pack": "Icebreakers · Unfiltered",
     "type": "E",
-    "text": "What sort of approval has become less necessary for you?",
+    "text": "What belief would you continue to defend even if it became unpopular among your peers?",
     "min": 2,
     "level": "Unfiltered",
     "depth": 4
   },
   {
-    "id": "Icebreakers · Unfiltered:4crkdb",
+    "id": "Icebreakers · Unfiltered:bjuef5",
     "pack": "Icebreakers · Unfiltered",
     "type": "E",
-    "text": "What are you still figuring out about your own limits?",
+    "text": "What is a kind of problem you have learned you cannot solve for someone else?",
     "min": 2,
     "level": "Unfiltered",
     "depth": 4
   },
   {
-    "id": "Icebreakers · Unfiltered:14plj83",
+    "id": "Icebreakers · Unfiltered:1ej9m6o",
     "pack": "Icebreakers · Unfiltered",
     "type": "E",
-    "text": "What would you say differently if you knew your character would not be judged by a single mistake?",
+    "text": "When have you felt pressure to provide an answer despite needing more time to think?",
     "min": 2,
     "level": "Unfiltered",
     "depth": 4
   },
   {
-    "id": "Icebreakers · Unfiltered:97u4mj",
+    "id": "Icebreakers · Unfiltered:5ole73",
     "pack": "Icebreakers · Unfiltered",
     "type": "E",
-    "text": "What would a less guarded version of your everyday life look like?",
+    "text": "What side of your personality only appears when you feel free from a schedule?",
     "min": 2,
     "level": "Unfiltered",
     "depth": 4
   },
   {
-    "id": "Closer Connections:1tc0syf",
+    "id": "Closer Connections:3ib0lf",
     "pack": "Closer Connections",
     "type": "E",
-    "text": "What is a detail in your surroundings that makes you feel grounded?",
+    "text": "Pick an object nearby and explain how it represents something you enjoy.",
     "min": 2,
     "level": "Chill",
     "depth": 1
   },
   {
-    "id": "Closer Connections:16wzdzp",
+    "id": "Closer Connections:57ch94",
     "pack": "Closer Connections",
     "type": "E",
-    "text": "What is something you would enjoy discovering together with another person?",
+    "text": "If we had a free hour together with no screens, how would each of us spend it?",
     "min": 2,
     "level": "Chill",
     "depth": 1
   },
   {
-    "id": "Closer Connections:1f35dx",
+    "id": "Closer Connections:rodtgc",
     "pack": "Closer Connections",
     "type": "E",
-    "text": "What kind of outing makes conversation feel effortless to you?",
+    "text": "Describe a place where you could happily sit and talk with someone for an entire afternoon.",
     "min": 2,
     "level": "Chill",
     "depth": 1
@@ -9825,28 +9825,28 @@
     "depth": 1
   },
   {
-    "id": "Closer Connections:yh9km7",
+    "id": "Closer Connections:1yxi0kr",
     "pack": "Closer Connections",
     "type": "E",
-    "text": "Which type of shared activity helps you get comfortable around someone?",
+    "text": "If we created a club together, what small role would you volunteer for?",
     "min": 2,
     "level": "Chill",
     "depth": 1
   },
   {
-    "id": "Closer Connections:y5v3iw",
+    "id": "Closer Connections:15wux8x",
     "pack": "Closer Connections",
     "type": "E",
-    "text": "What is a personal tradition you would enjoy introducing to someone new?",
+    "text": "What is a family recipe, game, or expression you would enjoy sharing with this group?",
     "min": 2,
     "level": "Chill",
     "depth": 1
   },
   {
-    "id": "Closer Connections:130otst",
+    "id": "Closer Connections:ucid8c",
     "pack": "Closer Connections",
     "type": "E",
-    "text": "What is a small thing another person can do that makes you feel welcome?",
+    "text": "Each person name a practical favor they would happily do for the others here.",
     "min": 2,
     "level": "Chill",
     "depth": 1
@@ -9870,10 +9870,10 @@
     "depth": 1
   },
   {
-    "id": "Closer Connections:1kj2pud",
+    "id": "Closer Connections:13fknpj",
     "pack": "Closer Connections",
     "type": "E",
-    "text": "What is a question you find interesting when someone asks it sincerely?",
+    "text": "What topic would you welcome the chance to hear each person here explain in their own words?",
     "min": 2,
     "level": "Chill",
     "depth": 1
@@ -9888,19 +9888,19 @@
     "depth": 1
   },
   {
-    "id": "Closer Connections:11yj0hb",
+    "id": "Closer Connections:91soj3",
     "pack": "Closer Connections",
     "type": "E",
-    "text": "What would make a regular get-together feel like a meaningful tradition?",
+    "text": "Invent a name for a future gathering involving the people here.",
     "min": 2,
     "level": "Chill",
     "depth": 1
   },
   {
-    "id": "Closer Connections:kp7k9p",
+    "id": "Closer Connections:86agrr",
     "pack": "Closer Connections",
     "type": "E",
-    "text": "What behavior tells you another person is paying genuine attention?",
+    "text": "Recall one detail another player has shared today that you did not know before.",
     "min": 2,
     "level": "Party",
     "depth": 2
@@ -9915,28 +9915,28 @@
     "depth": 2
   },
   {
-    "id": "Closer Connections:15eepe8",
+    "id": "Closer Connections:7pbob1",
     "pack": "Closer Connections",
     "type": "E",
-    "text": "What gives you confidence that a person will keep showing up?",
+    "text": "What is one realistic promise you value more than an extravagant commitment?",
     "min": 2,
     "level": "Party",
     "depth": 2
   },
   {
-    "id": "Closer Connections:147hmgq",
+    "id": "Closer Connections:1u7eq49",
     "pack": "Closer Connections",
     "type": "E",
-    "text": "What do you appreciate when someone notices that you have had a difficult day?",
+    "text": "What kind of message would be useful from someone who knows you have a busy week ahead?",
     "min": 2,
     "level": "Party",
     "depth": 2
   },
   {
-    "id": "Closer Connections:uwjtfw",
+    "id": "Closer Connections:1n1iap1",
     "pack": "Closer Connections",
     "type": "E",
-    "text": "What would you want a new friend to understand about your pace of opening up?",
+    "text": "What is a subject you enjoy revisiting with a person as you get to know them better?",
     "min": 2,
     "level": "Party",
     "depth": 2
@@ -9951,28 +9951,28 @@
     "depth": 2
   },
   {
-    "id": "Closer Connections:1bh1v7",
+    "id": "Closer Connections:m5tb5d",
     "pack": "Closer Connections",
     "type": "E",
-    "text": "What is something you would enjoy celebrating together that usually goes unnoticed?",
+    "text": "What ordinary milestone would you like the people here to celebrate with you?",
     "min": 2,
     "level": "Party",
     "depth": 2
   },
   {
-    "id": "Closer Connections:6wwt5u",
+    "id": "Closer Connections:1tgf99d",
     "pack": "Closer Connections",
     "type": "E",
-    "text": "What do you need from another person when you are excited about something uncertain?",
+    "text": "Describe something you are looking forward to and invite the others to ask one genuine question about it.",
     "min": 2,
     "level": "Party",
     "depth": 2
   },
   {
-    "id": "Closer Connections:1pub0yv",
+    "id": "Closer Connections:hktxer",
     "pack": "Closer Connections",
     "type": "E",
-    "text": "What is a difference between companionship and closeness for you?",
+    "text": "What shared project would teach you something about how these people approach challenges?",
     "min": 2,
     "level": "Party",
     "depth": 2
@@ -9987,127 +9987,127 @@
     "depth": 2
   },
   {
-    "id": "Closer Connections:nrtqkr",
+    "id": "Closer Connections:1i1n4ku",
     "pack": "Closer Connections",
     "type": "E",
-    "text": "What helps you feel connected while maintaining your own interests?",
+    "text": "Name a difference in interests that could make spending time together more interesting.",
     "min": 2,
     "level": "Party",
     "depth": 2
   },
   {
-    "id": "Closer Connections:5immxc",
+    "id": "Closer Connections:88gw6o",
     "pack": "Closer Connections",
     "type": "E",
-    "text": "What sort of shared experience would help you understand someone better?",
+    "text": "What would you want written in a note from this group that you could open a year from now?",
     "min": 2,
     "level": "Party",
     "depth": 2
   },
   {
-    "id": "Closer Connections:68ah1i",
+    "id": "Closer Connections:v3rmwm",
     "pack": "Closer Connections",
     "type": "E",
-    "text": "What helps you express a need before it turns into frustration?",
+    "text": "What is a practical agreement that would prevent unnecessary tension between people who live or work together?",
     "min": 2,
     "level": "Deep",
     "depth": 3
   },
   {
-    "id": "Closer Connections:iccr99",
+    "id": "Closer Connections:12x40es",
     "pack": "Closer Connections",
     "type": "E",
-    "text": "What is one thing you would want someone close to you to be honest about?",
+    "text": "What kind of honesty do you appreciate even when it does not change your decision?",
     "min": 2,
     "level": "Deep",
     "depth": 3
   },
   {
-    "id": "Closer Connections:12cjaz9",
+    "id": "Closer Connections:egeghv",
     "pack": "Closer Connections",
     "type": "E",
-    "text": "What helps you feel safe enough to acknowledge that you do not know something?",
+    "text": "Describe something you would feel comfortable learning from another player, and why.",
     "min": 2,
     "level": "Deep",
     "depth": 3
   },
   {
-    "id": "Closer Connections:1v16o5s",
+    "id": "Closer Connections:obrnc1",
     "pack": "Closer Connections",
     "type": "E",
-    "text": "What would help you feel closer to someone after a disagreement?",
+    "text": "What would be a meaningful way to reconnect with the group after a difficult conversation?",
     "min": 2,
     "level": "Deep",
     "depth": 3
   },
   {
-    "id": "Closer Connections:of8c5c",
+    "id": "Closer Connections:p3pwzd",
     "pack": "Closer Connections",
     "type": "E",
-    "text": "What does mutual respect look like when two people want different futures?",
+    "text": "Imagine two friends taking very different paths in life. What could help them stay in each other’s lives?",
     "min": 2,
     "level": "Deep",
     "depth": 3
   },
   {
-    "id": "Closer Connections:167nppd",
+    "id": "Closer Connections:1c72w4e",
     "pack": "Closer Connections",
     "type": "E",
-    "text": "What do you wish others would check in about when you become quieter?",
+    "text": "What is a signal you would be comfortable using to ask for space without ending a connection?",
     "min": 2,
     "level": "Deep",
     "depth": 3
   },
   {
-    "id": "Closer Connections:pwmysc",
+    "id": "Closer Connections:1fz0sci",
     "pack": "Closer Connections",
     "type": "E",
-    "text": "What would help you build confidence in a connection rather than rush it?",
+    "text": "Describe the difference between a connection that grows naturally and one that demands constant effort.",
     "min": 2,
     "level": "Deep",
     "depth": 3
   },
   {
-    "id": "Closer Connections:13anq4d",
+    "id": "Closer Connections:kqrro4",
     "pack": "Closer Connections",
     "type": "E",
-    "text": "What signals help you recognize that a relationship has room for growth?",
+    "text": "What obstacle to staying in touch could this group realistically remove?",
     "min": 2,
     "level": "Deep",
     "depth": 3
   },
   {
-    "id": "Closer Connections:dtrpxn",
+    "id": "Closer Connections:13sjxk5",
     "pack": "Closer Connections",
     "type": "E",
-    "text": "What is one way someone could help you feel accepted without trying to fix anything?",
+    "text": "What would you like the people here to understand about a preference you rarely explain?",
     "min": 2,
     "level": "Deep",
     "depth": 3
   },
   {
-    "id": "Closer Connections:13megq",
+    "id": "Closer Connections:1b6j720",
     "pack": "Closer Connections",
     "type": "E",
-    "text": "What shared commitment would you find meaningful even if nobody else knew about it?",
+    "text": "What would make a promise between friends feel meaningful without turning it into an obligation?",
     "min": 2,
     "level": "Deep",
     "depth": 3
   },
   {
-    "id": "Closer Connections:3g0vg0",
+    "id": "Closer Connections:1ubjzgo",
     "pack": "Closer Connections",
     "type": "E",
-    "text": "What would you like to offer people you are close to more consistently?",
+    "text": "Choose something another player mentioned today and explain why it stayed with you.",
     "min": 2,
     "level": "Deep",
     "depth": 3
   },
   {
-    "id": "Closer Connections:13ho71x",
+    "id": "Closer Connections:ivaofc",
     "pack": "Closer Connections",
     "type": "E",
-    "text": "What is one small thing you can do after this conversation to strengthen a connection?",
+    "text": "Suggest one thing the group could voluntarily try together before the next time you meet.",
     "min": 2,
     "level": "Deep",
     "depth": 3

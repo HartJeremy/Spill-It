@@ -1,284 +1,351 @@
-﻿Similarity (heuristic),Card A number,Card B number,Pack A,Pack B,Prompt A,Prompt B,Note
-1.000,332,321,Raw,Raw,"{p}, what do people get wrong about you? Share if you want.","{p}, who do you call when things go wrong? Share if you want.","Candidate, not proof of duplicate"
-1.000,434,403,80s,80s,made a mixtape,"{p}, what would be on your mixtape? Share if you want.","Candidate, not proof of duplicate"
-0.730,193,119,Chaos,Theatre,Everyone: Do not say the word “no”.,Everyone: Bow whenever you say the word “show”.,"Candidate, not proof of duplicate"
-0.684,431,400,80s,80s,80s movies,"{p}, what would your 80s movie be called? Share if you want.","Candidate, not proof of duplicate"
-0.646,413,393,80s,70s,80s TV shows,70s TV shows,"Candidate, not proof of duplicate"
-0.639,477,474,90s,90s,"{p}, make the dial-up internet noise",used dial-up internet,"Candidate, not proof of duplicate"
-0.625,497,473,2000s,90s,2000s video games,90s video games,"Candidate, not proof of duplicate"
-0.620,772,690,Confessions,Story Time,Tell two true things and one invented thing about your past hobbies.,Tell two true things and one invented thing about past vacations.,"Candidate, not proof of duplicate"
-0.586,599,439,Music,90s,"love songs, by title","90s songs, by title","Candidate, not proof of duplicate"
-0.580,439,373,90s,70s,"90s songs, by title","disco songs, by title","Candidate, not proof of duplicate"
-0.573,691,689,Story Time,Story Time,Tell two true things and one invented thing about your first job.,Tell two true things and one invented thing about your childhood.,"Candidate, not proof of duplicate"
-0.572,599,373,Music,70s,"love songs, by title","disco songs, by title","Candidate, not proof of duplicate"
-0.553,431,424,80s,80s,80s movies,quote an 80s movie daily,"Candidate, not proof of duplicate"
-0.538,673,196,Story Time,Chaos,Tell us about your first truly terrible job.,truly terrible names for a bakery,"Candidate, not proof of duplicate"
-0.533,570,125,Movies & TV,Spicy,had a crush on a cartoon,had a crush on someone in this room,"Candidate, not proof of duplicate"
-0.532,780,779,Plot Twist,Plot Twist,Save a friend: give another player a shield that cancels their next penalty.,Lucky escape: bank a shield that cancels your next penalty.,"Candidate, not proof of duplicate"
-0.523,393,362,70s,70s,70s TV shows,"{p}, which 70s TV family would adopt you? Share if you want.","Candidate, not proof of duplicate"
-0.523,125,81,Spicy,Theatre,had a crush on someone in this room,had a crush on a castmate,"Candidate, not proof of duplicate"
-0.517,119,118,Theatre,Theatre,Everyone: Bow whenever you say the word “show”.,Take a bow,"Candidate, not proof of duplicate"
-0.497,870,266,2010s,Fill the Blank,still have an old group chat from the 2010s,The group chat was never the same after ___.,"Candidate, not proof of duplicate"
-0.493,496,483,2000s,2000s,early social media sites,"{p}, what would your early social-media page look like if you designed it today?","Candidate, not proof of duplicate"
-0.492,771,691,Confessions,Story Time,Tell two true things and one invented thing about your unusual habits.,Tell two true things and one invented thing about your first job.,"Candidate, not proof of duplicate"
-0.492,135,53,Spicy,Warmup,sent a text and hidden from the reply,sent a text to the wrong person,"Candidate, not proof of duplicate"
-0.491,797,193,Plot Twist,Chaos,"Before your next turn, get someone to say the word “banana” without directly asking them to say it.",Everyone: Do not say the word “no”.,"Candidate, not proof of duplicate"
-0.491,502,480,2000s,2000s,have a sparkly flip phone,things you could customize on a flip phone,"Candidate, not proof of duplicate"
-0.490,440,2,90s,Warmup,"{p}, what was your first screen name, or one you’d pick? Share if you want.",broken a phone screen,"Candidate, not proof of duplicate"
-0.480,772,691,Confessions,Story Time,Tell two true things and one invented thing about your past hobbies.,Tell two true things and one invented thing about your first job.,"Candidate, not proof of duplicate"
-0.478,691,690,Story Time,Story Time,Tell two true things and one invented thing about your first job.,Tell two true things and one invented thing about past vacations.,"Candidate, not proof of duplicate"
-0.477,373,361,70s,70s,"disco songs, by title","{p}, what would your disco name be? Share if you want.","Candidate, not proof of duplicate"
-0.474,177,54,Chaos,Warmup,get locked in a store overnight,locked myself out,"Candidate, not proof of duplicate"
-0.466,892,42,Around the USA,Warmup,Foods named for American places,places named after people,"Candidate, not proof of duplicate"
-0.465,926,325,Around the World,Raw,What is one tradition from elsewhere that you would like to learn about from someone who practices it?,"{p}, what tradition do you want to keep? Share if you want.","Candidate, not proof of duplicate"
-0.458,771,689,Confessions,Story Time,Tell two true things and one invented thing about your unusual habits.,Tell two true things and one invented thing about your childhood.,"Candidate, not proof of duplicate"
-0.450,102,79,Theatre,Theatre,things found backstage,whispered too loudly backstage,"Candidate, not proof of duplicate"
-0.447,772,689,Confessions,Story Time,Tell two true things and one invented thing about your past hobbies.,Tell two true things and one invented thing about your childhood.,"Candidate, not proof of duplicate"
-0.446,514,125,2000s,Spicy,burned a CD for a crush,had a crush on someone in this room,"Candidate, not proof of duplicate"
-0.446,690,689,Story Time,Story Time,Tell two true things and one invented thing about past vacations.,Tell two true things and one invented thing about your childhood.,"Candidate, not proof of duplicate"
-0.444,591,103,Movies & TV,Theatre,movie villains,villains in plays,"Candidate, not proof of duplicate"
-0.441,150,125,Spicy,Spicy,had a crush on a friend’s partner,had a crush on someone in this room,"Candidate, not proof of duplicate"
-0.439,1031,991,Icebreakers · Casual,Travel & Adventure,What do you enjoy doing early in the morning that others might do at night?,Early-morning flights,"Candidate, not proof of duplicate"
-0.436,194,192,Chaos,Chaos,{p}: Clap once before giving a spoken answer.,"{p}: Use a whisper when giving a spoken answer, if comfortable.","Candidate, not proof of duplicate"
-0.434,835,343,Adulting,Raw,What purchase would you now spend more on than you did ten years ago?,"{p}, what advice would you give yourself five years ago? Share if you want.","Candidate, not proof of duplicate"
-0.434,351,345,Raw,Raw,"{p}, what small thing makes your whole day? Share if you want.","{p}, what makes you feel most like yourself? Share if you want.","Candidate, not proof of duplicate"
-0.432,638,631,Music,Music,Name three objects that could be used as percussion instruments.,instruments,"Candidate, not proof of duplicate"
-0.431,238,176,Random,Chaos,"{p}, tell a joke",run for president as a joke,"Candidate, not proof of duplicate"
-0.428,817,703,Couples,How Well Do You Know Me?,spend a day doing each other's favorite activities or discover a new one together,What hobby would {p} happily spend a whole day doing?,"Candidate, not proof of duplicate"
-0.425,332,53,Raw,Warmup,"{p}, what do people get wrong about you? Share if you want.",sent a text to the wrong person,"Candidate, not proof of duplicate"
-0.425,321,53,Raw,Warmup,"{p}, who do you call when things go wrong? Share if you want.",sent a text to the wrong person,"Candidate, not proof of duplicate"
-0.423,615,439,Music,90s,songs with a place in the title,"90s songs, by title","Candidate, not proof of duplicate"
-0.423,316,15,Would You Rather,Warmup,always smell like fries or always have sticky hands,things that are sticky,"Candidate, not proof of duplicate"
-0.419,301,190,Would You Rather,Chaos,narrate your life out loud or have a laugh track,Everyone: Do not laugh out loud.,"Candidate, not proof of duplicate"
-0.416,700,430,How Well Do You Know Me?,80s,What would {p} choose as the mascot for a fictional company?,design a neon logo for a fictional company,"Candidate, not proof of duplicate"
-0.415,615,599,Music,Music,songs with a place in the title,"love songs, by title","Candidate, not proof of duplicate"
-0.414,776,773,Plot Twist,Plot Twist,Trade places in the turn order with another player.,Reverse the turn order.,"Candidate, not proof of duplicate"
-0.409,1077,496,Icebreakers · Getting Personal,2000s,What kind of information do you prefer to keep off social media?,early social media sites,"Candidate, not proof of duplicate"
-0.409,976,332,Travel & Adventure,Raw,booked something for the wrong date,"{p}, what do people get wrong about you? Share if you want.","Candidate, not proof of duplicate"
-0.409,976,321,Travel & Adventure,Raw,booked something for the wrong date,"{p}, who do you call when things go wrong? Share if you want.","Candidate, not proof of duplicate"
-0.409,615,373,Music,70s,songs with a place in the title,"disco songs, by title","Candidate, not proof of duplicate"
-0.408,457,379,90s,70s,90s toys,70s toys,"Candidate, not proof of duplicate"
-0.404,812,251,Couples,Fill the Blank,What would you put in a relationship time capsule that is neither a photo nor a letter?,The time capsule contained only ___.,"Candidate, not proof of duplicate"
-0.402,222,213,Random,Random,"{p}, make {q} laugh in 15 seconds.","{p}, explain the rules of an invented sport in 15 seconds.","Candidate, not proof of duplicate"
-0.402,149,141,Spicy,Spicy,stalked an ex online,get back with an ex,"Candidate, not proof of duplicate"
-0.400,933,257,Around the World,Fill the Blank,ways people greet each other without words,My last words will be ___.,"Candidate, not proof of duplicate"
-0.397,822,325,Couples,Raw,{p} and {q}: invent competing anniversary traditions.,"{p}, what tradition do you want to keep? Share if you want.","Candidate, not proof of duplicate"
-0.395,338,160,Raw,Spicy,"{p}, what compliment do you still think about? Share if you want.",{p} and {q}: compliment battle. Keep going until someone smiles.,"Candidate, not proof of duplicate"
-0.395,745,196,Unhinged,Chaos,Name three terrible names for a cruise ship.,truly terrible names for a bakery,"Candidate, not proof of duplicate"
-0.395,618,439,Music,90s,songs with a color in the title,"90s songs, by title","Candidate, not proof of duplicate"
-0.391,975,332,Travel & Adventure,Raw,packed for the wrong weather,"{p}, what do people get wrong about you? Share if you want.","Candidate, not proof of duplicate"
-0.391,975,321,Travel & Adventure,Raw,packed for the wrong weather,"{p}, who do you call when things go wrong? Share if you want.","Candidate, not proof of duplicate"
-0.390,618,615,Music,Music,songs with a color in the title,songs with a place in the title,"Candidate, not proof of duplicate"
-0.389,546,316,Food,Would You Rather,share their fries,always smell like fries or always have sticky hands,"Candidate, not proof of duplicate"
-0.387,618,599,Music,Music,songs with a color in the title,"love songs, by title","Candidate, not proof of duplicate"
-0.386,414,406,80s,80s,arcade games,played in an arcade,"Candidate, not proof of duplicate"
-0.384,1081,339,Icebreakers · Getting Personal,Raw,Tell us about a time you discovered your first impression of a place was inaccurate.,"{p}, what was your first impression of {q}, and what is it now? Share if you want.","Candidate, not proof of duplicate"
-0.383,772,771,Confessions,Confessions,Tell two true things and one invented thing about your past hobbies.,Tell two true things and one invented thing about your unusual habits.,"Candidate, not proof of duplicate"
-0.382,397,361,70s,70s,"{p}, strike your best disco pose","{p}, what would your disco name be? Share if you want.","Candidate, not proof of duplicate"
-0.382,771,690,Confessions,Story Time,Tell two true things and one invented thing about your unusual habits.,Tell two true things and one invented thing about past vacations.,"Candidate, not proof of duplicate"
-0.382,618,373,Music,70s,songs with a color in the title,"disco songs, by title","Candidate, not proof of duplicate"
-0.382,807,291,Couples,Would You Rather,What's the funniest thing someone's done to win you over?,be the funniest or the smartest person in the room,"Candidate, not proof of duplicate"
-0.381,511,484,2000s,2000s,2000s reality shows,"{p}, invent the premise for a ridiculous 2000s reality competition.","Candidate, not proof of duplicate"
-0.381,609,600,Music,Music,gone to a concert alone,"{p}, what was your first concert or the one you wish it was? Share if you want.","Candidate, not proof of duplicate"
-0.379,1028,1007,Icebreakers · Casual,Icebreakers · Casual,What everyday task do you prefer to do the old-fashioned way?,What old-fashioned phrase should make a comeback?,"Candidate, not proof of duplicate"
-0.378,424,400,80s,80s,quote an 80s movie daily,"{p}, what would your 80s movie be called? Share if you want.","Candidate, not proof of duplicate"
-0.377,117,102,Theatre,Theatre,Anyone who has run lights or sound: share a backstage memory.,things found backstage,"Candidate, not proof of duplicate"
-0.377,528,45,Food,Warmup,eaten a whole pizza alone,pizza toppings,"Candidate, not proof of duplicate"
-0.374,439,83,90s,Theatre,"90s songs, by title","songs from musicals, by title only","Candidate, not proof of duplicate"
-0.372,492,332,2000s,Raw,used a GPS that got it wrong,"{p}, what do people get wrong about you? Share if you want.","Candidate, not proof of duplicate"
-0.372,492,321,2000s,Raw,used a GPS that got it wrong,"{p}, who do you call when things go wrong? Share if you want.","Candidate, not proof of duplicate"
-0.371,304,24,Would You Rather,Warmup,have summer forever or fall forever,move to a cabin forever,"Candidate, not proof of duplicate"
-0.371,796,238,Plot Twist,Random,Argue that every meeting should begin with a joke.,"{p}, tell a joke","Candidate, not proof of duplicate"
-0.371,882,880,Around the USA,Around the USA,What feature would you give a fictional American town to attract visitors?,What American town name sounds like a fictional place?,"Candidate, not proof of duplicate"
-0.370,615,83,Music,Theatre,songs with a place in the title,"songs from musicals, by title only","Candidate, not proof of duplicate"
-0.368,564,115,Movies & TV,Theatre,"{p}, who would play you in a movie? Share if you want.","{p}, what role would you never play again? Share if you want.","Candidate, not proof of duplicate"
-0.368,895,731,Around the USA,Unhinged,U.S. cities known for professional sports teams,What harmless object should have its own professional sports league?,"Candidate, not proof of duplicate"
-0.368,599,83,Music,Theatre,"love songs, by title","songs from musicals, by title only","Candidate, not proof of duplicate"
-0.367,518,502,2000s,2000s,Describe a fictional flip-phone game that would have become a hit in the 2000s.,have a sparkly flip phone,"Candidate, not proof of duplicate"
-0.365,102,84,Theatre,Theatre,things found backstage,words printed on backstage warning signs,"Candidate, not proof of duplicate"
-0.363,428,93,80s,Theatre,have had the biggest hair,be the biggest diva,"Candidate, not proof of duplicate"
-0.363,373,83,70s,Theatre,"disco songs, by title","songs from musicals, by title only","Candidate, not proof of duplicate"
-0.362,103,86,Theatre,Theatre,villains in plays,plays with a name in the title,"Candidate, not proof of duplicate"
-0.362,864,705,2010s,How Well Do You Know Me?,2010s video game consoles,What would {p} save first in a video game inventory?,"Candidate, not proof of duplicate"
-0.362,611,151,Music,Spicy,lied about my favorite song,lied about my age,"Candidate, not proof of duplicate"
-0.361,125,124,Spicy,Spicy,had a crush on someone in this room,plan an extravagant surprise for a crush,"Candidate, not proof of duplicate"
-0.359,518,480,2000s,2000s,Describe a fictional flip-phone game that would have become a hit in the 2000s.,things you could customize on a flip phone,"Candidate, not proof of duplicate"
-0.358,797,119,Plot Twist,Theatre,"Before your next turn, get someone to say the word “banana” without directly asking them to say it.",Everyone: Bow whenever you say the word “show”.,"Candidate, not proof of duplicate"
-0.356,269,180,Fill the Blank,Chaos,The wedding was going fine until ___.,things not to say at a wedding,"Candidate, not proof of duplicate"
-0.356,1024,240,Icebreakers · Casual,Fill the Blank,Look around: which object here would make the strangest museum exhibit?,The museum’s newest exhibit: ___.,"Candidate, not proof of duplicate"
-0.355,1021,345,Icebreakers · Casual,Raw,What kind of weather makes you most productive?,"{p}, what makes you feel most like yourself? Share if you want.","Candidate, not proof of duplicate"
-0.355,906,884,Around the USA,Around the USA,live in a mountain town in the Rockies or a small town on the Gulf Coast,What is your favorite thing about small-town America?,"Candidate, not proof of duplicate"
-0.354,397,205,70s,Random,"{p}, strike your best disco pose",Everyone strike a statue pose. Last person to move wins.,"Candidate, not proof of duplicate"
-0.352,937,325,Around the World,Raw,celebrated a holiday that wasn't part of my own traditions growing up,"{p}, what tradition do you want to keep? Share if you want.","Candidate, not proof of duplicate"
-0.352,1173,332,Icebreakers · Unfiltered,Raw,What would you do to make a wrong decision right even if nobody else knew about it?,"{p}, what do people get wrong about you? Share if you want.","Candidate, not proof of duplicate"
-0.352,1173,321,Icebreakers · Unfiltered,Raw,What would you do to make a wrong decision right even if nobody else knew about it?,"{p}, who do you call when things go wrong? Share if you want.","Candidate, not proof of duplicate"
-0.352,1156,1108,Icebreakers · Unfiltered,Icebreakers · Deep Connections,"When a disagreement becomes personal, what do you need to remember about the other person?",What is a personal belief you have made more room for others to disagree with?,"Candidate, not proof of duplicate"
-0.352,942,298,Around the World,Would You Rather,live abroad for a year to learn a new skill,be able to repair any broken object or learn any new skill in a day,"Candidate, not proof of duplicate"
-0.352,123,89,Theatre,Theatre,"{p}, deliver an ordinary grocery list as if it were a tragic monologue.",cry at their own monologue,"Candidate, not proof of duplicate"
-0.351,1051,345,Icebreakers · Getting Personal,Raw,What makes you feel respected during a disagreement?,"{p}, what makes you feel most like yourself? Share if you want.","Candidate, not proof of duplicate"
-0.351,800,542,Plot Twist,Food,"Before your next turn, get two people to agree on a favorite dessert.",eat dessert first,"Candidate, not proof of duplicate"
-0.351,1092,752,Icebreakers · Getting Personal,Confessions,What part of getting ready for a special occasion do you secretly enjoy?,What's something you secretly enjoy complaining about?,"Candidate, not proof of duplicate"
-0.350,273,173,Fill the Blank,Chaos,I’m banned from the library for ___.,get banned from a buffet,"Candidate, not proof of duplicate"
-0.350,1191,1144,Icebreakers · Unfiltered,Icebreakers · Deep Connections,What does it mean to you to make peace with something that cannot be changed?,What does it mean to you to leave a place better than you found it?,"Candidate, not proof of duplicate"
-0.346,618,83,Music,Theatre,songs with a color in the title,"songs from musicals, by title only","Candidate, not proof of duplicate"
-0.345,67,66,Warmup,Warmup,Raise your hand if you have a pet. Share a pet story if you like.,Raise your hand if you’re wearing black.,"Candidate, not proof of duplicate"
-0.344,104,101,Theatre,Theatre,Dickens characters,Shakespeare characters,"Candidate, not proof of duplicate"
-0.344,924,923,Around the World,Around the World,Which country would you like to experience through a local family's ordinary day?,What would you want a visitor from another country to experience in your hometown?,"Candidate, not proof of duplicate"
-0.343,739,19,Unhinged,Warmup,{p} and {q}: each delivers a campaign speech to become mayor of the sofa.,become mayor,"Candidate, not proof of duplicate"
-0.343,344,98,Raw,Theatre,"{p}, what friendship do you miss? Share if you want.",miss an entrance,"Candidate, not proof of duplicate"
-0.342,1066,927,Icebreakers · Getting Personal,Around the World,Tell us about a time you learned something useful from a younger person.,Tell us about a time you learned something surprising about another culture.,"Candidate, not proof of duplicate"
-0.341,377,361,70s,70s,Name three accessories for an absurd disco outfit.,"{p}, what would your disco name be? Share if you want.","Candidate, not proof of duplicate"
-0.340,1204,238,Closer Connections,Random,What kind of shared joke tends to stick with you for years?,"{p}, tell a joke","Candidate, not proof of duplicate"
-0.340,763,338,Confessions,Raw,What oddly specific compliment would make you feel absurdly proud?,"{p}, what compliment do you still think about? Share if you want.","Candidate, not proof of duplicate"
-0.339,1154,252,Icebreakers · Unfiltered,Fill the Blank,When has more freedom exposed a limitation you did not expect?,My therapist did not expect ___.,"Candidate, not proof of duplicate"
-0.339,609,106,Music,Theatre,gone to a concert alone,gone up on a line,"Candidate, not proof of duplicate"
-0.338,768,332,Confessions,Raw,walked into the wrong car or room by mistake,"{p}, what do people get wrong about you? Share if you want.","Candidate, not proof of duplicate"
-0.338,768,321,Confessions,Raw,walked into the wrong car or room by mistake,"{p}, who do you call when things go wrong? Share if you want.","Candidate, not proof of duplicate"
-0.338,586,564,Movies & TV,Movies & TV,play the villain,"{p}, who would play you in a movie? Share if you want.","Candidate, not proof of duplicate"
-0.338,523,522,Food,Food,"{p}, what would your last meal be? Share if you want.","{p}, invent a three-course meal around one vegetable.","Candidate, not proof of duplicate"
-0.337,448,432,90s,80s,rented a movie from a video store,Name three things you might find in an 80s video rental store.,"Candidate, not proof of duplicate"
-0.337,231,212,Random,Random,"{p}, describe the nearest object without using its color, shape, or name.","{p}, sell the nearest object like an infomercial.","Candidate, not proof of duplicate"
-0.337,338,130,Raw,Spicy,"{p}, what compliment do you still think about? Share if you want.",mistake a friendly compliment for a marriage proposal,"Candidate, not proof of duplicate"
-0.330,611,567,Music,Movies & TV,lied about my favorite song,lied about watching a show,"Candidate, not proof of duplicate"
-0.329,589,34,Movies & TV,Warmup,talk through the whole movie,talk their way out of a ticket,"Candidate, not proof of duplicate"
-0.329,669,332,Story Time,Raw,When did you confidently do something completely wrong?,"{p}, what do people get wrong about you? Share if you want.","Candidate, not proof of duplicate"
-0.329,669,321,Story Time,Raw,When did you confidently do something completely wrong?,"{p}, who do you call when things go wrong? Share if you want.","Candidate, not proof of duplicate"
-0.328,441,340,90s,Raw,"{p}, what 90s show shaped you? Share if you want.","{p}, what experience do you and {q} share that shaped your friendship?","Candidate, not proof of duplicate"
-0.326,1156,37,Icebreakers · Unfiltered,Warmup,"When a disagreement becomes personal, what do you need to remember about the other person?",remember every password except the one they need,"Candidate, not proof of duplicate"
-0.326,651,30,Hot Takes,Warmup,Having a birthday week,forget their own birthday,"Candidate, not proof of duplicate"
-0.326,804,676,Couples,Story Time,What small gesture makes {p} feel appreciated?,Tell us about a time a surprisingly small gesture saved the day.,"Candidate, not proof of duplicate"
-0.326,838,678,Adulting,Story Time,What is the most pointless meeting you've ever attended?,What happened at the most chaotic dinner you've attended?,"Candidate, not proof of duplicate"
-0.326,1047,567,Icebreakers · Getting Personal,Movies & TV,What is a decision you make differently when nobody is watching?,lied about watching a show,"Candidate, not proof of duplicate"
-0.326,962,918,Travel & Adventure,Around the World,What place would you love to experience in a completely different season?,Which international celebration would you love to experience in person?,"Candidate, not proof of duplicate"
-0.326,306,304,Would You Rather,Would You Rather,know every secret here or keep yours forever,have summer forever or fall forever,"Candidate, not proof of duplicate"
-0.325,877,374,Around the USA,70s,What place in the United States feels most like home to you?,films from the 1970s set outside the United States,"Candidate, not proof of duplicate"
-0.324,689,58,Story Time,Warmup,Tell two true things and one invented thing about your childhood.,"{p}, if you could have one object from your childhood back, what would it be?","Candidate, not proof of duplicate"
-0.324,529,523,Food,Food,pretended a takeout meal was homemade,"{p}, what would your last meal be? Share if you want.","Candidate, not proof of duplicate"
-0.323,681,456,Story Time,90s,Tell us about an unlikely friendship you made.,1990s films about unlikely friendships,"Candidate, not proof of duplicate"
-0.323,904,889,Around the USA,Around the USA,become a national park ranger,U.S. national parks,"Candidate, not proof of duplicate"
-0.323,954,215,Around the World,Random,Name an item you might see in an international train station.,"{p}, announce a delayed fictional train as if you were a station announcer.","Candidate, not proof of duplicate"
-0.322,717,257,How Well Do You Know Me?,Fill the Blank,Which three words would {p} use to describe their decorating style?,My last words will be ___.,"Candidate, not proof of duplicate"
-0.321,524,333,Food,Raw,"{p}, what dish are you secretly proud of? Share if you want.","{p}, when did you last feel really proud of yourself? Share if you want.","Candidate, not proof of duplicate"
-0.320,560,424,Movies & TV,80s,"{p}, what movie can you quote by heart? Share if you want.",quote an 80s movie daily,"Candidate, not proof of duplicate"
-0.320,607,332,Music,Raw,sung the wrong lyrics proudly,"{p}, what do people get wrong about you? Share if you want.","Candidate, not proof of duplicate"
-0.320,607,321,Music,Raw,sung the wrong lyrics proudly,"{p}, who do you call when things go wrong? Share if you want.","Candidate, not proof of duplicate"
-0.320,576,574,Movies & TV,Movies & TV,crime shows,game shows,"Candidate, not proof of duplicate"
-0.320,589,559,Movies & TV,Movies & TV,talk through the whole movie,talk show hosts,"Candidate, not proof of duplicate"
-0.319,633,628,Music,Music,karaoke crowd favorites,win karaoke,"Candidate, not proof of duplicate"
-0.318,775,774,Plot Twist,Plot Twist,Choose the next card's pack.,Choose who leads the next card.,"Candidate, not proof of duplicate"
-0.318,109,2,Theatre,Warmup,broken a prop,broken a phone screen,"Candidate, not proof of duplicate"
-0.317,619,91,Music,Theatre,famous duos,become a famous director,"Candidate, not proof of duplicate"
-0.317,875,440,2010s,90s,Name three ways to personalize a 2010s smartphone home screen.,"{p}, what was your first screen name, or one you’d pick? Share if you want.","Candidate, not proof of duplicate"
-0.317,640,329,Hot Takes,Raw,What is something people pretend to enjoy?,"{p}, what’s something you pretend you’re fine with but aren’t? Share if you want.","Candidate, not proof of duplicate"
-0.316,706,388,How Well Do You Know Me?,70s,What would {p} name a new pet?,own a pet rock and name it,"Candidate, not proof of duplicate"
-0.315,555,21,Food,Warmup,lied about liking someone’s cooking,win a cooking show,"Candidate, not proof of duplicate"
-0.315,512,47,2000s,Warmup,ringtones or phone brands back then,car brands,"Candidate, not proof of duplicate"
-0.315,959,579,Travel & Adventure,Movies & TV,What is one item you never travel without?,holiday movies,"Candidate, not proof of duplicate"
-0.315,699,28,How Well Do You Know Me?,Warmup,What part of an instruction manual would {p} skip first?,read the manual,"Candidate, not proof of duplicate"
-0.315,593,208,Movies & TV,Random,movies with an animal star,Everyone make an animal noise,"Candidate, not proof of duplicate"
-0.315,608,531,Music,Food,cried to a song in the car,cried over onions,"Candidate, not proof of duplicate"
-0.314,680,322,Story Time,Raw,When did you realize you were completely out of your depth?,"{p}, when did you first realize an adult you admired was imperfect?","Candidate, not proof of duplicate"
-0.314,1056,342,Icebreakers · Getting Personal,Raw,What is a responsibility you now find genuinely enjoyable?,"{p}, what responsibility would you like to share rather than carry alone?","Candidate, not proof of duplicate"
-0.314,935,523,Around the World,Food,tried to order a meal using only gestures,"{p}, what would your last meal be? Share if you want.","Candidate, not proof of duplicate"
-0.313,600,330,Music,Raw,"{p}, what was your first concert or the one you wish it was? Share if you want.","{p}, who here do you wish you saw more? Share if you want.","Candidate, not proof of duplicate"
-0.313,1000,446,Icebreakers · Casual,90s,What would you name a café if you owned one?,owned a Furby,"Candidate, not proof of duplicate"
-0.312,233,222,Random,Random,Group challenge: name 15 animals in 20 seconds,"{p}, make {q} laugh in 15 seconds.","Candidate, not proof of duplicate"
-0.311,617,288,Music,Would You Rather,bands that are animals,talk to animals or to babies,"Candidate, not proof of duplicate"
-0.311,414,44,80s,Warmup,arcade games,board games,"Candidate, not proof of duplicate"
-0.311,706,67,How Well Do You Know Me?,Warmup,What would {p} name a new pet?,Raise your hand if you have a pet. Share a pet story if you like.,"Candidate, not proof of duplicate"
-0.310,1161,115,Icebreakers · Unfiltered,Theatre,What is a role you feel you have been playing for too long?,"{p}, what role would you never play again? Share if you want.","Candidate, not proof of duplicate"
-0.310,1039,345,Icebreakers · Casual,Raw,What makes a restaurant feel welcoming before you order?,"{p}, what makes you feel most like yourself? Share if you want.","Candidate, not proof of duplicate"
-0.308,569,413,Movies & TV,80s,talked to the TV,80s TV shows,"Candidate, not proof of duplicate"
-0.308,348,330,Raw,Raw,"{p}, what do you wish people asked you about? Share if you want.","{p}, who here do you wish you saw more? Share if you want.","Candidate, not proof of duplicate"
-0.308,807,670,Couples,Story Time,What's the funniest thing someone's done to win you over?,What's the funniest misunderstanding you've been part of?,"Candidate, not proof of duplicate"
-0.308,711,14,How Well Do You Know Me?,Warmup,What would {p} collect if money were no object?,things people collect in sets,"Candidate, not proof of duplicate"
-0.307,862,815,2010s,Couples,made a playlist for a road trip on my phone,take a spontaneous road trip together or plan every stop in advance,"Candidate, not proof of duplicate"
-0.307,586,115,Movies & TV,Theatre,play the villain,"{p}, what role would you never play again? Share if you want.","Candidate, not proof of duplicate"
-0.307,66,65,Warmup,Warmup,Raise your hand if you’re wearing black.,Raise your hand if you’ve checked your phone in the last five minutes.,"Candidate, not proof of duplicate"
-0.307,488,449,2000s,90s,used a digital camera at a party,used a disposable camera,"Candidate, not proof of duplicate"
-0.307,790,274,Plot Twist,Fill the Blank,{p} and {q}: each pitch a ridiculous new holiday in 20 seconds.,The new holiday honors ___.,"Candidate, not proof of duplicate"
-0.307,121,91,Theatre,Theatre,{p}: Call the player to your left “Director” when addressing them.,become a famous director,"Candidate, not proof of duplicate"
-0.306,804,345,Couples,Raw,What small gesture makes {p} feel appreciated?,"{p}, what makes you feel most like yourself? Share if you want.","Candidate, not proof of duplicate"
-0.306,569,393,Movies & TV,70s,talked to the TV,70s TV shows,"Candidate, not proof of duplicate"
-0.306,1095,345,Icebreakers · Getting Personal,Raw,What makes a difficult task feel manageable to you?,"{p}, what makes you feel most like yourself? Share if you want.","Candidate, not proof of duplicate"
-0.306,320,132,Raw,Spicy,"{p}, what do you need more of right now? Share if you want.",swipe right on everyone,"Candidate, not proof of duplicate"
-0.306,872,496,2010s,2000s,remember the original design of popular social media logos,early social media sites,"Candidate, not proof of duplicate"
-0.306,844,197,Adulting,Chaos,excuses used in workplace meetings,excuses for being late,"Candidate, not proof of duplicate"
-0.305,1001,345,Icebreakers · Casual,Raw,Which smell makes you think of a particular season?,"{p}, what makes you feel most like yourself? Share if you want.","Candidate, not proof of duplicate"
-0.305,985,219,Travel & Adventure,Random,have a perfect weather forecast or always find a good parking space,"{p}, give a fictional weather forecast for each season in six words total.","Candidate, not proof of duplicate"
-0.305,567,151,Movies & TV,Spicy,lied about watching a show,lied about my age,"Candidate, not proof of duplicate"
-0.304,557,543,Food,Food,"{p}, what should the signature dish of this group be?",send a dish back,"Candidate, not proof of duplicate"
-0.302,1218,345,Closer Connections,Raw,What makes sharing silence with someone comfortable?,"{p}, what makes you feel most like yourself? Share if you want.","Candidate, not proof of duplicate"
-0.301,191,161,Chaos,Spicy,{p}: End each spoken answer with a playful drumroll sound.,{p}: End your spoken answers with “if you know what I mean”.,"Candidate, not proof of duplicate"
-0.301,306,24,Would You Rather,Warmup,know every secret here or keep yours forever,move to a cabin forever,"Candidate, not proof of duplicate"
-0.301,1081,674,Icebreakers · Getting Personal,Story Time,Tell us about a time you discovered your first impression of a place was inaccurate.,Tell us about a time you discovered a hidden talent in someone you already knew.,"Candidate, not proof of duplicate"
-0.300,236,222,Random,Random,"{p}, name five things in this room that are round, in ten seconds.","{p}, make {q} laugh in 15 seconds.","Candidate, not proof of duplicate"
-0.300,808,257,Couples,Fill the Blank,What is the funniest example of two people communicating without words?,My last words will be ___.,"Candidate, not proof of duplicate"
-0.300,999,813,Icebreakers · Casual,Couples,What ordinary task have you turned into a personal ritual?,What personal habit has someone close to you helped you rethink?,"Candidate, not proof of duplicate"
-0.299,1077,483,Icebreakers · Getting Personal,2000s,What kind of information do you prefer to keep off social media?,"{p}, what would your early social-media page look like if you designed it today?","Candidate, not proof of duplicate"
-0.298,1039,654,Icebreakers · Casual,Hot Takes,What makes a restaurant feel welcoming before you order?,Going to a restaurant alone,"Candidate, not proof of duplicate"
-0.298,1182,345,Icebreakers · Unfiltered,Raw,What makes you hesitate to celebrate something before it is certain?,"{p}, what makes you feel most like yourself? Share if you want.","Candidate, not proof of duplicate"
-0.296,1048,345,Icebreakers · Getting Personal,Raw,What kind of introduction makes you excited to meet someone?,"{p}, what makes you feel most like yourself? Share if you want.","Candidate, not proof of duplicate"
-0.295,1076,689,Icebreakers · Getting Personal,Story Time,Describe a harmless rule you believed as a child that turned out to be invented.,Tell two true things and one invented thing about your childhood.,"Candidate, not proof of duplicate"
-0.295,1045,328,Icebreakers · Casual,Raw,What do you prefer to make yourself rather than buy ready-made?,"{p}, what are you ready to let go of? Share if you want.","Candidate, not proof of duplicate"
-0.295,999,856,Icebreakers · Casual,2010s,What ordinary task have you turned into a personal ritual?,What ordinary task suddenly became easier during the 2010s?,"Candidate, not proof of duplicate"
-0.294,1119,1086,Icebreakers · Deep Connections,Icebreakers · Getting Personal,Which invisible form of work do you think deserves more public recognition?,Which aspiration would you happily pursue even without receiving public recognition?,"Candidate, not proof of duplicate"
-0.293,1058,1012,Icebreakers · Getting Personal,Icebreakers · Casual,What topic did you become curious about unexpectedly?,What has unexpectedly become your go-to snack?,"Candidate, not proof of duplicate"
-0.291,1068,819,Icebreakers · Getting Personal,Couples,What do you do when a conversation becomes awkward?,Name a food that is awkward to eat on a first date.,"Candidate, not proof of duplicate"
-0.290,1077,872,Icebreakers · Getting Personal,2010s,What kind of information do you prefer to keep off social media?,remember the original design of popular social media logos,"Candidate, not proof of duplicate"
-0.288,1152,1085,Icebreakers · Unfiltered,Icebreakers · Getting Personal,What is a change you have resisted because it might alter how others see you?,What unexpected benefit came from a change you initially resisted?,"Candidate, not proof of duplicate"
-0.286,1090,345,Icebreakers · Getting Personal,Raw,What makes you remember a story long after hearing it?,"{p}, what makes you feel most like yourself? Share if you want.","Candidate, not proof of duplicate"
-0.285,1044,940,Icebreakers · Casual,Around the World,Would you rather browse a street market or a small workshop? Explain your pick.,make friends at an international street market without sharing a language,"Candidate, not proof of duplicate"
-0.283,1100,257,Icebreakers · Deep Connections,Fill the Blank,"When you are upset, what helps you find words for the actual problem?",My last words will be ___.,"Candidate, not proof of duplicate"
-0.282,1132,920,Icebreakers · Deep Connections,Around the World,What unfamiliar custom would you prefer to understand before forming an opinion about it?,"If you could instantly understand one unfamiliar language, which would you choose?","Candidate, not proof of duplicate"
-0.278,1049,342,Icebreakers · Getting Personal,Raw,What responsibility did you grow into earlier than expected?,"{p}, what responsibility would you like to share rather than carry alone?","Candidate, not proof of duplicate"
-0.275,1047,323,Icebreakers · Getting Personal,Raw,What is a decision you make differently when nobody is watching?,"{p}, what would you do differently if nobody expected anything from you?","Candidate, not proof of duplicate"
-0.271,1160,1134,Icebreakers · Unfiltered,Icebreakers · Deep Connections,When have you felt included in a group but still unable to contribute something meaningful?,What do you think you contribute to a group when you are at your best?,"Candidate, not proof of duplicate"
-0.271,1016,345,Icebreakers · Casual,Raw,What activity makes an ordinary Sunday feel special?,"{p}, what makes you feel most like yourself? Share if you want.","Candidate, not proof of duplicate"
-0.267,1206,257,Closer Connections,Fill the Blank,What topic would you welcome the chance to hear each person here explain in their own words?,My last words will be ___.,"Candidate, not proof of duplicate"
-0.266,1009,342,Icebreakers · Casual,Raw,What is an unusual item you always carry?,"{p}, what responsibility would you like to share rather than carry alone?","Candidate, not proof of duplicate"
-0.265,1214,709,Closer Connections,How Well Do You Know Me?,What is a way you express care that might not be immediately obvious?,What is {p}'s most obvious tell when they're tired?,"Candidate, not proof of duplicate"
-0.265,1018,715,Icebreakers · Casual,How Well Do You Know Me?,What would you put on a personalized welcome mat?,What would {p} put on a personalized license plate?,"Candidate, not proof of duplicate"
-0.265,1098,811,Icebreakers · Deep Connections,Couples,What makes a shared decision feel fair even when the outcome is not your preference?,What shared decision seemed trivial at the time but had a big impact?,"Candidate, not proof of duplicate"
-0.260,1068,760,Icebreakers · Getting Personal,Confessions,What do you do when a conversation becomes awkward?,What's the most awkward voicemail you've ever left?,"Candidate, not proof of duplicate"
-0.259,1045,23,Icebreakers · Casual,Warmup,What do you prefer to make yourself rather than buy ready-made?,buy something from a 3 a.m. ad,"Candidate, not proof of duplicate"
-0.258,1000,394,Icebreakers · Casual,70s,What would you name a café if you owned one?,owned a lava lamp,"Candidate, not proof of duplicate"
-0.257,1068,382,Icebreakers · Getting Personal,70s,What do you do when a conversation becomes awkward?,have a living room with a conversation pit,"Candidate, not proof of duplicate"
-0.257,1147,641,Icebreakers · Unfiltered,Hot Takes,Which unwritten rule in your family or community would you question if you could start fresh?,What unwritten social rule should disappear?,"Candidate, not proof of duplicate"
-0.255,1122,257,Icebreakers · Deep Connections,Fill the Blank,What does a meaningful apology require beyond saying the words?,My last words will be ___.,"Candidate, not proof of duplicate"
-0.252,1012,82,Icebreakers · Casual,Theatre,What has unexpectedly become your go-to snack?,eaten a prop snack,"Candidate, not proof of duplicate"
-0.252,1223,1218,Closer Connections,Closer Connections,"Describe something you would feel comfortable learning from another player, and why.",What makes sharing silence with someone comfortable?,"Candidate, not proof of duplicate"
-0.251,1098,345,Icebreakers · Deep Connections,Raw,What makes a shared decision feel fair even when the outcome is not your preference?,"{p}, what makes you feel most like yourself? Share if you want.","Candidate, not proof of duplicate"
-0.250,998,557,Icebreakers · Casual,Food,What would be your signature item at a neighborhood potluck?,"{p}, what should the signature dish of this group be?","Candidate, not proof of duplicate"
-0.249,1194,1177,Icebreakers · Unfiltered,Icebreakers · Unfiltered,What is a kind of problem you have learned you cannot solve for someone else?,What is something you have learned not to explain to everyone?,"Candidate, not proof of duplicate"
-0.249,1208,318,Closer Connections,Would You Rather,Invent a name for a future gathering involving the people here.,see the past or see the future,"Candidate, not proof of duplicate"
-0.247,1036,58,Icebreakers · Casual,Warmup,Describe a landmark from your childhood neighborhood without naming it.,"{p}, if you could have one object from your childhood back, what would it be?","Candidate, not proof of duplicate"
-0.246,1207,340,Closer Connections,Raw,What is a thing you would like to experience from somebody else's perspective?,"{p}, what experience do you and {q} share that shaped your friendship?","Candidate, not proof of duplicate"
-0.244,1208,69,Closer Connections,Warmup,Invent a name for a future gathering involving the people here.,Everyone invent a two-word nickname for the current gathering.,"Candidate, not proof of duplicate"
-0.244,1065,1031,Icebreakers · Getting Personal,Icebreakers · Casual,What is something you prefer doing alone even though you enjoy company?,What do you enjoy doing early in the morning that others might do at night?,"Candidate, not proof of duplicate"
-0.244,1213,1200,Closer Connections,Closer Connections,What is a subject you enjoy revisiting with a person as you get to know them better?,What do you enjoy noticing about people before you know them well?,"Candidate, not proof of duplicate"
-0.243,1108,1051,Icebreakers · Deep Connections,Icebreakers · Getting Personal,What is a personal belief you have made more room for others to disagree with?,What makes you feel respected during a disagreement?,"Candidate, not proof of duplicate"
-0.243,1200,294,Closer Connections,Would You Rather,What do you enjoy noticing about people before you know them well?,know when or know how your phone will die,"Candidate, not proof of duplicate"
-0.242,1169,345,Icebreakers · Unfiltered,Raw,Which situation makes your usual sense of humor disappear?,"{p}, what makes you feel most like yourself? Share if you want.","Candidate, not proof of duplicate"
-0.242,1112,698,Icebreakers · Deep Connections,How Well Do You Know Me?,When has keeping a confidence taught you something about your own character?,Which fictional character is most like {p}?,"Candidate, not proof of duplicate"
-0.242,1071,327,Icebreakers · Getting Personal,Raw,Which part of your day would surprise a person who followed you around?,"{p}, when did someone surprise you with kindness? Share if you want.","Candidate, not proof of duplicate"
-0.242,1015,364,Icebreakers · Casual,70s,Which kind of souvenir tells the best story about how it was found?,"{p}, what’s your best family story from the 70s? Share if you want.","Candidate, not proof of duplicate"
-0.241,1048,4,Icebreakers · Getting Personal,Warmup,What kind of introduction makes you excited to meet someone?,forgotten a name mid-introduction,"Candidate, not proof of duplicate"
-0.240,1032,345,Icebreakers · Casual,Raw,What little luxury makes a long journey feel shorter?,"{p}, what makes you feel most like yourself? Share if you want.","Candidate, not proof of duplicate"
-0.240,1190,323,Icebreakers · Unfiltered,Raw,What commitment would you make differently if you knew then what you know now?,"{p}, what would you do differently if nobody expected anything from you?","Candidate, not proof of duplicate"
-0.240,1124,1064,Icebreakers · Deep Connections,Icebreakers · Getting Personal,What life choice do you admire in another person even though you would not make it yourself?,What is a form of generosity you admire?,"Candidate, not proof of duplicate"
-0.240,1196,487,Icebreakers · Unfiltered,2000s,What side of your personality only appears when you feel free from a schedule?,had a ringtone as a personality,"Candidate, not proof of duplicate"
-0.239,1033,273,Icebreakers · Casual,Fill the Blank,What would you add to a community library besides books?,I’m banned from the library for ___.,"Candidate, not proof of duplicate"
-0.239,1140,1098,Icebreakers · Deep Connections,Icebreakers · Deep Connections,What is a decision you would still make even knowing the outcome would disappoint you?,What makes a shared decision feel fair even when the outcome is not your preference?,"Candidate, not proof of duplicate"
-0.239,1231,250,Closer Connections,Fill the Blank,Choose something another player mentioned today and explain why it stayed with you.,I knew the date was over when they mentioned ___.,"Candidate, not proof of duplicate"
-0.238,1000,372,Icebreakers · Casual,70s,What would you name a café if you owned one?,owned a beanbag chair,"Candidate, not proof of duplicate"
-0.238,1056,1029,Icebreakers · Getting Personal,Icebreakers · Casual,What is a responsibility you now find genuinely enjoyable?,What is a silly thing that you still find genuinely funny?,"Candidate, not proof of duplicate"
-0.238,1000,860,Icebreakers · Casual,2010s,What would you name a café if you owned one?,owned a fidget spinner,"Candidate, not proof of duplicate"
-0.238,1052,579,Icebreakers · Getting Personal,Movies & TV,What side of yourself tends to come out on vacation?,holiday movies,"Candidate, not proof of duplicate"
-0.237,1012,809,Icebreakers · Casual,Couples,What has unexpectedly become your go-to snack?,What song title would make an unexpectedly funny anniversary card?,"Candidate, not proof of duplicate"
-0.236,1072,320,Icebreakers · Getting Personal,Raw,What is a detail you like to get right when planning a celebration for someone else?,"{p}, what do you need more of right now? Share if you want.","Candidate, not proof of duplicate"
-0.234,1207,1096,Closer Connections,Icebreakers · Getting Personal,What is a thing you would like to experience from somebody else's perspective?,Which experience made you reconsider how you learn?,"Candidate, not proof of duplicate"
-0.233,1200,1013,Closer Connections,Icebreakers · Casual,What do you enjoy noticing about people before you know them well?,What is a tiny courtesy you always notice?,"Candidate, not proof of duplicate"
-0.232,1178,962,Icebreakers · Unfiltered,Travel & Adventure,What recurring problem do you think needs a completely different definition rather than a new solution?,What place would you love to experience in a completely different season?,"Candidate, not proof of duplicate"
-0.231,1039,293,Icebreakers · Casual,Would You Rather,What makes a restaurant feel welcoming before you order?,have every package delivered early or every restaurant order ready immediately,"Candidate, not proof of duplicate"
-0.230,1087,153,Icebreakers · Getting Personal,Spicy,What is one way you make important dates memorable?,gone on two dates in one day,"Candidate, not proof of duplicate"
+1.000 433/402 80s (N): made a mixtape  |  80s (T): {p}, what would be on your mixtape? Share if you want.
+1.000 331/320 Raw (T): {p}, what do people get wrong about you? Share if you want.  |  Raw (T): {p}, who do you call when things go wrong? Share if you want.
+0.723 192/118 Chaos (R): Everyone: Do not say the word “no”.  |  Theatre (R): Everyone: Bow whenever you say the word “show”.
+0.680 430/399 80s (C): 80s movies  |  80s (T): {p}, what would your 80s movie be called? Share if you want.
+0.649 412/392 80s (C): 80s TV shows  |  70s (C): 70s TV shows
+0.635 476/473 90s (T): {p}, make the dial-up internet noise  |  90s (N): used dial-up internet
+0.626 496/472 2000s (C): 2000s video games  |  90s (C): 90s video games
+0.625 771/689 Confessions (Y): Tell two true things and one invented thing about your past hobbies.  |  Story Time (Y): Tell two true things and one invented thing about past vacations.
+0.610 598/438 Music (C): love songs, by title  |  90s (C): 90s songs, by title
+0.595 598/372 Music (C): love songs, by title  |  70s (C): disco songs, by title
+0.586 690/688 Story Time (Y): Tell two true things and one invented thing about your first job.  |  Story Time (Y): Tell two true things and one invented thing about your childhood.
+0.584 1231/324 Closer Connections (E): If this group started a tradition, what would you want it to be?  |  Raw (T): {p}, what tradition do you want to keep? Share if you want.
+0.580 438/372 90s (C): 90s songs, by title  |  70s (C): disco songs, by title
+0.558 1175/353 Icebreakers · Unfiltered (E): What’s something you got away with as a kid that still makes you laugh?  |  Raw (T): {p}, who was the one that got away? Share if you want.
+0.556 430/423 80s (C): 80s movies  |  80s (V): quote an 80s movie daily
+0.543 569/124 Movies & TV (N): had a crush on a cartoon  |  Spicy (N): had a crush on someone in this room
+0.537 779/778 Plot Twist (J): Save a friend: give another player a shield that cancels their next penalty.  |  Plot Twist (J): Lucky escape: bank a shield that cancels your next penalty.
+0.532 672/195 Story Time (S): Tell us about your first truly terrible job.  |  Chaos (C): truly terrible names for a bakery
+0.528 392/361 70s (C): 70s TV shows  |  70s (T): {p}, which 70s TV family would adopt you? Share if you want.
+0.523 124/80 Spicy (N): had a crush on someone in this room  |  Theatre (N): had a crush on a castmate
+0.522 118/117 Theatre (R): Everyone: Bow whenever you say the word “show”.  |  Theatre (E): Take a bow
+0.510 1038/653 Icebreakers · Casual (E): What’s the first sign that a restaurant is going to be good?  |  Hot Takes (O): Going to a restaurant alone
+0.501 495/482 2000s (C): early social media sites  |  2000s (T): {p}, what would your early social-media page look like if you designed it today?
+0.493 869/265 2010s (V): still have an old group chat from the 2010s  |  Fill the Blank (B): The group chat was never the same after ___.
+0.492 439/1 90s (T): {p}, what was your first screen name, or one you’d pick? Share if you want.  |  Warmup (N): broken a phone screen
+0.490 770/690 Confessions (Y): Tell two true things and one invented thing about your unusual habits.  |  Story Time (Y): Tell two true things and one invented thing about your first job.
+0.489 501/479 2000s (V): have a sparkly flip phone  |  2000s (C): things you could customize on a flip phone
+0.485 134/52 Spicy (N): sent a text and hidden from the reply  |  Warmup (N): sent a text to the wrong person
+0.484 771/690 Confessions (Y): Tell two true things and one invented thing about your past hobbies.  |  Story Time (Y): Tell two true things and one invented thing about your first job.
+0.480 690/689 Story Time (Y): Tell two true things and one invented thing about your first job.  |  Story Time (Y): Tell two true things and one invented thing about past vacations.
+0.480 796/192 Plot Twist (Z): Before your next turn, get someone to say the word “banana” without directly asking them to say it.  |  Chaos (R): Everyone: Do not say the word “no”.
+0.477 372/360 70s (C): disco songs, by title  |  70s (T): {p}, what would your disco name be? Share if you want.
+0.474 176/53 Chaos (V): get locked in a store overnight  |  Warmup (N): locked myself out
+0.467 1031/861 Icebreakers · Casual (E): What’s the first thing you pack for a road trip?  |  2010s (N): made a playlist for a road trip on my phone
+0.466 891/41 Around the USA (C): Foods named for American places  |  Warmup (C): places named after people
+0.465 770/688 Confessions (Y): Tell two true things and one invented thing about your unusual habits.  |  Story Time (Y): Tell two true things and one invented thing about your childhood.
+0.458 771/688 Confessions (Y): Tell two true things and one invented thing about your past hobbies.  |  Story Time (Y): Tell two true things and one invented thing about your childhood.
+0.455 689/688 Story Time (Y): Tell two true things and one invented thing about past vacations.  |  Story Time (Y): Tell two true things and one invented thing about your childhood.
+0.453 925/324 Around the World (T): What is one tradition from elsewhere that you would like to learn about from someone who practices it?  |  Raw (T): {p}, what tradition do you want to keep? Share if you want.
+0.450 101/78 Theatre (C): things found backstage  |  Theatre (N): whispered too loudly backstage
+0.447 590/102 Movies & TV (C): movie villains  |  Theatre (C): villains in plays
+0.446 149/124 Spicy (N): had a crush on a friend’s partner  |  Spicy (N): had a crush on someone in this room
+0.445 513/124 2000s (N): burned a CD for a crush  |  Spicy (N): had a crush on someone in this room
+0.445 1085/1042 Icebreakers · Getting Personal (E): What would you love to get really good at just for fun?  |  Icebreakers · Casual (E): Name a word that’s just fun to say.
+0.443 350/344 Raw (T): {p}, what small thing makes your whole day? Share if you want.  |  Raw (T): {p}, what makes you feel most like yourself? Share if you want.
+0.443 237/175 Random (X): {p}, tell a joke  |  Chaos (V): run for president as a joke
+0.439 1198/522 Closer Connections (E): What’s a meal you’d love to cook for the people here?  |  Food (T): {p}, what would your last meal be? Share if you want.
+0.438 834/342 Adulting (T): What purchase would you now spend more on than you did ten years ago?  |  Raw (T): {p}, what advice would you give yourself five years ago? Share if you want.
+0.432 637/630 Music (F): Name three objects that could be used as percussion instruments.  |  Music (C): instruments
+0.431 699/429 How Well Do You Know Me? (Q): What would {p} choose as the mascot for a fictional company?  |  80s (V): design a neon logo for a fictional company
+0.430 614/598 Music (C): songs with a place in the title  |  Music (C): love songs, by title
+0.426 193/191 Chaos (R): {p}: Clap once before giving a spoken answer.  |  Chaos (R): {p}: Use a whisper when giving a spoken answer, if comfortable.
+0.425 1226/679 Closer Connections (E): What did someone do that made you realize they really knew you?  |  Story Time (S): When did you realize you were completely out of your depth?
+0.424 315/14 Would You Rather (W): always smell like fries or always have sticky hands  |  Warmup (C): things that are sticky
+0.422 1222/153 Closer Connections (E): What would you ask someone here about a time in their life you didn't know them?  |  Spicy (N): kissed someone whose name I didn’t know
+0.422 614/438 Music (C): songs with a place in the title  |  90s (C): 90s songs, by title
+0.421 331/52 Raw (T): {p}, what do people get wrong about you? Share if you want.  |  Warmup (N): sent a text to the wrong person
+0.421 320/52 Raw (T): {p}, who do you call when things go wrong? Share if you want.  |  Warmup (N): sent a text to the wrong person
+0.419 1042/192 Icebreakers · Casual (E): Name a word that’s just fun to say.  |  Chaos (R): Everyone: Do not say the word “no”.
+0.416 1220/344 Closer Connections (E): What makes you know you can count on someone?  |  Raw (T): {p}, what makes you feel most like yourself? Share if you want.
+0.413 300/189 Would You Rather (W): narrate your life out loud or have a laugh track  |  Chaos (R): Everyone: Do not laugh out loud.
+0.412 816/702 Couples (W): spend a day doing each other's favorite activities or discover a new one together  |  How Well Do You Know Me? (Q): What hobby would {p} happily spend a whole day doing?
+0.411 775/772 Plot Twist (J): Trade places in the turn order with another player.  |  Plot Twist (J): Reverse the turn order.
+0.409 932/256 Around the World (C): ways people greet each other without words  |  Fill the Blank (B): My last words will be ___.
+0.408 614/372 Music (C): songs with a place in the title  |  70s (C): disco songs, by title
+0.407 456/378 90s (C): 90s toys  |  70s (C): 70s toys
+0.407 811/250 Couples (T): What would you put in a relationship time capsule that is neither a photo nor a letter?  |  Fill the Blank (B): The time capsule contained only ___.
+0.406 148/140 Spicy (N): stalked an ex online  |  Spicy (V): get back with an ex
+0.403 617/598 Music (C): songs with a color in the title  |  Music (C): love songs, by title
+0.403 975/331 Travel & Adventure (N): booked something for the wrong date  |  Raw (T): {p}, what do people get wrong about you? Share if you want.
+0.403 975/320 Travel & Adventure (N): booked something for the wrong date  |  Raw (T): {p}, who do you call when things go wrong? Share if you want.
+0.399 221/212 Random (X): {p}, make {q} laugh in 15 seconds.  |  Random (X): {p}, explain the rules of an invented sport in 15 seconds.
+0.399 337/159 Raw (T): {p}, what compliment do you still think about? Share if you want.  |  Spicy (D): {p} and {q}: compliment battle. Keep going until someone smiles.
+0.395 617/438 Music (C): songs with a color in the title  |  90s (C): 90s songs, by title
+0.392 608/599 Music (N): gone to a concert alone  |  Music (T): {p}, what was your first concert or the one you wish it was? Share if you want.
+0.391 1201/520 Closer Connections (E): What’s a game from your childhood you’d love to teach us?  |  Food (T): {p}, what food did you hate as a kid but love now? Share if you want.
+0.389 1181/7 Icebreakers · Unfiltered (E): What’s the weirdest thing you’ve Googled in the middle of the night?  |  Warmup (N): googled myself
+0.389 821/324 Couples (D): {p} and {q}: invent competing anniversary traditions.  |  Raw (T): {p}, what tradition do you want to keep? Share if you want.
+0.389 744/195 Unhinged (F): Name three terrible names for a cruise ship.  |  Chaos (C): truly terrible names for a bakery
+0.388 1058/256 Icebreakers · Getting Personal (E): Describe your childhood bedroom in three words. Why those three?  |  Fill the Blank (B): My last words will be ___.
+0.388 617/614 Music (C): songs with a color in the title  |  Music (C): songs with a place in the title
+0.386 545/315 Food (V): share their fries  |  Would You Rather (W): always smell like fries or always have sticky hands
+0.384 413/405 80s (C): arcade games  |  80s (N): played in an arcade
+0.384 396/360 70s (T): {p}, strike your best disco pose  |  70s (T): {p}, what would your disco name be? Share if you want.
+0.383 771/770 Confessions (Y): Tell two true things and one invented thing about your past hobbies.  |  Confessions (Y): Tell two true things and one invented thing about your unusual habits.
+0.382 598/82 Music (C): love songs, by title  |  Theatre (C): songs from musicals, by title only
+0.382 617/372 Music (C): songs with a color in the title  |  70s (C): disco songs, by title
+0.382 795/237 Plot Twist (A): Argue that every meeting should begin with a joke.  |  Random (X): {p}, tell a joke
+0.381 974/331 Travel & Adventure (N): packed for the wrong weather  |  Raw (T): {p}, what do people get wrong about you? Share if you want.
+0.381 974/320 Travel & Adventure (N): packed for the wrong weather  |  Raw (T): {p}, who do you call when things go wrong? Share if you want.
+0.381 1196/344 Closer Connections (E): What’s a little thing that makes you excited to see someone again?  |  Raw (T): {p}, what makes you feel most like yourself? Share if you want.
+0.380 770/689 Confessions (Y): Tell two true things and one invented thing about your unusual habits.  |  Story Time (Y): Tell two true things and one invented thing about past vacations.
+0.380 510/483 2000s (C): 2000s reality shows  |  2000s (T): {p}, invent the premise for a ridiculous 2000s reality competition.
+0.379 423/399 80s (V): quote an 80s movie daily  |  80s (T): {p}, what would your 80s movie be called? Share if you want.
+0.379 116/101 Theatre (E): Anyone who has run lights or sound: share a backstage memory.  |  Theatre (C): things found backstage
+0.377 527/44 Food (N): eaten a whole pizza alone  |  Warmup (C): pizza toppings
+0.376 1048/341 Icebreakers · Getting Personal (E): What was your first real grown-up responsibility?  |  Raw (T): {p}, what responsibility would you like to share rather than carry alone?
+0.375 1188/1115 Icebreakers · Unfiltered (E): What’s something you do a lot better than your friends realize?  |  Icebreakers · Deep Connections (E): What did a good friend do that taught you how to be a better friend?
+0.374 438/82 90s (C): 90s songs, by title  |  Theatre (C): songs from musicals, by title only
+0.372 303/23 Would You Rather (W): have summer forever or fall forever  |  Warmup (V): move to a cabin forever
+0.370 881/879 Around the USA (T): What feature would you give a fictional American town to attract visitors?  |  Around the USA (T): What American town name sounds like a fictional place?
+0.368 614/82 Music (C): songs with a place in the title  |  Theatre (C): songs from musicals, by title only
+0.367 491/331 2000s (N): used a GPS that got it wrong  |  Raw (T): {p}, what do people get wrong about you? Share if you want.
+0.367 491/320 2000s (N): used a GPS that got it wrong  |  Raw (T): {p}, who do you call when things go wrong? Share if you want.
+0.367 610/150 Music (N): lied about my favorite song  |  Spicy (N): lied about my age
+0.367 517/501 2000s (E): Describe a fictional flip-phone game that would have become a hit in the 2000s.  |  2000s (V): have a sparkly flip phone
+0.365 1226/321 Closer Connections (E): What did someone do that made you realize they really knew you?  |  Raw (T): {p}, when did you first realize an adult you admired was imperfect?
+0.364 427/92 80s (V): have had the biggest hair  |  Theatre (V): be the biggest diva
+0.364 1071/29 Icebreakers · Getting Personal (E): What do you do to make someone’s birthday feel special?  |  Warmup (V): forget their own birthday
+0.363 1053/331 Icebreakers · Getting Personal (E): What’s the best thing you learned by doing it wrong first?  |  Raw (T): {p}, what do people get wrong about you? Share if you want.
+0.363 1053/320 Icebreakers · Getting Personal (E): What’s the best thing you learned by doing it wrong first?  |  Raw (T): {p}, who do you call when things go wrong? Share if you want.
+0.363 372/82 70s (C): disco songs, by title  |  Theatre (C): songs from musicals, by title only
+0.362 102/85 Theatre (C): villains in plays  |  Theatre (C): plays with a name in the title
+0.362 894/730 Around the USA (C): U.S. cities known for professional sports teams  |  Unhinged (T): What harmless object should have its own professional sports league?
+0.361 101/83 Theatre (C): things found backstage  |  Theatre (C): words printed on backstage warning signs
+0.361 1024/625 Icebreakers · Casual (E): What would you talk about if you had your own radio show?  |  Music (V): conduct the radio
+0.361 268/179 Fill the Blank (B): The wedding was going fine until ___.  |  Chaos (C): things not to say at a wedding
+0.361 563/114 Movies & TV (T): {p}, who would play you in a movie? Share if you want.  |  Theatre (T): {p}, what role would you never play again? Share if you want.
+0.360 905/883 Around the USA (W): live in a mountain town in the Rockies or a small town on the Gulf Coast  |  Around the USA (T): What is your favorite thing about small-town America?
+0.360 806/290 Couples (T): What's the funniest thing someone's done to win you over?  |  Would You Rather (W): be the funniest or the smartest person in the room
+0.360 1058/418 Icebreakers · Getting Personal (E): Describe your childhood bedroom in three words. Why those three?  |  80s (C): things in an 80s bedroom
+0.359 863/704 2010s (C): 2010s video game consoles  |  How Well Do You Know Me? (Q): What would {p} save first in a video game inventory?
+0.359 517/479 2000s (E): Describe a fictional flip-phone game that would have become a hit in the 2000s.  |  2000s (C): things you could customize on a flip phone
+0.358 1031/814 Icebreakers · Casual (E): What’s the first thing you pack for a road trip?  |  Couples (W): take a spontaneous road trip together or plan every stop in advance
+0.356 936/324 Around the World (N): celebrated a holiday that wasn't part of my own traditions growing up  |  Raw (T): {p}, what tradition do you want to keep? Share if you want.
+0.356 124/123 Spicy (N): had a crush on someone in this room  |  Spicy (V): plan an extravagant surprise for a crush
+0.355 396/204 70s (T): {p}, strike your best disco pose  |  Random (X): Everyone strike a statue pose. Last person to move wins.
+0.354 1172/668 Icebreakers · Unfiltered (E): Tell us about a time you confidently gave the wrong answer.  |  Story Time (S): When did you confidently do something completely wrong?
+0.353 1181/1160 Icebreakers · Unfiltered (E): What’s the weirdest thing you’ve Googled in the middle of the night?  |  Icebreakers · Unfiltered (E): What’s the weirdest thing you’ve done to look busy?
+0.352 923/922 Around the World (T): Which country would you like to experience through a local family's ordinary day?  |  Around the World (T): What would you want a visitor from another country to experience in your hometown?
+0.352 941/297 Around the World (V): live abroad for a year to learn a new skill  |  Would You Rather (W): be able to repair any broken object or learn any new skill in a day
+0.352 272/172 Fill the Blank (B): I’m banned from the library for ___.  |  Chaos (V): get banned from a buffet
+0.349 122/88 Theatre (X): {p}, deliver an ordinary grocery list as if it were a tragic monologue.  |  Theatre (V): cry at their own monologue
+0.349 1057/854 Icebreakers · Getting Personal (E): What unlikely subject have you gone down a rabbit hole researching?  |  2010s (T): What was your favorite internet rabbit hole in the 2010s?
+0.347 799/541 Plot Twist (Z): Before your next turn, get two people to agree on a favorite dessert.  |  Food (V): eat dessert first
+0.346 796/118 Plot Twist (Z): Before your next turn, get someone to say the word “banana” without directly asking them to say it.  |  Theatre (R): Everyone: Bow whenever you say the word “show”.
+0.346 617/82 Music (C): songs with a color in the title  |  Theatre (C): songs from musicals, by title only
+0.345 1081/836 Icebreakers · Getting Personal (E): What did your parents think you’d grow up to do?  |  Adulting (T): What was the first sign you were becoming your parents?
+0.344 1032/43 Icebreakers · Casual (E): What board game do you never get tired of?  |  Warmup (C): board games
+0.344 103/100 Theatre (C): Dickens characters  |  Theatre (C): Shakespeare characters
+0.343 376/360 70s (F): Name three accessories for an absurd disco outfit.  |  70s (T): {p}, what would your disco name be? Share if you want.
+0.343 738/18 Unhinged (D): {p} and {q}: each delivers a campaign speech to become mayor of the sofa.  |  Warmup (V): become mayor
+0.342 1041/522 Icebreakers · Casual (E): What ingredient makes almost any meal better?  |  Food (T): {p}, what would your last meal be? Share if you want.
+0.342 66/65 Warmup (E): Raise your hand if you have a pet. Share a pet story if you like.  |  Warmup (E): Raise your hand if you’re wearing black.
+0.341 1162/769 Icebreakers · Unfiltered (E): What opinion have you kept to yourself just to avoid a debate?  |  Confessions (N): ordered something just to avoid asking a question
+0.341 762/337 Confessions (T): What oddly specific compliment would make you feel absurdly proud?  |  Raw (T): {p}, what compliment do you still think about? Share if you want.
+0.340 230/211 Random (X): {p}, describe the nearest object without using its color, shape, or name.  |  Random (X): {p}, sell the nearest object like an infomercial.
+0.339 343/97 Raw (T): {p}, what friendship do you miss? Share if you want.  |  Theatre (V): miss an entrance
+0.339 337/129 Raw (T): {p}, what compliment do you still think about? Share if you want.  |  Spicy (V): mistake a friendly compliment for a marriage proposal
+0.338 585/563 Movies & TV (V): play the villain  |  Movies & TV (T): {p}, who would play you in a movie? Share if you want.
+0.336 447/431 90s (N): rented a movie from a video store  |  80s (F): Name three things you might find in an 80s video rental store.
+0.335 1159/1014 Icebreakers · Unfiltered (E): What’s the most unnecessary thing you’ve brought on a vacation?  |  Icebreakers · Casual (E): What’s the strangest souvenir you’ve brought home?
+0.334 767/331 Confessions (N): walked into the wrong car or room by mistake  |  Raw (T): {p}, what do people get wrong about you? Share if you want.
+0.334 767/320 Confessions (N): walked into the wrong car or room by mistake  |  Raw (T): {p}, who do you call when things go wrong? Share if you want.
+0.333 1178/1116 Icebreakers · Unfiltered (E): What’s something you wouldn’t do even for a lot of money?  |  Icebreakers · Deep Connections (E): What’s something money can’t buy that matters a lot to you?
+0.332 523/332 Food (T): {p}, what dish are you secretly proud of? Share if you want.  |  Raw (T): {p}, when did you last feel really proud of yourself? Share if you want.
+0.331 876/373 Around the USA (T): What place in the United States feels most like home to you?  |  70s (C): films from the 1970s set outside the United States
+0.331 440/339 90s (T): {p}, what 90s show shaped you? Share if you want.  |  Raw (T): {p}, what experience do you and {q} share that shaped your friendship?
+0.331 716/256 How Well Do You Know Me? (Q): Which three words would {p} use to describe their decorating style?  |  Fill the Blank (B): My last words will be ___.
+0.330 522/521 Food (T): {p}, what would your last meal be? Share if you want.  |  Food (T): {p}, invent a three-course meal around one vegetable.
+0.330 610/566 Music (N): lied about my favorite song  |  Movies & TV (N): lied about watching a show
+0.329 1041/344 Icebreakers · Casual (E): What ingredient makes almost any meal better?  |  Raw (T): {p}, what makes you feel most like yourself? Share if you want.
+0.329 803/675 Couples (Q): What small gesture makes {p} feel appreciated?  |  Story Time (S): Tell us about a time a surprisingly small gesture saved the day.
+0.328 1172/331 Icebreakers · Unfiltered (E): Tell us about a time you confidently gave the wrong answer.  |  Raw (T): {p}, what do people get wrong about you? Share if you want.
+0.328 1172/320 Icebreakers · Unfiltered (E): Tell us about a time you confidently gave the wrong answer.  |  Raw (T): {p}, who do you call when things go wrong? Share if you want.
+0.328 575/573 Movies & TV (C): crime shows  |  Movies & TV (C): game shows
+0.328 1190/344 Icebreakers · Unfiltered (E): What did you once think was romantic that now makes you cringe?  |  Raw (T): {p}, what makes you feel most like yourself? Share if you want.
+0.328 588/33 Movies & TV (V): talk through the whole movie  |  Warmup (V): talk their way out of a ticket
+0.327 305/303 Would You Rather (W): know every secret here or keep yours forever  |  Would You Rather (W): have summer forever or fall forever
+0.327 554/20 Food (N): lied about liking someone’s cooking  |  Warmup (V): win a cooking show
+0.327 668/331 Story Time (S): When did you confidently do something completely wrong?  |  Raw (T): {p}, what do people get wrong about you? Share if you want.
+0.327 668/320 Story Time (S): When did you confidently do something completely wrong?  |  Raw (T): {p}, who do you call when things go wrong? Share if you want.
+0.326 903/888 Around the USA (V): become a national park ranger  |  Around the USA (C): U.S. national parks
+0.326 608/105 Music (N): gone to a concert alone  |  Theatre (N): gone up on a line
+0.324 1024/588 Icebreakers · Casual (E): What would you talk about if you had your own radio show?  |  Movies & TV (V): talk through the whole movie
+0.322 953/214 Around the World (M): Name an item you might see in an international train station.  |  Random (X): {p}, announce a delayed fictional train as if you were a station announcer.
+0.322 559/423 Movies & TV (T): {p}, what movie can you quote by heart? Share if you want.  |  80s (V): quote an 80s movie daily
+0.322 1023/699 Icebreakers · Casual (E): Which object in this room would you pick as a mascot?  |  How Well Do You Know Me? (Q): What would {p} choose as the mascot for a fictional company?
+0.321 1161/1140 Icebreakers · Unfiltered (E): What’s something you’re glad you’ve never tried?  |  Icebreakers · Deep Connections (E): What are you glad you didn’t give up on?
+0.321 1226/1102 Closer Connections (E): What did someone do that made you realize they really knew you?  |  Icebreakers · Deep Connections (E): When did you realize you were happy taking a different path from your friends?
+0.320 774/773 Plot Twist (J): Choose the next card's pack.  |  Plot Twist (J): Choose who leads the next card.
+0.319 632/627 Music (C): karaoke crowd favorites  |  Music (V): win karaoke
+0.319 1056/654 Icebreakers · Getting Personal (E): What do you tend to do when you show up early to a party?  |  Hot Takes (A): Convince the room that arriving early to a party is worse than arriving late.
+0.318 874/439 2010s (F): Name three ways to personalize a 2010s smartphone home screen.  |  90s (T): {p}, what was your first screen name, or one you’d pick? Share if you want.
+0.318 588/558 Movies & TV (V): talk through the whole movie  |  Movies & TV (C): talk show hosts
+0.318 528/522 Food (N): pretended a takeout meal was homemade  |  Food (T): {p}, what would your last meal be? Share if you want.
+0.317 680/455 Story Time (S): Tell us about an unlikely friendship you made.  |  90s (C): 1990s films about unlikely friendships
+0.316 618/90 Music (C): famous duos  |  Theatre (V): become a famous director
+0.316 108/1 Theatre (N): broken a prop  |  Warmup (N): broken a phone screen
+0.316 705/387 How Well Do You Know Me? (Q): What would {p} name a new pet?  |  70s (V): own a pet rock and name it
+0.316 568/412 Movies & TV (N): talked to the TV  |  80s (C): 80s TV shows
+0.316 650/29 Hot Takes (O): Having a birthday week  |  Warmup (V): forget their own birthday
+0.316 511/46 2000s (C): ringtones or phone brands back then  |  Warmup (C): car brands
+0.315 803/344 Couples (Q): What small gesture makes {p} feel appreciated?  |  Raw (T): {p}, what makes you feel most like yourself? Share if you want.
+0.315 413/43 80s (C): arcade games  |  Warmup (C): board games
+0.314 1184/640 Icebreakers · Unfiltered (E): What’s a social situation where you wish you could disappear?  |  Hot Takes (T): What unwritten social rule should disappear?
+0.314 232/221 Random (X): Group challenge: name 15 animals in 20 seconds  |  Random (X): {p}, make {q} laugh in 15 seconds.
+0.314 568/392 Movies & TV (N): talked to the TV  |  70s (C): 70s TV shows
+0.314 1015/344 Icebreakers · Casual (E): What makes a regular Sunday feel like a treat?  |  Raw (T): {p}, what makes you feel most like yourself? Share if you want.
+0.314 698/27 How Well Do You Know Me? (Q): What part of an instruction manual would {p} skip first?  |  Warmup (V): read the manual
+0.313 1156/52 Icebreakers · Unfiltered (E): What’s the funniest accidental text you’ve sent?  |  Warmup (N): sent a text to the wrong person
+0.313 710/13 How Well Do You Know Me? (Q): What would {p} collect if money were no object?  |  Warmup (C): things people collect in sets
+0.313 607/530 Music (N): cried to a song in the car  |  Food (N): cried over onions
+0.313 606/331 Music (N): sung the wrong lyrics proudly  |  Raw (T): {p}, what do people get wrong about you? Share if you want.
+0.313 606/320 Music (N): sung the wrong lyrics proudly  |  Raw (T): {p}, who do you call when things go wrong? Share if you want.
+0.313 999/445 Icebreakers · Casual (E): What would you name a café if you owned one?  |  90s (N): owned a Furby
+0.312 441/114 90s (T): {p}, which boy band role would you fill? Share if you want.  |  Theatre (T): {p}, what role would you never play again? Share if you want.
+0.312 837/677 Adulting (T): What is the most pointless meeting you've ever attended?  |  Story Time (S): What happened at the most chaotic dinner you've attended?
+0.312 871/495 2010s (V): remember the original design of popular social media logos  |  2000s (C): early social media sites
+0.311 807/256 Couples (T): What is the funniest example of two people communicating without words?  |  Fill the Blank (B): My last words will be ___.
+0.311 616/287 Music (C): bands that are animals  |  Would You Rather (W): talk to animals or to babies
+0.310 592/207 Movies & TV (C): movies with an animal star  |  Random (X): Everyone make an animal noise
+0.309 705/66 How Well Do You Know Me? (Q): What would {p} name a new pet?  |  Warmup (E): Raise your hand if you have a pet. Share a pet story if you like.
+0.309 566/150 Movies & TV (N): lied about watching a show  |  Spicy (N): lied about my age
+0.309 1028/569 Icebreakers · Casual (E): Which cartoon character still cracks you up?  |  Movies & TV (N): had a crush on a cartoon
+0.309 120/90 Theatre (R): {p}: Call the player to your left “Director” when addressing them.  |  Theatre (V): become a famous director
+0.308 65/64 Warmup (E): Raise your hand if you’re wearing black.  |  Warmup (E): Raise your hand if you’ve checked your phone in the last five minutes.
+0.307 984/218 Travel & Adventure (W): have a perfect weather forecast or always find a good parking space  |  Random (X): {p}, give a fictional weather forecast for each season in six words total.
+0.307 934/522 Around the World (N): tried to order a meal using only gestures  |  Food (T): {p}, what would your last meal be? Share if you want.
+0.306 789/273 Plot Twist (D): {p} and {q}: each pitch a ridiculous new holiday in 20 seconds.  |  Fill the Blank (B): The new holiday honors ___.
+0.306 1042/118 Icebreakers · Casual (E): Name a word that’s just fun to say.  |  Theatre (R): Everyone: Bow whenever you say the word “show”.
+0.306 487/448 2000s (N): used a digital camera at a party  |  90s (N): used a disposable camera
+0.305 1175/344 Icebreakers · Unfiltered (E): What’s something you got away with as a kid that still makes you laugh?  |  Raw (T): {p}, what makes you feel most like yourself? Share if you want.
+0.304 843/196 Adulting (C): excuses used in workplace meetings  |  Chaos (C): excuses for being late
+0.304 1159/752 Icebreakers · Unfiltered (E): What’s the most unnecessary thing you’ve brought on a vacation?  |  Confessions (T): What's your most unnecessary rivalry?
+0.304 235/221 Random (X): {p}, name five things in this room that are round, in ten seconds.  |  Random (X): {p}, make {q} laugh in 15 seconds.
+0.304 1082/566 Icebreakers · Getting Personal (E): What’s an event you love watching but would never enter?  |  Movies & TV (N): lied about watching a show
+0.303 305/23 Would You Rather (W): know every secret here or keep yours forever  |  Warmup (V): move to a cabin forever
+0.302 961/917 Travel & Adventure (T): What place would you love to experience in a completely different season?  |  Around the World (T): Which international celebration would you love to experience in person?
+0.302 958/578 Travel & Adventure (T): What is one item you never travel without?  |  Movies & TV (C): holiday movies
+0.302 1071/650 Icebreakers · Getting Personal (E): What do you do to make someone’s birthday feel special?  |  Hot Takes (O): Having a birthday week
+0.300 803/350 Couples (Q): What small gesture makes {p} feel appreciated?  |  Raw (T): {p}, what small thing makes your whole day? Share if you want.
+0.300 1032/301 Icebreakers · Casual (E): What board game do you never get tired of?  |  Would You Rather (W): design the world's most beautiful park or the world's most popular board game
+0.299 1051/758 Icebreakers · Getting Personal (E): What side of you comes out when you’re on vacation?  |  Confessions (T): What's a nickname you hope never comes back?
+0.293 1147/639 Icebreakers · Unfiltered (E): What do you pretend to know more about than you actually do?  |  Hot Takes (T): What is something people pretend to enjoy?
+0.293 1176/968 Icebreakers · Unfiltered (E): What’s the worst thing you’ve ever eaten out of politeness?  |  Travel & Adventure (S): Tell us about the strangest place you've eaten while traveling.
+0.291 1091/327 Icebreakers · Getting Personal (E): What’s your favorite part of getting ready for a night out?  |  Raw (T): {p}, what are you ready to let go of? Share if you want.
+0.290 1028/697 Icebreakers · Casual (E): Which cartoon character still cracks you up?  |  How Well Do You Know Me? (Q): Which fictional character is most like {p}?
+0.290 1051/578 Icebreakers · Getting Personal (E): What side of you comes out when you’re on vacation?  |  Movies & TV (C): holiday movies
+0.289 1117/1106 Icebreakers · Deep Connections (E): What part of your younger self do you hope never changes?  |  Icebreakers · Deep Connections (E): What do you hope younger people get the chance to experience the way you did?
+0.287 1225/819 Closer Connections (E): What does a perfect night in with someone you love look like?  |  Couples (M): Name something that belongs in the perfect movie night.
+0.286 1020/804 Icebreakers · Casual (E): What do you love doing on a rainy afternoon?  |  Couples (Q): What is {p}'s favorite thing to do together on a rainy day?
+0.285 1168/344 Icebreakers · Unfiltered (E): What topic makes you lose your sense of humor?  |  Raw (T): {p}, what makes you feel most like yourself? Share if you want.
+0.285 1032/708 Icebreakers · Casual (E): What board game do you never get tired of?  |  How Well Do You Know Me? (Q): What is {p}'s most obvious tell when they're tired?
+0.285 1213/326 Closer Connections (E): What’s a little way you show someone you care?  |  Raw (T): {p}, when did someone surprise you with kindness? Share if you want.
+0.281 1024/33 Icebreakers · Casual (E): What would you talk about if you had your own radio show?  |  Warmup (V): talk their way out of a ticket
+0.279 1204/1200 Closer Connections (E): What’s a difference between you and a close friend that makes the friendship fun?  |  Closer Connections (E): What’s something fun you’ve never done with a friend but would like to try?
+0.278 1179/713 Icebreakers · Unfiltered (E): What would you quit immediately if nobody ever found out?  |  How Well Do You Know Me? (Q): What smell would immediately remind {p} of home?
+0.278 1096/923 Icebreakers · Deep Connections (E): What ordinary day from your life would you love to relive?  |  Around the World (T): Which country would you like to experience through a local family's ordinary day?
+0.276 1206/548 Closer Connections (E): Which person from your life would you invite to this table if you could?  |  Food (V): order for the whole table
+0.276 1101/322 Icebreakers · Deep Connections (E): What part of your childhood do you understand differently now?  |  Raw (T): {p}, what would you do differently if nobody expected anything from you?
+0.275 1164/806 Icebreakers · Unfiltered (E): What’s the funniest bad haircut you’ve had?  |  Couples (T): What's the funniest thing someone's done to win you over?
+0.273 1058/57 Icebreakers · Getting Personal (E): Describe your childhood bedroom in three words. Why those three?  |  Warmup (T): {p}, if you could have one object from your childhood back, what would it be?
+0.273 1166/523 Icebreakers · Unfiltered (E): What’s something you’re secretly jealous of?  |  Food (T): {p}, what dish are you secretly proud of? Share if you want.
+0.272 1059/322 Icebreakers · Getting Personal (E): What have you started doing differently in the last year?  |  Raw (T): {p}, what would you do differently if nobody expected anything from you?
+0.272 1231/925 Closer Connections (E): If this group started a tradition, what would you want it to be?  |  Around the World (T): What is one tradition from elsewhere that you would like to learn about from someone who practices it?
+0.272 1024/558 Icebreakers · Casual (E): What would you talk about if you had your own radio show?  |  Movies & TV (C): talk show hosts
+0.271 1121/333 Icebreakers · Deep Connections (E): What’s an apology you received that actually meant something?  |  Raw (T): {p}, what apology do you still owe someone? Share if you want.
+0.271 1031/774 Icebreakers · Casual (E): What’s the first thing you pack for a road trip?  |  Plot Twist (J): Choose the next card's pack.
+0.270 1081/1080 Icebreakers · Getting Personal (E): What did your parents think you’d grow up to do?  |  Icebreakers · Getting Personal (E): Where did you grow up wanting to live?
+0.269 1040/172 Icebreakers · Casual (E): What’s the best thing to find in a hotel breakfast buffet?  |  Chaos (V): get banned from a buffet
+0.267 1043/289 Icebreakers · Casual (E): Would you rather tour a chocolate factory or a movie set?  |  Would You Rather (W): give up cheese or chocolate
+0.267 1197/1020 Closer Connections (E): If we could spend an entire afternoon together anywhere, where would you take us?  |  Icebreakers · Casual (E): What do you love doing on a rainy afternoon?
+0.267 1204/344 Closer Connections (E): What’s a difference between you and a close friend that makes the friendship fun?  |  Raw (T): {p}, what makes you feel most like yourself? Share if you want.
+0.266 1230/1219 Closer Connections (E): Which answer tonight made you see someone in a new light?  |  Closer Connections (E): What would you want a photo of all of us to capture about tonight?
+0.264 1079/1064 Icebreakers · Getting Personal (E): What’s an activity you enjoy even when you’re losing?  |  Icebreakers · Getting Personal (E): What activity do you prefer doing by yourself?
+0.263 1213/1196 Closer Connections (E): What’s a little way you show someone you care?  |  Closer Connections (E): What’s a little thing that makes you excited to see someone again?
+0.262 1129/839 Icebreakers · Deep Connections (E): What do you wish you had spent less time worrying about?  |  Adulting (N): spent more time choosing a container than organizing its contents
+0.262 1051/958 Icebreakers · Getting Personal (E): What side of you comes out when you’re on vacation?  |  Travel & Adventure (T): What is one item you never travel without?
+0.262 1067/676 Icebreakers · Getting Personal (E): Are you the person who reads the instructions first or figures it out as you go?  |  Story Time (S): Tell us about a time you had to assemble something without instructions.
+0.262 1201/57 Closer Connections (E): What’s a game from your childhood you’d love to teach us?  |  Warmup (T): {p}, if you could have one object from your childhood back, what would it be?
+0.261 1228/29 Closer Connections (E): What do you hope the people closest to you never forget about you?  |  Warmup (V): forget their own birthday
+0.260 1039/29 Icebreakers · Casual (E): What’s one thing people always forget to bring to a picnic?  |  Warmup (V): forget their own birthday
+0.258 1189/331 Icebreakers · Unfiltered (E): When did trying to act cool go spectacularly wrong?  |  Raw (T): {p}, what do people get wrong about you? Share if you want.
+0.258 1189/320 Icebreakers · Unfiltered (E): When did trying to act cool go spectacularly wrong?  |  Raw (T): {p}, who do you call when things go wrong? Share if you want.
+0.258 1177/836 Icebreakers · Unfiltered (E): What do you hate admitting your parents were right about?  |  Adulting (T): What was the first sign you were becoming your parents?
+0.258 999/393 Icebreakers · Casual (E): What would you name a café if you owned one?  |  70s (N): owned a lava lamp
+0.258 1164/669 Icebreakers · Unfiltered (E): What’s the funniest bad haircut you’ve had?  |  Story Time (S): What's the funniest misunderstanding you've been part of?
+0.257 1103/876 Icebreakers · Deep Connections (E): What’s the first place that ever felt like home to you?  |  Around the USA (T): What place in the United States feels most like home to you?
+0.257 1101/57 Icebreakers · Deep Connections (E): What part of your childhood do you understand differently now?  |  Warmup (T): {p}, if you could have one object from your childhood back, what would it be?
+0.257 1012/344 Icebreakers · Casual (E): What little courtesy makes you smile when a stranger does it?  |  Raw (T): {p}, what makes you feel most like yourself? Share if you want.
+0.256 1210/192 Closer Connections (E): What’s a time someone went out of their way to keep their word?  |  Chaos (R): Everyone: Do not say the word “no”.
+0.256 1047/336 Icebreakers · Getting Personal (E): What kind of person can get you talking for hours?  |  Raw (T): {p}, what’s a dream you stopped talking about? Share if you want.
+0.256 1225/1098 Closer Connections (E): What does a perfect night in with someone you love look like?  |  Icebreakers · Deep Connections (E): What does a good life look like to you now?
+0.254 1220/293 Closer Connections (E): What makes you know you can count on someone?  |  Would You Rather (W): know when or know how your phone will die
+0.254 1066/828 Icebreakers · Getting Personal (E): What did you learn from a job you didn’t particularly like?  |  Adulting (T): What adult skill did you learn from the most unlikely person?
+0.253 1002/105 Icebreakers · Casual (E): What do you do to entertain yourself in a long line?  |  Theatre (N): gone up on a line
+0.253 1183/568 Icebreakers · Unfiltered (E): What’s something you talked yourself into doing that you should have left to a professional?  |  Movies & TV (N): talked to the TV
+0.252 1040/42 Icebreakers · Casual (E): What’s the best thing to find in a hotel breakfast buffet?  |  Warmup (C): breakfast cereals
+0.252 1061/647 Icebreakers · Getting Personal (E): When did you trust your gut and get it right?  |  Hot Takes (T): What type of review do you almost never trust?
+0.252 1108/322 Icebreakers · Deep Connections (E): What would you love your family to do differently for the next generation?  |  Raw (T): {p}, what would you do differently if nobody expected anything from you?
+0.251 1118/1072 Icebreakers · Deep Connections (E): Whose hard work made your life easier growing up?  |  Icebreakers · Getting Personal (E): What kind of hard work leaves you feeling good at the end of the day?
+0.251 1171/639 Icebreakers · Unfiltered (E): Name something you happily enjoy even if everyone else hates it.  |  Hot Takes (T): What is something people pretend to enjoy?
+0.251 1227/353 Closer Connections (E): What would you say to a friend who was about to move far away?  |  Raw (T): {p}, who was the one that got away? Share if you want.
+0.251 1047/173 Icebreakers · Getting Personal (E): What kind of person can get you talking for hours?  |  Chaos (V): believe a talking parrot
+0.250 1102/679 Icebreakers · Deep Connections (E): When did you realize you were happy taking a different path from your friends?  |  Story Time (S): When did you realize you were completely out of your depth?
+0.250 1213/825 Closer Connections (E): What’s a little way you show someone you care?  |  Couples (T): What is your favorite memory of laughing with someone you care about?
+0.249 1023/57 Icebreakers · Casual (E): Which object in this room would you pick as a mascot?  |  Warmup (T): {p}, if you could have one object from your childhood back, what would it be?
+0.249 1231/1059 Closer Connections (E): If this group started a tradition, what would you want it to be?  |  Icebreakers · Getting Personal (E): What have you started doing differently in the last year?
+0.249 1139/540 Icebreakers · Deep Connections (E): When did you have to start over, and what was good about the fresh start?  |  Food (V): start a food truck
+0.249 1166/751 Icebreakers · Unfiltered (E): What’s something you’re secretly jealous of?  |  Confessions (T): What's something you secretly enjoy complaining about?
+0.248 1147/54 Icebreakers · Unfiltered (E): What do you pretend to know more about than you actually do?  |  Warmup (N): pretended to know a song
+0.248 1041/262 Icebreakers · Casual (E): What ingredient makes almost any meal better?  |  Fill the Blank (B): Grandma’s secret ingredient is ___.
+0.246 1156/134 Icebreakers · Unfiltered (E): What’s the funniest accidental text you’ve sent?  |  Spicy (N): sent a text and hidden from the reply
+0.246 1069/901 Icebreakers · Getting Personal (E): What’s one part of your week you plan everything else around?  |  Around the USA (V): plan a tour of all fifty states
+0.246 1094/655 Icebreakers · Getting Personal (E): What’s the best thing about the way your home is set up?  |  Hot Takes (A): Argue that the best vacation is staying home.
+0.246 1069/624 Icebreakers · Getting Personal (E): What’s one part of your week you plan everything else around?  |  Music (V): get stuck on one song for a week
+0.245 1096/285 Icebreakers · Deep Connections (E): What ordinary day from your life would you love to relive?  |  Would You Rather (W): relive the same great day or never repeat one
+0.245 1077/22 Icebreakers · Getting Personal (E): Think back to your first paycheck. What did you buy?  |  Warmup (V): buy something from a 3 a.m. ad
+0.244 1205/702 Closer Connections (E): What subject would you love to spend a day exploring with a friend?  |  How Well Do You Know Me? (Q): What hobby would {p} happily spend a whole day doing?
+0.244 1158/968 Icebreakers · Unfiltered (E): What’s the most awkward place you’ve run into someone you know?  |  Travel & Adventure (S): Tell us about the strangest place you've eaten while traveling.
+0.243 1156/806 Icebreakers · Unfiltered (E): What’s the funniest accidental text you’ve sent?  |  Couples (T): What's the funniest thing someone's done to win you over?
+0.243 1079/639 Icebreakers · Getting Personal (E): What’s an activity you enjoy even when you’re losing?  |  Hot Takes (T): What is something people pretend to enjoy?
+0.243 1194/156 Icebreakers · Unfiltered (E): What’s something you find attractive that other people might find odd?  |  Spicy (T): {p}, what unconventional quality makes a person instantly more attractive to you?
+0.242 1229/1065 Closer Connections (E): What has life taught you about love?  |  Icebreakers · Getting Personal (E): Tell us about a time someone younger taught you something.
+0.242 1163/234 Icebreakers · Unfiltered (E): What do you have an absurd number of at home?  |  Random (X): {p}, think of a number from 1 to 10. {q} guesses. Reveal the number after the guess.
+0.242 1013/896 Icebreakers · Casual (E): What would you sell if you had a stall at a street fair?  |  Around the USA (N): been to a state fair
+0.241 1089/363 Icebreakers · Getting Personal (E): Who’s the storyteller in your family?  |  70s (T): {p}, what’s your best family story from the 70s? Share if you want.
+0.240 1211/1069 Closer Connections (E): What’s the best thing someone can do for you when you’ve had a long week?  |  Icebreakers · Getting Personal (E): What’s one part of your week you plan everything else around?
+0.240 1202/1017 Closer Connections (E): What’s a simple way you like to make someone feel welcome in your home?  |  Icebreakers · Casual (E): What would your welcome mat say if you could write anything on it?
+0.240 1062/828 Icebreakers · Getting Personal (E): When did someone first treat you like an adult?  |  Adulting (T): What adult skill did you learn from the most unlikely person?
+0.240 1095/56 Icebreakers · Getting Personal (E): What’s a talent you inherited from someone in your family?  |  Warmup (T): {p}, share your most useless talent
+0.239 1140/153 Icebreakers · Deep Connections (E): What are you glad you didn’t give up on?  |  Spicy (N): kissed someone whose name I didn’t know
+0.239 1031/578 Icebreakers · Casual (E): What’s the first thing you pack for a road trip?  |  Movies & TV (C): holiday movies
+0.239 1042/275 Icebreakers · Casual (E): Name a word that’s just fun to say.  |  Fill the Blank (B): My dating profile should just say ___.
+0.239 999/371 Icebreakers · Casual (E): What would you name a café if you owned one?  |  70s (N): owned a beanbag chair
+0.238 1115/343 Icebreakers · Deep Connections (E): What did a good friend do that taught you how to be a better friend?  |  Raw (T): {p}, what friendship do you miss? Share if you want.
+0.238 999/859 Icebreakers · Casual (E): What would you name a café if you owned one?  |  2010s (N): owned a fidget spinner
+0.238 1075/57 Icebreakers · Getting Personal (E): What ridiculous thing did you believe as a kid?  |  Warmup (T): {p}, if you could have one object from your childhood back, what would it be?
+0.238 1164/290 Icebreakers · Unfiltered (E): What’s the funniest bad haircut you’ve had?  |  Would You Rather (W): be the funniest or the smartest person in the room
+0.238 1191/1049 Icebreakers · Unfiltered (E): What’s a bad habit you picked up from someone else?  |  Icebreakers · Getting Personal (E): What expression have you picked up from someone in your family?
+0.236 1147/293 Icebreakers · Unfiltered (E): What do you pretend to know more about than you actually do?  |  Would You Rather (W): know when or know how your phone will die
+0.236 1229/1096 Closer Connections (E): What has life taught you about love?  |  Icebreakers · Deep Connections (E): What ordinary day from your life would you love to relive?
+0.236 1147/328 Icebreakers · Unfiltered (E): What do you pretend to know more about than you actually do?  |  Raw (T): {p}, what’s something you pretend you’re fine with but aren’t? Share if you want.
+0.235 1139/621 Icebreakers · Deep Connections (E): When did you have to start over, and what was good about the fresh start?  |  Music (V): start a dance floor
+0.235 1126/755 Icebreakers · Deep Connections (E): What’s something you learned from making a mistake in front of others?  |  Confessions (T): What's a tiny mistake you still think about at night?
+0.235 1171/1016 Icebreakers · Unfiltered (E): Name something you happily enjoy even if everyone else hates it.  |  Icebreakers · Casual (E): What sound would you happily never hear again?
+0.234 1182/669 Icebreakers · Unfiltered (E): What petty grudge turned out to be a complete misunderstanding?  |  Story Time (S): What's the funniest misunderstanding you've been part of?
+0.234 1175/57 Icebreakers · Unfiltered (E): What’s something you got away with as a kid that still makes you laugh?  |  Warmup (T): {p}, if you could have one object from your childhood back, what would it be?
+0.233 1226/1188 Closer Connections (E): What did someone do that made you realize they really knew you?  |  Icebreakers · Unfiltered (E): What’s something you do a lot better than your friends realize?
+0.233 1231/821 Closer Connections (E): If this group started a tradition, what would you want it to be?  |  Couples (D): {p} and {q}: invent competing anniversary traditions.
+0.233 1196/1012 Closer Connections (E): What’s a little thing that makes you excited to see someone again?  |  Icebreakers · Casual (E): What little courtesy makes you smile when a stranger does it?
+0.233 1162/833 Icebreakers · Unfiltered (E): What opinion have you kept to yourself just to avoid a debate?  |  Adulting (T): What is your most old-person opinion?
+0.232 1174/1158 Icebreakers · Unfiltered (E): What’s the most awkward conversation you’ve had with a stranger?  |  Icebreakers · Unfiltered (E): What’s the most awkward place you’ve run into someone you know?
+0.232 1052/813 Icebreakers · Getting Personal (E): What invitation would be almost impossible for you to turn down?  |  Couples (T): What fictional couple would be impossible to live next to?
+0.232 1131/1123 Icebreakers · Deep Connections (E): What’s a custom from another culture that you admire?  |  Icebreakers · Deep Connections (E): Whose unconventional life do you admire?
+0.231 1167/1146 Icebreakers · Unfiltered (E): What’s the most unreasonable thing you’ve done because you were hungry?  |  Icebreakers · Unfiltered (E): What’s an unreasonable expectation you wish adults could get rid of?
+0.231 1139/629 Icebreakers · Deep Connections (E): When did you have to start over, and what was good about the fresh start?  |  Music (V): start a band in a garage
+0.231 1185/757 Icebreakers · Unfiltered (E): What’s a rule you break when nobody’s around?  |  Confessions (T): What's your most irrational personal rule?
+0.231 1216/670 Closer Connections (E): What’s the most unexpected connection you've made with somebody?  |  Story Time (S): Tell us about an unexpected stranger who made your day.
+0.230 1036/343 Icebreakers · Casual (E): Which local business would you miss if it closed?  |  Raw (T): {p}, what friendship do you miss? Share if you want.
